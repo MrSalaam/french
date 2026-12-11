@@ -1,0 +1,73 @@
+import { mcq, order, typed, type QuestionSeed } from '../types'
+
+/** Assessments for the four A1.2 modules added after the research-based gap analysis. */
+export const ASSESSMENTS_A12B: Record<string, { count: number; questions: QuestionSeed[] }> = {
+  'a12-functions': {
+    count: 10,
+    questions: [
+      mcq('You do not understand. What do you say?', 'Pouvez-vous répéter, s’il vous plaît ?', ['Pouvez-vous payer, s’il vous plaît ?', 'Pouvez-vous partir, s’il vous plaît ?', 'Pouvez-vous ouvrir, s’il vous plaît ?'], 'répéter = to repeat.'),
+      mcq('“Pouvez-vous parler plus lentement ?” means…', 'Can you speak more slowly?', ['Can you speak louder?', 'Can you speak more?', 'Can you be quiet?'], 'lentement = slowly.'),
+      mcq('“Je voudrais prendre rendez-vous” means…', 'I would like to make an appointment.', ['I want to cancel my meeting.', 'I would like to eat out.', 'I have an appointment.'], 'prendre rendez-vous.'),
+      mcq('“C’est de la part de qui ?” means…', 'Who is calling?', ['Where is it from?', 'Who is it for?', 'What is it about?'], 'on the phone.'),
+      mcq('Which reply accepts an invitation?', 'Avec plaisir !', ['Désolé, je ne peux pas.', 'Une autre fois, peut-être.', 'Malheureusement, je travaille.'], 'avec plaisir = with pleasure.'),
+      mcq('Your friend passes a driving test. You say…', 'Félicitations !', ['Bon appétit !', 'Bonne année !', 'Bon voyage !'], 'congratulations.'),
+      mcq('“Il neige” means…', 'It is snowing.', ['It is raining.', 'It is windy.', 'It is sunny.'], 'neiger = to snow.'),
+      mcq('“Au printemps” means…', 'in spring', ['in summer', 'in autumn', 'in winter'], 'printemps = spring.'),
+      mcq('Listen. When is the appointment?', 'Wednesday at 9:00', ['Wednesday at 19:00', 'Thursday at 9:00', 'Monday at 9:00'], 'mercredi à neuf heures.', { audio: 'Votre rendez-vous est mercredi à neuf heures.' }),
+      mcq('Listen. What is the weather?', 'It is raining.', ['It is snowing.', 'It is sunny.', 'It is cold only.'], 'Il pleut.', { audio: 'Ce matin, il pleut et il fait douze degrés.' }),
+      typed('Type the French for “Happy New Year!”', ['bonne année'], 'Bonne année !'),
+      order('Put the words in order: “What is the weather like?”', 'Quel temps fait-il ?', ['Quel', 'temps', 'fait-il', '?'], 'Quel temps fait-il ?'),
+    ],
+  },
+  'a12-more-verbs': {
+    count: 10,
+    questions: [
+      mcq('Imperative (tu) of “regarder”:', 'Regarde !', ['Regardes !', 'Regardez !', 'Regardons !'], 'no s for -ER tu imperative.'),
+      mcq('Imperative (vous) of “être”:', 'Soyez !', ['Êtes !', 'Sois !', 'Étez !'], 'être: sois, soyons, soyez.'),
+      mcq('Tonic pronoun after “avec” for “je”:', 'moi', ['je', 'me', 'mon'], 'avec moi.'),
+      mcq('Il habite chez ___. (them, masc.)', 'eux', ['ils', 'leur', 'les'], 'eux = they (tonic, masc.).'),
+      mcq('Nous ___ finir ce travail. (must)', 'devons', ['devez', 'doivent', 'dois'], 'nous → devons.'),
+      mcq('Tu ___ conduire ? (can you drive / know how to)', 'sais', ['sait', 'savez', 'savons'], 'savoir + infinitive.'),
+      mcq('“Il ne faut pas parler ici” means…', 'You must not speak here.', ['You do not have to speak here.', 'You may speak here.', 'Nobody speaks here.'], 'il ne faut pas = forbidden.'),
+      mcq('Vous ___ une lettre ? (écrire)', 'écrivez', ['écrisez', 'écrit', 'écrivent'], 'vous → écrivez.'),
+      mcq('Elle ___ à huit heures. (partir)', 'part', ['pars', 'partent', 'partez'], 'elle → part.'),
+      mcq('J’___ un taxi. (appeler)', 'appelle', ['appèle', 'appel', 'appelles'], 'je → appelle.'),
+      typed('Complete: Nous ___ du pain. (acheter)', 'achetons', 'nous is regular.'),
+      order('Put the words in order: “Don’t touch anything!” (vous)', 'Ne touchez rien !', ['Ne', 'touchez', 'rien', '!'], 'ne… rien around the verb.'),
+    ],
+  },
+  'a12-lexicon': {
+    count: 10,
+    questions: [
+      mcq('The feminine of “un enseignant” is…', 'une enseignante', ['une enseignant', 'une enseignante-e', 'un enseignante'], 'add -e.'),
+      mcq('How do you say “I work as an engineer”?', 'Je travaille comme ingénieur.', ['Je travaille un ingénieur.', 'Je travaille à ingénieur.', 'Je suis travaille ingénieur.'], 'comme = as.'),
+      mcq('Il joue ___ hockey.', 'au', ['du', 'de la', 'à la'], 'sport: jouer à + le = au.'),
+      mcq('Elle joue ___ violon.', 'du', ['au', 'à la', 'aux'], 'instrument: jouer de + le = du.'),
+      mcq('“Un aller-retour” is…', 'a return ticket', ['a one-way ticket', 'a taxi', 'a platform'], 'aller-retour.'),
+      mcq('“En coton” means…', 'made of cotton', ['made of wool', 'made of paper', 'made of wood'], 'en + material.'),
+      mcq('“Il mesure un mètre soixante-dix” means…', 'He is 1.70 m tall.', ['He is 17 years old.', 'He weighs 70 kg.', 'He is 1.07 m tall.'], 'mesurer.'),
+      mcq('“Célibataire” on a form means…', 'single', ['married', 'divorced', 'widowed'], 'célibataire = single.'),
+      mcq('“Un voisin” is…', 'a neighbour', ['a colleague', 'a boss', 'a classmate'], 'voisin = neighbour.'),
+      mcq('Listen. What is the job?', 'A cook', ['A teacher', 'A lawyer', 'An electrician'], 'cuisinière.', { audio: 'Elle est cuisinière dans un restaurant.' }),
+      typed('Type the French for “a suitcase”.', ['une valise'], 'valise is feminine.'),
+      order('Put the words in order: “She plays football on Saturdays.”', 'Elle joue au football le samedi.', ['Elle', 'joue', 'au', 'football', 'le', 'samedi.'], 'le + day = habit.'),
+    ],
+  },
+  'a12-read-write': {
+    count: 10,
+    questions: [
+      mcq('Sign: “À louer”. What does it mean?', 'For rent', ['For sale', 'Closed', 'Free'], 'louer = to rent.'),
+      mcq('Sign: “Ouvert du lundi au samedi de 9 h à 17 h”. When is it open?', 'Monday to Saturday, 9 to 5', ['Sunday to Friday, 9 to 5', 'Monday to Friday, 9 to 7', 'Every day, 9 to 5'], 'du lundi au samedi.'),
+      mcq('On a form, “Date de naissance” asks for…', 'your date of birth', ['your date of arrival', 'the date today', 'your wedding date'], 'naissance = birth.'),
+      mcq('Which is the correct date format for 8 September 2026?', '08/09/2026', ['09/08/2026', '2026/09/08', '8-9-26 (as month-day)'], 'jj/mm/aaaa.'),
+      mcq('Which closing is best for an email to a landlord?', 'Cordialement,', ['Bises', 'À tout à l’heure !', 'Coucou !'], 'formal/neutral.'),
+      mcq('Which opening is best for a postcard to a friend (a woman)?', 'Chère Sophie,', ['Cher Sophie,', 'Madame,', 'Monsieur,'], 'chère.'),
+      mcq('Je reste à la maison ___ il pleut. (because)', 'parce qu’', ['donc', 'mais', 'ou'], 'parce que → parce qu’ before il.'),
+      mcq('Il fait froid, ___ je mets un manteau. (so)', 'alors', ['mais', 'ou', 'parce que'], 'alors = so.'),
+      mcq('Je suis ___ contente ! (very)', 'très', ['beaucoup', 'bien de', 'plus de'], 'très + adjective.'),
+      mcq('Ad: “Appartement à louer, 700 $ par mois, chauffage compris.” Does the rent include heating?', 'Yes', ['No', 'Only in winter', 'It does not say'], 'compris = included.'),
+      typed('Type the French for “Dear Marie,” (to a friend)', ['chère marie'], 'chère for a woman.'),
+      order('Put the words in order: “Thanks for your message.” (informal)', 'Merci pour ton message.', ['Merci', 'pour', 'ton', 'message.'], 'ton = tu register.'),
+    ],
+  },
+}

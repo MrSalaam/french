@@ -1,0 +1,73 @@
+import { mcq, order, typed, type QuestionSeed } from '../types'
+
+/** Module assessments: fresh questions (not reused from lesson practice) covering the whole module. */
+export const ASSESSMENTS: Record<string, { count: number; questions: QuestionSeed[] }> = {
+  'a11-sounds': {
+    count: 10,
+    questions: [
+      mcq('What does the accent in “où” change?', 'The meaning: où (where) vs ou (or)', ['Nothing', 'The sound only', 'It makes the word plural'], 'Accents can separate words with the same letters.'),
+      mcq('Which letter has a cédille?', 'ç', ['c', 'é', 'ñ'], 'The cédille is only used under c.'),
+      typed('Add the missing accents: tres bien', 'très bien', 'très takes an accent grave.'),
+      typed('Add the missing accent: ete (the season)', 'été', 'été — summer — has two accents aigus.'),
+      mcq('How do you say the symbol “@” in an email address?', 'arobase', ['point', 'tiret', 'virgule'], '@ = arobase.'),
+      mcq('How do you say the letter W?', 'double vé', ['vé double', 'double u', 'oué'], 'W = double vé.'),
+      mcq('Listen. Which word do you hear?', 'rue', ['roue', 'roux', 'rit'], 'The U sound (lips rounded, tongue forward).', { audio: 'rue' }),
+      mcq('Listen. Which word do you hear?', 'bon', ['banc', 'bain', 'beau'], 'Nasal on.', { audio: 'bon' }),
+      mcq('Which final consonant is normally pronounced?', 'the r in bonjour', ['the t in petit', 'the s in vous', 'the d in grand'], 'r, c, f and l are often pronounced.'),
+      mcq('In “les amis”, the s of “les” is pronounced…', 'like z', ['like s', 'like t', 'not at all'], 'Liaison.'),
+      typed('Write with elision: je ai (I have)', 'j’ai', 'je → j’ before a vowel.'),
+      mcq('Which is correct?', 'l’hôtel', ['le hôtel', 'la hôtel', 'l hôtel'], 'Silent h behaves like a vowel for elision.'),
+    ],
+  },
+  'a11-greetings': {
+    count: 10,
+    questions: [
+      mcq('You greet a stranger at 8 pm. You say…', 'Bonsoir, madame.', ['Bonne nuit, madame.', 'Salut, madame.', 'Bonjour, tu vas bien ?'], 'Bonsoir in the evening; vous register with strangers.'),
+      mcq('Which pronoun replaces “mes amies” (all women)?', 'elles', ['ils', 'elle', 'vous'], 'All-female plural → elles.'),
+      mcq('Which pronoun do you use with your boss?', 'vous', ['tu', 'on', 'elles'], 'Formal → vous.'),
+      mcq('Nous ___ nigérians.', 'sommes', ['êtes', 'sont', 'est'], 'nous → sommes.'),
+      typed('Complete: Ils ___ à Montréal.', 'sont', 'ils → sont.'),
+      mcq('Which sentence is correct?', 'Elle est avocate.', ['Elle est une avocate.', 'Elle a avocate.', 'Elle est avocat (about a woman).'], 'No article; feminine -e.'),
+      mcq('J’habite ___ Ghana.', 'au', ['en', 'à', 'aux'], 'le Ghana → au.'),
+      mcq('Elle vient ___ Algérie.', 'd’', ['de la', 'du', 'des'], 'Feminine/vowel country → de/d’.'),
+      mcq('Il est camerounais. Elle est…', 'camerounaise', ['camerounais', 'camerounienne', 'camerounaisse'], 'Add -e.'),
+      typed('Type the French for “My name is Léa.”', ['je m’appelle léa', 'je m appelle léa'], 'Je m’appelle + name.'),
+      order('Put the words in order: “I live in France.”', 'J’habite en France.', ['J’habite', 'en', 'France.'], 'France is feminine → en.'),
+      mcq('“Comment allez-vous ?” is…', 'formal', ['informal', 'only written', 'rude'], 'vous = formal.'),
+    ],
+  },
+  'a11-numbers': {
+    count: 10,
+    questions: [
+      typed('Write 13 in French.', 'treize', '13 = treize.'),
+      typed('Write 19 in French.', ['dix-neuf', 'dix neuf'], '19 = dix-neuf.'),
+      typed('Write 31 in French.', 'trente et un', 'et is used for 31.'),
+      typed('Write 84 in French.', ['quatre-vingt-quatre', 'quatre vingt quatre'], '84 = 80 + 4.'),
+      mcq('Which number is “soixante-douze”?', '72', ['62', '82', '92'], '60 + 12.'),
+      mcq('Listen. Which number do you hear?', '47', ['37', '57', '67'], 'quarante-sept.', { audio: 'quarante-sept' }),
+      mcq('Which is the date “1 May” in French?', 'le premier mai', ['le un mai', 'le mai un', 'mai le premier'], 'Use premier for the 1st.'),
+      mcq('Which month is “novembre”?', 'November', ['September', 'October', 'December'], 'novembre = November.'),
+      typed('Type the French for “Thursday”.', 'jeudi', 'Days are lowercase.'),
+      mcq('How do you say 4:30?', 'Il est quatre heures et demie.', ['Il est quatre heures moins demie.', 'Il est trente heures quatre.', 'Il est quatre et demie.'], 'et demie = half past.'),
+      mcq('Listen. What time is it?', '6:15', ['6:45', '5:15', '6:50'], 'six heures et quart.', { audio: 'Il est six heures et quart.' }),
+      mcq('“Il est midi” means…', 'It is noon.', ['It is midnight.', 'It is 11 o’clock.', 'It is lunchtime tomorrow.'], 'midi = 12:00 noon.'),
+    ],
+  },
+  'a11-people': {
+    count: 10,
+    questions: [
+      mcq('“Journal” (newspaper) has the plural…', 'journaux', ['journals', 'journeaux', 'journales'], '-al → -aux.'),
+      mcq('The feminine of “un acteur” is…', 'une actrice', ['une acteuse', 'une acteure', 'une acteur'], '-teur → -trice.'),
+      mcq('“La liberté” is feminine because…', 'nouns in -té are usually feminine', ['it is about people', 'it ends in -e', 'it is plural'], '-té → feminine.'),
+      mcq('Je cherche ___ appartement.', 'un', ['une', 'le (not specific)', 'des'], 'appartement is masculine; new/unspecific → un.'),
+      mcq('___ hôpital est près d’ici.', 'L’', ['Le', 'La', 'Les'], 'l’ before a vowel/silent h.'),
+      typed('Complete: Tu ___ un frère ?', 'as', 'tu → as.'),
+      typed('Complete: Elle ___ trois enfants.', 'a', 'elle → a.'),
+      mcq('How do you say “I am 30 years old”?', 'J’ai trente ans.', ['Je suis trente ans.', 'Je suis trente.', 'J’ai trente.'], 'Age uses avoir + ans.'),
+      mcq('Marie parle de ___ mère. (her)', 'sa', ['son', 'ses', 'ma'], 'mère is feminine → sa.'),
+      mcq('Mon frère et ___ femme (his wife) arrivent.', 'sa', ['son', 'ses', 'leur'], 'femme is feminine → sa.'),
+      typed('Type the French for “my parents”.', 'mes parents', 'Plural → mes.'),
+      order('Put the words in order: “Her brother lives in Toronto.”', 'Son frère habite à Toronto.', ['Son', 'frère', 'habite', 'à', 'Toronto.'], 'Possessive + noun + verb + place.'),
+    ],
+  },
+}

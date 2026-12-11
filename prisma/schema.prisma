@@ -1,0 +1,296 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  EDITOR
+  ADMIN
+}
+
+enum ContentStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+}
+
+enum LessonKind {
+  GRAMMAR
+  VOCABULARY
+  LISTENING
+  READING
+  SPEAKING
+  WRITING
+  REVIEW
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  MASTERED
+}
+
+// ───────── Identity ─────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(STUDENT)
+  createdAt    DateTime @default(now())
+
+  profile            UserProfile?
+  settings           UserSettings?
+  goal               LearningGoal?
+  sessions           Session[]
+  lessonProgress     LessonProgress[]
+  studySessions      StudySession[]
+  exerciseAttempts   ExerciseAttempt[]
+  assessmentAttempts AssessmentAttempt[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model UserProfile {
+  userId         String    @id
+  displayName    String
+  currentStage   Int       @default(1) // order of the CurriculumStage the student is working in
+  placedAt       DateTime? // set once a placement test is taken
+  estimatedStage Int? // stage the placement test estimated (may exceed the stages that have published lessons)
+  createdAt      DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserSettings {
+  userId           String @id
+  dailyGoalMinutes Int    @default(120)
+  newWordsPerDay   Int    @default(10)
+  masteryThreshold Int    @default(80) // percent required to pass a lesson/module gate
+  explanationLang  String @default("en")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LearningGoal {
+  userId     String    @id
+  targetNclc Int       @default(7)
+  examDate   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ───────── Curriculum ─────────
+
+model CurriculumStage {
+  id          String        @id @default(cuid())
+  order       Int           @unique
+  code        String        @unique // A1.1, A1.2, A2.1, A2.2, B1, B2
+  title       String
+  description String
+  status      ContentStatus @default(PUBLISHED)
+
+  modules Module[]
+}
+
+model Module {
+  id        String        @id @default(cuid())
+  stageId   String
+  order     Int
+  slug      String        @unique
+  title     String
+  objective String
+  status    ContentStatus @default(PUBLISHED)
+
+  stage      CurriculumStage   @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  lessons    Lesson[]
+  assessment ModuleAssessment?
+  questions  Question[]
+
+  @@unique([stageId, order])
+}
+
+model Lesson {
+  id        String        @id @default(cuid())
+  moduleId  String
+  order     Int
+  slug      String        @unique
+  title     String
+  kind      LessonKind
+  objective String
+  minutes   Int           @default(20)
+  status    ContentStatus @default(PUBLISHED)
+
+  module    Module            @relation(fields: [moduleId], references: [id], onDelete: Restrict)
+  progress  LessonProgress[]
+  content   LessonContent?
+  questions Question[]
+  attempts  ExerciseAttempt[]
+
+  @@unique([moduleId, order])
+}
+
+// ───────── Progress ─────────
+
+model LessonProgress {
+  id          String         @id @default(cuid())
+  userId      String
+  lessonId    String
+  status      ProgressStatus @default(NOT_STARTED)
+  bestScore   Int            @default(0) // percent, computed server-side
+  attempts    Int            @default(0)
+  completedAt DateTime?
+  updatedAt   DateTime       @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId, status])
+}
+
+model StudySession {
+  id        String    @id @default(cuid())
+  userId    String
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+  seconds   Int       @default(0)
+  skill     String? // listening | reading | speaking | writing | grammar | vocabulary
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
+}
+
+// ───────── Phase 2: lesson content, question bank, attempts ─────────
+
+enum QuestionType {
+  MCQ
+  TYPED
+  ORDER
+}
+
+enum QuestionPurpose {
+  PRACTICE
+  ASSESSMENT
+  PLACEMENT
+}
+
+enum AssessmentKind {
+  MODULE
+  PLACEMENT
+  STAGE
+}
+
+/// Teaching content as validated JSON blocks (see src/domain/content-blocks.ts).
+model LessonContent {
+  lessonId  String   @id
+  blocks    Json
+  updatedAt DateTime @updatedAt
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}
+
+model ModuleAssessment {
+  id            String        @id @default(cuid())
+  moduleId      String        @unique
+  questionCount Int           @default(10)
+  status        ContentStatus @default(PUBLISHED)
+
+  module Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+}
+
+model Question {
+  id              String          @id @default(cuid())
+  key             String          @unique // stable authoring key so re-seeding updates in place
+  type            QuestionType
+  purpose         QuestionPurpose
+  lessonId        String?
+  moduleId        String?
+  level           String? // CEFR block for placement questions: A1 | A2 | B1 | B2
+  prompt          String
+  audioText       String? // French text to be spoken for listening-style items
+  context         String? // passage / notice / message the question refers to (reading items)
+  acceptedAnswers String[] // TYPED: accepted answers; ORDER: the single correct sentence
+  tokens          String[] // ORDER: word bank
+  explanation     String
+  topic           String
+  skill           String          @default("grammar")
+  difficulty      Int             @default(1)
+  status          ContentStatus   @default(PUBLISHED)
+
+  lesson  Lesson?        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  module  Module?        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  options AnswerOption[]
+
+  @@index([lessonId, purpose, status])
+  @@index([moduleId, purpose, status])
+  @@index([purpose, level, status])
+}
+
+model AnswerOption {
+  id         String  @id @default(cuid())
+  questionId String
+  order      Int
+  text       String
+  isCorrect  Boolean @default(false)
+  feedback   String?
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, order])
+}
+
+model ExerciseAttempt {
+  id           String    @id @default(cuid())
+  userId       String
+  lessonId     String
+  questionIds  String[]
+  startedAt    DateTime  @default(now())
+  submittedAt  DateTime?
+  scorePercent Int?
+  passed       Boolean?
+  results      Json?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lessonId])
+}
+
+model AssessmentAttempt {
+  id             String         @id @default(cuid())
+  userId         String
+  kind           AssessmentKind
+  moduleId       String?
+  stageId        String?
+  questionIds    String[]
+  startedAt      DateTime       @default(now())
+  submittedAt    DateTime?
+  scorePercent   Int?
+  passed         Boolean?
+  estimatedStage Int?
+  results        Json?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, kind, moduleId])
+  @@index([userId, kind, stageId])
+}
