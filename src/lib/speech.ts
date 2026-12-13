@@ -12,6 +12,11 @@ let frVoice: SpeechSynthesisVoice | null = null
 let current: SpeechSynthesisUtterance | null = null
 let unlocked = false
 
+// iOS (incl. iPadOS reporting as Mac) rejects speech that does not start synchronously inside a tap.
+const isIOS = () =>
+  typeof navigator !== 'undefined' &&
+  (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window
 
 function pickVoice() {
@@ -30,6 +35,10 @@ if (ttsSupported()) {
   const unlock = () => {
     if (unlocked) return
     unlocked = true
+    // iOS Safari only starts the speech engine from a gesture: prime it with a silent utterance.
+    const primer = new SpeechSynthesisUtterance(' ')
+    primer.volume = 0
+    window.speechSynthesis.speak(primer)
     window.removeEventListener('pointerdown', unlock)
     window.removeEventListener('touchend', unlock)
   }
@@ -47,6 +56,7 @@ export function speak(text: string, rate = 0.85) {
   // Only cancel if something is actually playing/queued; an unconditional cancel() mutes mobile.
   const interrupted = synth.speaking || synth.pending
   if (interrupted) synth.cancel()
+  const needsDelay = interrupted && !isIOS()
   if (synth.paused) synth.resume()
 
   const u = new SpeechSynthesisUtterance(text)
@@ -59,6 +69,6 @@ export function speak(text: string, rate = 0.85) {
   current = u
   // Start synchronously (iOS needs this inside the tap); only wait after a cancel(), which
   // lets mobile engines reset before the new utterance.
-  if (interrupted) window.setTimeout(() => synth.speak(u), 80)
+  if (needsDelay) window.setTimeout(() => synth.speak(u), 80)
   else synth.speak(u)
 }
