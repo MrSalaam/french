@@ -119,6 +119,13 @@ export const CURRICULUM: StageSeed[] = [
         { slug: 'a12-objects-measures', title: 'Everyday objects, materials and measures', kind: 'VOCABULARY', objective: 'Name personal objects and describe materials, patterns, weights and measures.' },
         { slug: 'a12-people-relations', title: 'Personal details and relationships', kind: 'VOCABULARY', objective: 'Give personal details and talk about friends, colleagues and neighbours.' },
       ]),
+      m('a12-nouns-numbers', 'Nouns, numbers and -re verbs', 'Predict noun gender, form plurals, use numbers above 100, ordinals and fractions, and conjugate regular -re verbs.', [
+        { slug: 'a12-gender-endings', title: 'Noun gender: endings and exceptions', kind: 'GRAMMAR', objective: 'Predict a noun’s gender from its ending and learn the key exceptions and two-gender pairs.' },
+        { slug: 'a12-plurals', title: 'Plurals and nouns for people', kind: 'GRAMMAR', objective: 'Form regular and irregular plurals and the feminine of nouns for people.' },
+        { slug: 'a12-numbers-big', title: 'Numbers above 100, years and prices', kind: 'VOCABULARY', objective: 'Say and understand numbers to millions, years and prices, with the cent / mille rules.' },
+        { slug: 'a12-ordinals-fractions', title: 'Ordinals, fractions and percentages', kind: 'VOCABULARY', objective: 'Use ordinals, dates, fractions, percentages and approximate quantities.' },
+        { slug: 'a12-re-verbs', title: 'Regular -RE verbs', kind: 'GRAMMAR', objective: 'Conjugate attendre, répondre, vendre and similar verbs in the present, past and imperative.' },
+      ]),
       m('a12-read-write', 'Reading and writing for everyday life', 'Read signs and notices; fill in forms; write a postcard, a message and a friendly email; link ideas with simple connectors.', [
         { slug: 'a12-signs-notices', title: 'Reading signs, notices and ads', kind: 'READING', objective: 'Understand common signs, notices, timetables and short advertisements.' },
         { slug: 'a12-forms', title: 'Filling in a form', kind: 'WRITING', objective: 'Complete a registration or hotel form with your personal details.' },
@@ -164,6 +171,13 @@ export const CURRICULUM: StageSeed[] = [
         { slug: 'a21-q-words', title: 'Question words: où, quand, qui, que, quel…', kind: 'GRAMMAR', objective: 'Choose the right question word, including qui / qu’est-ce qui / qu’est-ce que and quoi after a preposition.' },
         { slug: 'a21-q-indirect', title: 'Indirect questions', kind: 'GRAMMAR', objective: 'Report a question with si, ce que, ce qui and question words, with no inversion.' },
         { slug: 'a21-q-listening', title: 'Listening: interviews and surveys', kind: 'LISTENING', objective: 'Identify what a spoken question is asking for after one listen.' },
+      ]),
+      m('a21-verb-structures', 'Useful verb structures', 'Use venir de, être en train de, causative faire, more pronominal verbs, more irregular verbs and exclamations.', [
+        { slug: 'a21-recent-past', title: 'Just done, in progress, about to', kind: 'GRAMMAR', objective: 'Use venir de, être en train de and être sur le point de, in the present and the past.' },
+        { slug: 'a21-causative', title: 'Faire + infinitive: having things done', kind: 'GRAMMAR', objective: 'Say that someone gets something done, with faire, se faire and laisser + infinitive.' },
+        { slug: 'a21-pronominal-more', title: 'Reciprocal and idiomatic pronominal verbs', kind: 'GRAMMAR', objective: 'Use reciprocal, idiomatic and passive-sense pronominal verbs and make the past participle agree correctly.' },
+        { slug: 'a21-irregular-more', title: 'Croire, connaître, vivre, suivre, recevoir', kind: 'GRAMMAR', objective: 'Conjugate five more irregular verbs and choose between savoir and connaître.' },
+        { slug: 'a21-exclamations', title: 'Exclamations and interjections', kind: 'GRAMMAR', objective: 'Express surprise, admiration and disappointment with quel, que, comme and common interjections.' },
       ]),
       m('a21-pronouns', 'Object pronouns', 'Use direct and indirect object pronouns, y and en.', [
         { slug: 'a21-cod', title: 'Direct object pronouns', kind: 'GRAMMAR', objective: 'Replace a direct object with me, te, le, la, l’, nous, vous, les.' },

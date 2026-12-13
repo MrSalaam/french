@@ -11,16 +11,16 @@ Legend: ✅ covered · 🟡 thin / partial · ⬜ missing
 | Book ch. | Topic | Ours | Status |
 |---|---|---|---|
 | 1 | Articles (definite, indefinite, partitive), geographic nouns, dates | a11-articles, a12-partitive, a11-days-months | ✅ (country/city nouns 🟡) |
-| 2–3 | Noun gender endings, people/animal nouns, nouns with two genders, regions, plants, holidays | a11-gender (1 lesson) | 🟡 **thin**: no ending patterns, no two-gender nouns |
-| 4 | Numbers | a11-numbers-0-20, 21-100 | 🟡 missing 100+, ordinals, fractions, percentages, years |
+| 2–3 | Noun gender endings, people/animal nouns, nouns with two genders, regions, plants, holidays | a11-gender, **a12-gender-endings, a12-plurals** | ✅ built (animal-name pairs and regional nouns not covered) |
+| 4 | Numbers | a11-numbers-*, **a12-numbers-big, a12-ordinals-fractions** | ✅ built |
 | 5 | Themed vocabulary: communication, opinions, advice, relationships, home, science, IT/web, leisure | many A1–B1 vocab lessons | 🟡 missing science, housekeeping, IT/website instructions |
 | 6 | Sentence building, word order | a12-negation, a12-cest-ilya | 🟡 no dedicated word-order lesson |
 | 7 | Questions: inversion, est-ce que, qui/que/qu'est-ce qui, interrogative adverbs, tag questions | a12-questions + **a21-questions module (4 lessons)** | ✅ built (tag questions not covered) |
-| 8 | Exclamations, interjections, commands | a12-imperative | 🟡 exclamations (quel, que, comme) missing |
+| 8 | Exclamations, interjections, commands | a12-imperative, **a21-exclamations** | ✅ built |
 | 9 | Clause types, conjunctions: cause, "that" clauses, indirect questions, concession, consequence | a22-cause-consequence, b1-connectors | 🟡 indirect questions and completive clauses missing |
-| 10–12 | Present tense: -er, -ir, -re, spelling changes, irregulars, -oir verbs, -eindre/-aindre, il s'agit de | a12-er/ir-verbs, a12-irregular, a12-more-verbs-1, a12-spelling-verbs | 🟡 regular -re verbs, craindre/peindre family, croire/connaître/vivre family unclear |
-| 13 | Near future, recent past (venir de), causative faire + infinitive | a12-futur-proche | 🟡 venir de; ⬜ causative |
-| 14 | Pronominal verbs: reflexive, reciprocal, passive, idiomatic | a12-spelling-verbs, a21-reflexive | 🟡 reciprocal, passive and idiomatic uses missing |
+| 10–12 | Present tense: -er, -ir, -re, spelling changes, irregulars, -oir verbs, -eindre/-aindre, il s'agit de | a12-er/ir-verbs, a12-irregular, a12-more-verbs-1, a12-spelling-verbs, **a12-re-verbs, a21-irregular-more** | ✅ built (craindre/peindre family not covered) |
+| 13 | Near future, recent past (venir de), causative faire + infinitive | a12-futur-proche, **a21-recent-past, a21-causative** | ✅ built |
+| 14 | Pronominal verbs: reflexive, reciprocal, passive, idiomatic | a12-spelling-verbs, a21-reflexive, **a21-pronominal-more** | ✅ built |
 | 15 | Passé composé, irregular participles | a21-pc-*, b1-past-agreement | ✅ |
 | 16 | Imparfait, plus-que-parfait, special constructions (depuis, si, en train de) | a22-imparfait-*, b1-plus-que-parfait | 🟡 special constructions |
 | 17 | Futur simple, futur antérieur, conditional | a22-futur-simple, a22-conditional-intro | 🟡 ⬜ futur antérieur |
@@ -43,7 +43,7 @@ Legend: ✅ covered · 🟡 thin / partial · ⬜ missing
 
 ## Priorities
 
-**Fix in existing stages (A1–B1) — likely to hurt learners and TCF:**
+**Fix in existing stages (A1–B1) — DONE (see status column above):**
 1. **Questions module** (ch. 7): inversion, question words, qu'est-ce qui/que, indirect questions. One lesson is too little.
 2. **Prepositions module** (ch. 21–22): places and countries, time, verb + à/de + infinitive. The classic weak point at B1–B2.
 3. **Gender and number depth** (ch. 2–3) and **numbers beyond 100** (ch. 4): needed for TCF listening (prices, dates, years).
