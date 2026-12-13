@@ -65,6 +65,9 @@ async function main() {
       update: { order: si + 1, title: stage.title, description: stage.description },
       create: { order: si + 1, code: stage.code, title: stage.title, description: stage.description },
     })
+    // (stageId, order) is unique: park existing modules out of the way so inserting a module mid-stage
+    // (or reordering) cannot collide. The upserts below put every module at its final position.
+    await db.module.updateMany({ where: { stageId: s.id }, data: { order: { increment: 1000 } } })
     for (const [mi, mod] of stage.modules.entries()) {
       const mdl = await db.module.upsert({
         where: { slug: mod.slug },
@@ -86,6 +89,8 @@ async function main() {
         }
         await db.question.deleteMany({ where: { moduleId: mdl.id, purpose: 'ASSESSMENT', key: { notIn: keep } } })
       }
+      // Same for lessons: (moduleId, order) is unique.
+      await db.lesson.updateMany({ where: { moduleId: mdl.id }, data: { order: { increment: 1000 } } })
       for (const [li, lesson] of mod.lessons.entries()) {
         const data = { order: li + 1, title: lesson.title, kind: lesson.kind, objective: lesson.objective, minutes: lesson.minutes ?? 20 }
         const l = await db.lesson.upsert({
@@ -125,4 +130,18 @@ async function main() {
   console.log(`Seeded ${stages} stages, ${modules} modules, ${lessons} lessons (${content} with content), ${questions} questions`)
 }
 
-main().finally(() => db.$disconnect())
+/** The seed is idempotent, so a dropped connection is safe to retry from the start. */
+async function run() {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await main()
+      return
+    } catch (e) {
+      if (attempt >= 5) throw e
+      console.error(`Seed attempt ${attempt} failed (${(e as Error).message.split('\n')[0]}); retrying...`)
+      await new Promise((r) => setTimeout(r, 3000 * attempt))
+    }
+  }
+}
+
+run().finally(() => db.$disconnect())
