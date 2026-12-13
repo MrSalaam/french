@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { speak } from '@/lib/speech'
+import { audioUnlocked, speak } from '@/lib/speech'
 import type { PublicQuestion } from '@/services/attempt-grading'
 import { SpeakButton } from './SpeakButton'
 
@@ -11,7 +11,8 @@ type Value = { optionId?: string; text?: string } | undefined
 export function QuestionView({ q, value, onChange }: { q: PublicQuestion; value: Value; onChange: (v: { optionId?: string; text?: string }) => void }) {
   // Listening-style items speak automatically when they appear.
   useEffect(() => {
-    if (q.audioText) speak(q.audioText)
+    // Mobile browsers block speech until the student has tapped once; the speaker button covers the rest.
+    if (q.audioText && audioUnlocked()) speak(q.audioText)
   }, [q.id, q.audioText])
 
   return (
