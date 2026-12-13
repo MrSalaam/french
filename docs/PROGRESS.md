@@ -12,7 +12,7 @@ Auth (DB-backed sessions), design system, shell/navigation, dashboard, curriculu
 - Cumulative stage review lesson drawing from every lesson in the stage.
 - **Stage exams:** mixed exam drawn evenly from every module; pass needs the mastery threshold overall AND 50% in each module; shows which modules to revisit; gates the next stage.
 - Question selection prefers items not seen in recent attempts.
-- Content: all 150 lessons of stages A1.1, A1.2, A2.1, A2.2 and B1 (32 modules, 2,347 questions) — extended after a research-based gap analysis against CEFR-derived reference tables (see `CURRICULUM_BLUEPRINT.md`), validated at seed time (`content/validate.ts`). A module is either fully authored (all lessons + an assessment) or not started.
+- Content: all 153 lessons of stages A1.1, A1.2, A2.1, A2.2 and B1 (32 modules, 2,401 questions) — extended after a research-based gap analysis against CEFR-derived reference tables (see `CURRICULUM_BLUEPRINT.md`), validated at seed time (`content/validate.ts`). A module is either fully authored (all lessons + an assessment) or not started.
 - Anti-cheat: answers/explanations never sent before submission; attempts are owner-scoped, single-use; study time measured from server timestamps (capped); score never accepted from the client.
 - 78 automated tests (domain, integration against Postgres, a check that every one of the 901 questions is answerable correctly (1,967), an end-to-end A1.2 module flow, and stage-exam gating including the weak-section rule).
 
@@ -25,7 +25,7 @@ Auth (DB-backed sessions), design system, shell/navigation, dashboard, curriculu
 - Not yet verified: visual layout on real phones/tablets (no browser automation in this environment).
 
 ## Gap-closing against a reference grammar ✅ (A1–B1 done)
-See `BOOK_GAP_MAP.md`. Added four modules (18 lessons): **A1.2 Nouns, numbers and -re verbs** (gender endings, plurals and nouns for people, numbers above 100, ordinals/fractions/percentages, regular -re verbs); **A2.1 Asking and answering questions**; **A2.1 Useful verb structures** (venir de / en train de, causative faire, reciprocal and idiomatic pronominals, croire/connaître/vivre/suivre/recevoir, exclamations); **A2.2 Prepositions**. Remaining from the map: tag questions, past infinitive, futur antérieur and the rest of the B2 column.
+See `BOOK_GAP_MAP.md`. Added four modules (18 lessons): **A1.2 Nouns, numbers and -re verbs** (gender endings, plurals and nouns for people, numbers above 100, ordinals/fractions/percentages, regular -re verbs); **A2.1 Asking and answering questions**; **A2.1 Useful verb structures** (venir de / en train de, causative faire, reciprocal and idiomatic pronominals, croire/connaître/vivre/suivre/recevoir, exclamations); **A2.2 Prepositions**. Also closed: tag questions, animal-name gender pairs and the -eindre/-aindre/-oindre verbs. Remaining from the map: only the B2 column (past infinitive, futur antérieur, etc.).
 
 ## Next: Phase 3 — Grammar and vocabulary
 Grammar library with conjugation tables, vocabulary database, flashcards, SM-2 spaced repetition, search.

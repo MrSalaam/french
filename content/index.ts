@@ -29,6 +29,7 @@ import { formalRegister, formalLetter, workplaceListening, workplaceReading, hyp
 import { passive, reportedSpeech, mediaNews, articleReading, socialIssues } from './b1/society'
 import { relativesDont, pronounsAdvanced, connectors, adviceRelationships, writeArgument, review1 } from './b1/advice'
 import { ASSESSMENTS_B1 } from './b1/assessments'
+import { EXTRA_ASSESSMENT, animals, eindreVerbs, qTags } from './gaps'
 import { ASSESSMENT_A12_NOUNS, bigNumbers, genderEndings, ordinalsFractions, plurals, reVerbs } from './a12/nouns'
 import { ASSESSMENT_A21_STRUCTURES, causative, exclamations, irregularMore, pronominalMore, recentPast } from './a21/structures'
 import { ASSESSMENT_A21_QUESTIONS, qForms, qIndirect, qListening, qWords } from './a21/questions'
@@ -129,6 +130,9 @@ export const LESSON_CONTENT: Record<string, LessonContentSeed> = {
   'a21-q-words': qWords,
   'a21-q-indirect': qIndirect,
   'a21-q-listening': qListening,
+  'a21-q-tags': qTags,
+  'a12-animals': animals,
+  'a21-eindre-verbs': eindreVerbs,
   'a21-recent-past': recentPast,
   'a21-causative': causative,
   'a21-pronominal-more': pronominalMore,
@@ -197,6 +201,8 @@ export const LESSON_CONTENT: Record<string, LessonContentSeed> = {
   'b1-review': review1,
 }
 
+const withExtra = (a: { count: number; questions: QuestionSeed[] }, slug: keyof typeof EXTRA_ASSESSMENT) => ({ ...a, questions: [...a.questions, ...EXTRA_ASSESSMENT[slug]] })
+
 /** Module slug → assessment questions (all stages). */
-export const ASSESSMENTS: Record<string, { count: number; questions: QuestionSeed[] }> = { ...ASSESSMENTS_A11, ...ASSESSMENTS_A12, ...ASSESSMENTS_A12B, ...ASSESSMENTS_A21, ...ASSESSMENTS_A22, ...ASSESSMENTS_B1, 'a21-questions': ASSESSMENT_A21_QUESTIONS, 'a21-verb-structures': ASSESSMENT_A21_STRUCTURES, 'a12-nouns-numbers': ASSESSMENT_A12_NOUNS, 'a22-prepositions': ASSESSMENT_A22_PREPOSITIONS }
+export const ASSESSMENTS: Record<string, { count: number; questions: QuestionSeed[] }> = { ...ASSESSMENTS_A11, ...ASSESSMENTS_A12, ...ASSESSMENTS_A12B, ...ASSESSMENTS_A21, ...ASSESSMENTS_A22, ...ASSESSMENTS_B1, 'a21-questions': withExtra(ASSESSMENT_A21_QUESTIONS, 'a21-questions'), 'a21-verb-structures': withExtra(ASSESSMENT_A21_STRUCTURES, 'a21-verb-structures'), 'a12-nouns-numbers': withExtra(ASSESSMENT_A12_NOUNS, 'a12-nouns-numbers'), 'a22-prepositions': ASSESSMENT_A22_PREPOSITIONS }
 export { PLACEMENT } from './placement'

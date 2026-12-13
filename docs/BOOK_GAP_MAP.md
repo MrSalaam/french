@@ -11,14 +11,14 @@ Legend: ✅ covered · 🟡 thin / partial · ⬜ missing
 | Book ch. | Topic | Ours | Status |
 |---|---|---|---|
 | 1 | Articles (definite, indefinite, partitive), geographic nouns, dates | a11-articles, a12-partitive, a11-days-months | ✅ (country/city nouns 🟡) |
-| 2–3 | Noun gender endings, people/animal nouns, nouns with two genders, regions, plants, holidays | a11-gender, **a12-gender-endings, a12-plurals** | ✅ built (animal-name pairs and regional nouns not covered) |
+| 2–3 | Noun gender endings, people/animal nouns, nouns with two genders, regions, plants, holidays | a11-gender, **a12-gender-endings, a12-plurals** | ✅ built, incl. animal-name pairs (a12-animals); regional nouns not covered |
 | 4 | Numbers | a11-numbers-*, **a12-numbers-big, a12-ordinals-fractions** | ✅ built |
 | 5 | Themed vocabulary: communication, opinions, advice, relationships, home, science, IT/web, leisure | many A1–B1 vocab lessons | 🟡 missing science, housekeeping, IT/website instructions |
 | 6 | Sentence building, word order | a12-negation, a12-cest-ilya | 🟡 no dedicated word-order lesson |
-| 7 | Questions: inversion, est-ce que, qui/que/qu'est-ce qui, interrogative adverbs, tag questions | a12-questions + **a21-questions module (4 lessons)** | ✅ built (tag questions not covered) |
+| 7 | Questions: inversion, est-ce que, qui/que/qu'est-ce qui, interrogative adverbs, tag questions | a12-questions + **a21-questions module (4 lessons)** | ✅ built, incl. tag questions (a21-q-tags) |
 | 8 | Exclamations, interjections, commands | a12-imperative, **a21-exclamations** | ✅ built |
 | 9 | Clause types, conjunctions: cause, "that" clauses, indirect questions, concession, consequence | a22-cause-consequence, b1-connectors | 🟡 indirect questions and completive clauses missing |
-| 10–12 | Present tense: -er, -ir, -re, spelling changes, irregulars, -oir verbs, -eindre/-aindre, il s'agit de | a12-er/ir-verbs, a12-irregular, a12-more-verbs-1, a12-spelling-verbs, **a12-re-verbs, a21-irregular-more** | ✅ built (craindre/peindre family not covered) |
+| 10–12 | Present tense: -er, -ir, -re, spelling changes, irregulars, -oir verbs, -eindre/-aindre, il s'agit de | a12-er/ir-verbs, a12-irregular, a12-more-verbs-1, a12-spelling-verbs, **a12-re-verbs, a21-irregular-more** | ✅ built, incl. the -eindre family (a21-eindre-verbs) |
 | 13 | Near future, recent past (venir de), causative faire + infinitive | a12-futur-proche, **a21-recent-past, a21-causative** | ✅ built |
 | 14 | Pronominal verbs: reflexive, reciprocal, passive, idiomatic | a12-spelling-verbs, a21-reflexive, **a21-pronominal-more** | ✅ built |
 | 15 | Passé composé, irregular participles | a21-pc-*, b1-past-agreement | ✅ |

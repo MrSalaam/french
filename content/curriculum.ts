@@ -125,6 +125,7 @@ export const CURRICULUM: StageSeed[] = [
         { slug: 'a12-numbers-big', title: 'Numbers above 100, years and prices', kind: 'VOCABULARY', objective: 'Say and understand numbers to millions, years and prices, with the cent / mille rules.' },
         { slug: 'a12-ordinals-fractions', title: 'Ordinals, fractions and percentages', kind: 'VOCABULARY', objective: 'Use ordinals, dates, fractions, percentages and approximate quantities.' },
         { slug: 'a12-re-verbs', title: 'Regular -RE verbs', kind: 'GRAMMAR', objective: 'Conjugate attendre, répondre, vendre and similar verbs in the present, past and imperative.' },
+        { slug: 'a12-animals', title: 'Animals and their genders', kind: 'VOCABULARY', objective: 'Use male and female animal names and the animals that keep one fixed gender.' },
       ]),
       m('a12-read-write', 'Reading and writing for everyday life', 'Read signs and notices; fill in forms; write a postcard, a message and a friendly email; link ideas with simple connectors.', [
         { slug: 'a12-signs-notices', title: 'Reading signs, notices and ads', kind: 'READING', objective: 'Understand common signs, notices, timetables and short advertisements.' },
@@ -171,6 +172,7 @@ export const CURRICULUM: StageSeed[] = [
         { slug: 'a21-q-words', title: 'Question words: où, quand, qui, que, quel…', kind: 'GRAMMAR', objective: 'Choose the right question word, including qui / qu’est-ce qui / qu’est-ce que and quoi after a preposition.' },
         { slug: 'a21-q-indirect', title: 'Indirect questions', kind: 'GRAMMAR', objective: 'Report a question with si, ce que, ce qui and question words, with no inversion.' },
         { slug: 'a21-q-listening', title: 'Listening: interviews and surveys', kind: 'LISTENING', objective: 'Identify what a spoken question is asking for after one listen.' },
+        { slug: 'a21-q-tags', title: 'Tag questions: n’est-ce pas, non, hein', kind: 'GRAMMAR', objective: 'Ask for agreement with n’est-ce pas and informal tags, and answer negative statements with si.' },
       ]),
       m('a21-verb-structures', 'Useful verb structures', 'Use venir de, être en train de, causative faire, more pronominal verbs, more irregular verbs and exclamations.', [
         { slug: 'a21-recent-past', title: 'Just done, in progress, about to', kind: 'GRAMMAR', objective: 'Use venir de, être en train de and être sur le point de, in the present and the past.' },
@@ -178,6 +180,7 @@ export const CURRICULUM: StageSeed[] = [
         { slug: 'a21-pronominal-more', title: 'Reciprocal and idiomatic pronominal verbs', kind: 'GRAMMAR', objective: 'Use reciprocal, idiomatic and passive-sense pronominal verbs and make the past participle agree correctly.' },
         { slug: 'a21-irregular-more', title: 'Croire, connaître, vivre, suivre, recevoir', kind: 'GRAMMAR', objective: 'Conjugate five more irregular verbs and choose between savoir and connaître.' },
         { slug: 'a21-exclamations', title: 'Exclamations and interjections', kind: 'GRAMMAR', objective: 'Express surprise, admiration and disappointment with quel, que, comme and common interjections.' },
+        { slug: 'a21-eindre-verbs', title: 'Peindre, craindre, joindre and their family', kind: 'GRAMMAR', objective: 'Conjugate verbs in -eindre, -aindre and -oindre, including éteindre, atteindre, rejoindre and se plaindre.' },
       ]),
       m('a21-pronouns', 'Object pronouns', 'Use direct and indirect object pronouns, y and en.', [
         { slug: 'a21-cod', title: 'Direct object pronouns', kind: 'GRAMMAR', objective: 'Replace a direct object with me, te, le, la, l’, nous, vous, les.' },
