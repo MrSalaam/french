@@ -1,4 +1,4 @@
-import type { LessonContentSeed } from './types'
+import type { LessonContentSeed, QuestionSeed } from './types'
 import { accents, alphabet, silent, vowels } from './a11/sounds'
 import { etre, greet, introduce, nationalities, pronouns } from './a11/greetings'
 import { daysMonths, numbers100, numbers20, time } from './a11/numbers'
@@ -29,6 +29,8 @@ import { formalRegister, formalLetter, workplaceListening, workplaceReading, hyp
 import { passive, reportedSpeech, mediaNews, articleReading, socialIssues } from './b1/society'
 import { relativesDont, pronounsAdvanced, connectors, adviceRelationships, writeArgument, review1 } from './b1/advice'
 import { ASSESSMENTS_B1 } from './b1/assessments'
+import { ASSESSMENT_A21_QUESTIONS, qForms, qIndirect, qListening, qWords } from './a21/questions'
+import { ASSESSMENT_A22_PREPOSITIONS, prepPlace, prepReading, prepTime, prepVerbs } from './a22/prepositions'
 import { appointments, invitations, repeatHelp, weather } from './a12/functions'
 import { devoirFalloir, imperative, moreVerbs1, spellingVerbs, tonicPronouns } from './a12/verbs2'
 import { jobs, leisure, objectsMeasures, peopleRelations, transportTravel } from './a12/lexicon'
@@ -121,6 +123,10 @@ export const LESSON_CONTENT: Record<string, LessonContentSeed> = {
   'a21-y-en': yEn,
   'a21-pronoun-position': pronounPosition,
   'a21-review': review21,
+  'a21-q-forms': qForms,
+  'a21-q-words': qWords,
+  'a21-q-indirect': qIndirect,
+  'a21-q-listening': qListening,
 
   'a22-imparfait-form': imparfaitForm,
   'a22-pc-vs-imparfait': pcVsImparfait,
@@ -146,6 +152,10 @@ export const LESSON_CONTENT: Record<string, LessonContentSeed> = {
   'a22-services-listening': servicesListening,
   'a22-complaint': complaint,
   'a22-review': review22,
+  'a22-prep-place': prepPlace,
+  'a22-prep-time': prepTime,
+  'a22-prep-verbs': prepVerbs,
+  'a22-prep-reading': prepReading,
 
   'b1-plus-que-parfait': plusQueParfait,
   'b1-past-agreement': pastAgreement,
@@ -176,5 +186,5 @@ export const LESSON_CONTENT: Record<string, LessonContentSeed> = {
 }
 
 /** Module slug → assessment questions (all stages). */
-export const ASSESSMENTS = { ...ASSESSMENTS_A11, ...ASSESSMENTS_A12, ...ASSESSMENTS_A12B, ...ASSESSMENTS_A21, ...ASSESSMENTS_A22, ...ASSESSMENTS_B1 }
+export const ASSESSMENTS: Record<string, { count: number; questions: QuestionSeed[] }> = { ...ASSESSMENTS_A11, ...ASSESSMENTS_A12, ...ASSESSMENTS_A12B, ...ASSESSMENTS_A21, ...ASSESSMENTS_A22, ...ASSESSMENTS_B1, 'a21-questions': ASSESSMENT_A21_QUESTIONS, 'a22-prepositions': ASSESSMENT_A22_PREPOSITIONS }
 export { PLACEMENT } from './placement'

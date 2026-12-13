@@ -12,7 +12,7 @@ Auth (DB-backed sessions), design system, shell/navigation, dashboard, curriculu
 - Cumulative stage review lesson drawing from every lesson in the stage.
 - **Stage exams:** mixed exam drawn evenly from every module; pass needs the mastery threshold overall AND 50% in each module; shows which modules to revisit; gates the next stage.
 - Question selection prefers items not seen in recent attempts.
-- Content: all 132 lessons of stages A1.1, A1.2, A2.1, A2.2 and B1 (28 modules, 1,967 questions) — extended after a research-based gap analysis against CEFR-derived reference tables (see `CURRICULUM_BLUEPRINT.md`), validated at seed time (`content/validate.ts`). A module is either fully authored (all lessons + an assessment) or not started.
+- Content: all 140 lessons of stages A1.1, A1.2, A2.1, A2.2 and B1 (30 modules, 2,139 questions) — extended after a research-based gap analysis against CEFR-derived reference tables (see `CURRICULUM_BLUEPRINT.md`), validated at seed time (`content/validate.ts`). A module is either fully authored (all lessons + an assessment) or not started.
 - Anti-cheat: answers/explanations never sent before submission; attempts are owner-scoped, single-use; study time measured from server timestamps (capped); score never accepted from the client.
 - 78 automated tests (domain, integration against Postgres, a check that every one of the 901 questions is answerable correctly (1,967), an end-to-end A1.2 module flow, and stage-exam gating including the weak-section rule).
 
@@ -23,6 +23,9 @@ Auth (DB-backed sessions), design system, shell/navigation, dashboard, curriculu
 - Placement does not test speaking or writing yet.
 - A1.1 content was written by the platform author and needs review by a fluent French speaker/teacher before real students rely on it.
 - Not yet verified: visual layout on real phones/tablets (no browser automation in this environment).
+
+## Gap-closing against a reference grammar (in progress)
+See `BOOK_GAP_MAP.md`. Done: **A2.1 Asking and answering questions** (yes/no forms, question words, indirect questions, listening) and **A2.2 Prepositions** (places/countries/provinces, time, verbs + à/de, itinerary reading). Next in that list: gender and numbers beyond 100, venir de / causative faire / reciprocal pronominals, exclamations, regular -re verbs; then the B2 stage.
 
 ## Next: Phase 3 — Grammar and vocabulary
 Grammar library with conjugation tables, vocabulary database, flashcards, SM-2 spaced repetition, search.

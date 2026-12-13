@@ -159,6 +159,12 @@ export const CURRICULUM: StageSeed[] = [
         { slug: 'a21-describe-home', title: 'Describing your home', kind: 'SPEAKING', objective: 'Describe your home and neighbourhood in a short spoken presentation.' },
         { slug: 'a21-landlord-email', title: 'Writing to a landlord', kind: 'WRITING', objective: 'Write a polite, formal message about a rental or a problem.' },
       ]),
+      m('a21-questions', 'Asking and answering questions', 'Ask any kind of question, formally or casually, and report questions indirectly.', [
+        { slug: 'a21-q-forms', title: 'Yes/no questions: intonation, est-ce que, inversion', kind: 'GRAMMAR', objective: 'Ask yes/no questions three ways and answer negative questions with si.' },
+        { slug: 'a21-q-words', title: 'Question words: où, quand, qui, que, quel…', kind: 'GRAMMAR', objective: 'Choose the right question word, including qui / qu’est-ce qui / qu’est-ce que and quoi after a preposition.' },
+        { slug: 'a21-q-indirect', title: 'Indirect questions', kind: 'GRAMMAR', objective: 'Report a question with si, ce que, ce qui and question words, with no inversion.' },
+        { slug: 'a21-q-listening', title: 'Listening: interviews and surveys', kind: 'LISTENING', objective: 'Identify what a spoken question is asking for after one listen.' },
+      ]),
       m('a21-pronouns', 'Object pronouns', 'Use direct and indirect object pronouns, y and en.', [
         { slug: 'a21-cod', title: 'Direct object pronouns', kind: 'GRAMMAR', objective: 'Replace a direct object with me, te, le, la, l’, nous, vous, les.' },
         { slug: 'a21-coi', title: 'Indirect object pronouns', kind: 'GRAMMAR', objective: 'Replace an indirect object with me, te, lui, nous, vous, leur.' },
@@ -199,6 +205,12 @@ export const CURRICULUM: StageSeed[] = [
         { slug: 'a22-adverbs-ment', title: 'Adverbs in -ment and their position', kind: 'GRAMMAR', objective: 'Form adverbs and place them correctly.' },
         { slug: 'a22-culture-leisure', title: 'Culture, arts and traditions', kind: 'VOCABULARY', objective: 'Talk about films, music, books, shows and traditions.' },
         { slug: 'a22-environment-tech', title: 'Environment and technology', kind: 'VOCABULARY', objective: 'Talk about nature, ecology, the internet and everyday technology.' },
+      ]),
+      m('a22-prepositions', 'Prepositions', 'Use the right preposition for places, countries, time and common verbs.', [
+        { slug: 'a22-prep-place', title: 'Places, countries and cities', kind: 'GRAMMAR', objective: 'Say in/to/from a city, country or province, and describe positions with dans, sur, chez, entre…' },
+        { slug: 'a22-prep-time', title: 'Prepositions of time', kind: 'GRAMMAR', objective: 'Choose between dans / en, pendant / depuis / il y a / pour, and use jusqu’à, vers, de… à…' },
+        { slug: 'a22-prep-verbs', title: 'Verbs and their prepositions', kind: 'GRAMMAR', objective: 'Use à, de or no preposition after common verbs, before nouns and infinitives.' },
+        { slug: 'a22-prep-reading', title: 'Reading: an itinerary email', kind: 'READING', objective: 'Understand prepositions of place, time and manner in a real message.' },
       ]),
       m('a22-services', 'Services and linking ideas', 'Handle services and problems; use qui/que/où and connect ideas with cause and consequence.', [
         { slug: 'a22-relatives', title: 'Relative pronouns: qui, que, où', kind: 'GRAMMAR', objective: 'Join sentences with qui, que and où.' },
