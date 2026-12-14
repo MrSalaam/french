@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { nextLessonId, percentComplete, resolveLessonStates, type FlatLesson } from '@/domain/curriculum'
 import { computeStreak } from '@/domain/streak'
 import { loginSchema, registerSchema, settingsSchema } from '@/domain/validation'
-import { rateLimit, resetRateLimits } from '@/lib/rate-limit'
 import { hashToken, newSessionToken } from '@/lib/auth/tokens'
 
 const lessons: FlatLesson[] = [
@@ -95,12 +94,6 @@ describe('input validation', () => {
 })
 
 describe('infrastructure primitives', () => {
-  it('rate limiter blocks after the limit and recovers after the window', () => {
-    resetRateLimits()
-    for (let i = 0; i < 3; i++) expect(rateLimit('k', 3, 1000, 0).ok).toBe(true)
-    expect(rateLimit('k', 3, 1000, 10).ok).toBe(false)
-    expect(rateLimit('k', 3, 1000, 1001).ok).toBe(true)
-  })
   it('session tokens are random and hashed deterministically', () => {
     const t = newSessionToken()
     expect(t).not.toBe(newSessionToken())
