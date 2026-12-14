@@ -13,6 +13,13 @@ const SKILL: Record<string, string> = {
   SPEAKING: 'speaking', WRITING: 'writing', REVIEW: 'review',
 }
 
+/** Runs independent writes a few at a time: each is a network round trip, so this is much faster than one by one. */
+async function inBatches<T>(items: T[], fn: (item: T, index: number) => Promise<unknown>, size = 8) {
+  for (let i = 0; i < items.length; i += size) {
+    await Promise.all(items.slice(i, i + size).map((item, j) => fn(item, i + j)))
+  }
+}
+
 /** Writes one question (and its options) in place, keyed by a stable authoring key. */
 async function upsertQuestion(
   key: string,
@@ -82,11 +89,11 @@ async function main() {
           create: { moduleId: mdl.id, questionCount: assessment.count },
         })
         const keep: string[] = []
-        for (const [i, q] of assessment.questions.entries()) {
+        await inBatches(assessment.questions, (q, i) => {
           const key = `${mod.slug}:a:${i + 1}`
           keep.push(key)
-          await upsertQuestion(key, q, { purpose: 'ASSESSMENT', moduleId: mdl.id, topic: mod.title, skill: 'assessment' })
-        }
+          return upsertQuestion(key, q, { purpose: 'ASSESSMENT', moduleId: mdl.id, topic: mod.title, skill: 'assessment' })
+        })
         await db.question.deleteMany({ where: { moduleId: mdl.id, purpose: 'ASSESSMENT', key: { notIn: keep } } })
       }
       // Same for lessons: (moduleId, order) is unique.
@@ -106,22 +113,22 @@ async function main() {
           create: { lessonId: l.id, blocks: content.blocks },
         })
         const keep: string[] = []
-        for (const [i, q] of content.questions.entries()) {
+        await inBatches(content.questions, (q, i) => {
           const key = `${lesson.slug}:p:${i + 1}`
           keep.push(key)
-          await upsertQuestion(key, q, { purpose: 'PRACTICE', lessonId: l.id, topic: lesson.title, skill: SKILL[lesson.kind] })
-        }
+          return upsertQuestion(key, q, { purpose: 'PRACTICE', lessonId: l.id, topic: lesson.title, skill: SKILL[lesson.kind] })
+        })
         await db.question.deleteMany({ where: { lessonId: l.id, purpose: 'PRACTICE', key: { notIn: keep } } })
       }
     }
   }
 
   const keepPlacement: string[] = []
-  for (const [i, q] of PLACEMENT.entries()) {
+  await inBatches(PLACEMENT, (q, i) => {
     const key = `placement:${String(i + 1).padStart(2, '0')}`
     keepPlacement.push(key)
-    await upsertQuestion(key, q, { purpose: 'PLACEMENT', topic: 'Placement', skill: 'placement' })
-  }
+    return upsertQuestion(key, q, { purpose: 'PLACEMENT', topic: 'Placement', skill: 'placement' })
+  })
   await db.question.deleteMany({ where: { purpose: 'PLACEMENT', key: { notIn: keepPlacement } } })
 
   const [stages, modules, lessons, questions, content] = await Promise.all([
@@ -137,9 +144,9 @@ async function run() {
       await main()
       return
     } catch (e) {
-      if (attempt >= 5) throw e
+      if (attempt >= 12) throw e
       console.error(`Seed attempt ${attempt} failed (${(e as Error).message.split('\n')[0]}); retrying...`)
-      await new Promise((r) => setTimeout(r, 3000 * attempt))
+      await new Promise((r) => setTimeout(r, Math.min(5000 * attempt, 30000)))
     }
   }
 }
