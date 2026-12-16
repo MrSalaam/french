@@ -2,7 +2,9 @@
 // dependency-free: the browser has to know a clip's key inside the tap handler (iOS only plays audio
 // that starts synchronously from a tap), which rules out async crypto.subtle.
 
-export const AUDIO_VOICE = 'Kore'
+// Canadian French (TCF Canada). Changing the voice changes every key, so clips would need regenerating.
+export const AUDIO_LANGUAGE = 'fr-CA'
+export const AUDIO_VOICE = 'fr-CA-Neural2-A'
 
 /** The exact text we speak: whitespace collapsed so equivalent strings share one recording. */
 export const normaliseSpeakText = (text: string) => text.replace(/\s+/g, ' ').trim()

@@ -30,7 +30,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind 4 · PostgreSQL 17
 
 External services (all server-side, keys in env, behind interfaces so providers are swappable):
 - **LLM gateway**: OpenRouter, configurable model per task (tutor, writing marking, speaking marking). Structured JSON output validated with Zod.
-- **TTS**: ElevenLabs / Azure Neural (fr-CA, fr-FR, fr-BE, fr-CH voices), generated once and stored as audio assets. Browser TTS is a dev fallback only.
+- **TTS**: Google Cloud Text-to-Speech (fr-CA Neural2 voice), generated once by `scripts/generate-audio.ts` and stored in the `AudioClip` table (MP3), served by `/api/audio/[key]` with Range support (iOS needs it). Needs `GOOGLE_TTS_API_KEY`. Browser TTS stays as the fallback when a clip is missing. (Gemini TTS was tried first: the free tier allows only ~10 requests/day/model.)
 - **STT**: Whisper-class API (OpenAI / Deepgram) for transcripts.
 - **Pronunciation**: Azure Speech Pronunciation Assessment (the only measured pronunciation signal; everything else is labelled AI estimate).
 - **Object storage**: S3-compatible (R2/S3) for audio; local disk in dev.
