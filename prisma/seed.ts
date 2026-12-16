@@ -4,6 +4,7 @@ import { PrismaClient } from '../src/generated/prisma/client'
 import { CURRICULUM } from '../content/curriculum'
 import { ASSESSMENTS, LESSON_CONTENT, PLACEMENT } from '../content'
 import { validateContent } from '../content/validate'
+import { collectVocabulary } from '../content/vocabulary'
 import type { QuestionSeed } from '../content/types'
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) })
@@ -66,6 +67,7 @@ async function main() {
     return
   }
 
+  const lessonIds = new Map<string, string>()
   for (const [si, stage] of CURRICULUM.entries()) {
     const s = await db.curriculumStage.upsert({
       where: { code: stage.code },
@@ -105,6 +107,7 @@ async function main() {
           update: { ...data, moduleId: mdl.id },
           create: { ...data, slug: lesson.slug, moduleId: mdl.id },
         })
+        lessonIds.set(lesson.slug, l.id)
         const content = LESSON_CONTENT[lesson.slug]
         if (!content) continue
         await db.lessonContent.upsert({
@@ -123,6 +126,17 @@ async function main() {
     }
   }
 
+  // Vocabulary bank: one card per phrase-table entry. Keyed by the phrase, so re-seeding updates in place and
+  // students' card progress survives; a card is only deleted when its phrase left the content and nobody has studied it.
+  const vocab = collectVocabulary()
+  await inBatches(vocab, (v) => {
+    const lessonId = lessonIds.get(v.lessonSlug)
+    if (!lessonId) throw new Error(`vocabulary: unknown lesson ${v.lessonSlug}`)
+    const data = { fr: v.fr, en: v.en, note: v.note ?? null, lessonId, position: v.position }
+    return db.vocabularyItem.upsert({ where: { key: v.key }, update: data, create: { key: v.key, ...data } })
+  })
+  await db.vocabularyItem.deleteMany({ where: { key: { notIn: vocab.map((v) => v.key) }, progress: { none: {} } } })
+
   const keepPlacement: string[] = []
   await inBatches(PLACEMENT, (q, i) => {
     const key = `placement:${String(i + 1).padStart(2, '0')}`
@@ -131,10 +145,10 @@ async function main() {
   })
   await db.question.deleteMany({ where: { purpose: 'PLACEMENT', key: { notIn: keepPlacement } } })
 
-  const [stages, modules, lessons, questions, content] = await Promise.all([
-    db.curriculumStage.count(), db.module.count(), db.lesson.count(), db.question.count(), db.lessonContent.count(),
+  const [stages, modules, lessons, questions, content, words] = await Promise.all([
+    db.curriculumStage.count(), db.module.count(), db.lesson.count(), db.question.count(), db.lessonContent.count(), db.vocabularyItem.count(),
   ])
-  console.log(`Seeded ${stages} stages, ${modules} modules, ${lessons} lessons (${content} with content), ${questions} questions`)
+  console.log(`Seeded ${stages} stages, ${modules} modules, ${lessons} lessons (${content} with content), ${questions} questions, ${words} vocabulary cards`)
 }
 
 /** The seed is idempotent, so a dropped connection is safe to retry from the start. */
@@ -144,7 +158,10 @@ async function run() {
       await main()
       return
     } catch (e) {
-      if (attempt >= 12) throw e
+      // Only network trouble is worth retrying; a bug in the content or the code should fail straight away.
+      const text = `${(e as { code?: string }).code ?? ''} ${(e as Error).message}`
+      const transient = /ETIMEDOUT|ECONNRESET|ECONNREFUSED|ENOTFOUND|ConnectionClosed|P1001|P1002|P1017|terminating connection|timeout/i.test(text)
+      if (!transient || attempt >= 12) throw e
       console.error(`Seed attempt ${attempt} failed (${(e as Error).message.split('\n')[0]}); retrying...`)
       await new Promise((r) => setTimeout(r, Math.min(5000 * attempt, 30000)))
     }

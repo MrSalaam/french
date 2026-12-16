@@ -27,5 +27,19 @@ Auth (DB-backed sessions), design system, shell/navigation, dashboard, curriculu
 ## Gap-closing against a reference grammar ✅ (A1–B1 done)
 See `BOOK_GAP_MAP.md`. Added four modules (18 lessons): **A1.2 Nouns, numbers and -re verbs** (gender endings, plurals and nouns for people, numbers above 100, ordinals/fractions/percentages, regular -re verbs); **A2.1 Asking and answering questions**; **A2.1 Useful verb structures** (venir de / en train de, causative faire, reciprocal and idiomatic pronominals, croire/connaître/vivre/suivre/recevoir, exclamations); **A2.2 Prepositions**. Also closed: tag questions, animal-name gender pairs and the -eindre/-aindre/-oindre verbs. Remaining from the map: only the B2 column (past infinitive, futur antérieur, etc.).
 
-## Next: Phase 3 — Grammar and vocabulary
-Grammar library with conjugation tables, vocabulary database, flashcards, SM-2 spaced repetition, search.
+## Phase 3 — Vocabulary and grammar ✅
+- **Vocabulary bank:** 879 cards seeded from every phrase table in the lessons (`content/vocabulary.ts`), in curriculum order. Cards only unlock with the lesson that teaches them.
+- **Flashcards with spaced repetition:** four-button SM-2 variant (`src/domain/srs.ts`, unit-tested). The server computes every schedule from stored state; the client only says which button was pressed. New cards per day follow the student's *new words per day* setting. Forgotten cards return within 10 minutes. Keyboard: Space to reveal, 1-4 to grade. Each card plays its recording.
+- **Word bank:** searchable list of unlocked words with a New / Learning / Learned status.
+- **Grammar library:** `/grammar` lists every grammar lesson's notes (readable at any time, practice stays gated), searchable by English or French term, accents ignored (`subjonctif` finds the subjunctive lessons).
+- Learning area is separate from the dashboard (own layout and top bar); see `src/app/(learn)`.
+- Audio: stored Piper recordings (see `AUDIO.md`).
+- 97 automated tests.
+
+**Known limits**
+- Cards are recognition only (French to English). Typed recall and English-to-French are not built.
+- The vocabulary comes from phrase tables only, not from the plain tables (verb forms, endings).
+- There is no conjugation tool yet; conjugation tables live inside lesson notes.
+
+## Next: Phase 4 — Listening and reading labs
+Timed TCF-format papers (39 questions, recordings played once), original items.

@@ -257,6 +257,7 @@ export type LessonWhereInput = {
   content?: Prisma.XOR<Prisma.LessonContentNullableScalarRelationFilter, Prisma.LessonContentWhereInput> | null
   questions?: Prisma.QuestionListRelationFilter
   attempts?: Prisma.ExerciseAttemptListRelationFilter
+  vocabulary?: Prisma.VocabularyItemListRelationFilter
 }
 
 export type LessonOrderByWithRelationInput = {
@@ -274,6 +275,7 @@ export type LessonOrderByWithRelationInput = {
   content?: Prisma.LessonContentOrderByWithRelationInput
   questions?: Prisma.QuestionOrderByRelationAggregateInput
   attempts?: Prisma.ExerciseAttemptOrderByRelationAggregateInput
+  vocabulary?: Prisma.VocabularyItemOrderByRelationAggregateInput
 }
 
 export type LessonWhereUniqueInput = Prisma.AtLeast<{
@@ -295,6 +297,7 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   content?: Prisma.XOR<Prisma.LessonContentNullableScalarRelationFilter, Prisma.LessonContentWhereInput> | null
   questions?: Prisma.QuestionListRelationFilter
   attempts?: Prisma.ExerciseAttemptListRelationFilter
+  vocabulary?: Prisma.VocabularyItemListRelationFilter
 }, "id" | "slug" | "moduleId_order">
 
 export type LessonOrderByWithAggregationInput = {
@@ -343,6 +346,7 @@ export type LessonCreateInput = {
   content?: Prisma.LessonContentCreateNestedOneWithoutLessonInput
   questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateInput = {
@@ -359,6 +363,7 @@ export type LessonUncheckedCreateInput = {
   content?: Prisma.LessonContentUncheckedCreateNestedOneWithoutLessonInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptUncheckedCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUpdateInput = {
@@ -375,6 +380,7 @@ export type LessonUpdateInput = {
   content?: Prisma.LessonContentUpdateOneWithoutLessonNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateInput = {
@@ -391,6 +397,7 @@ export type LessonUncheckedUpdateInput = {
   content?: Prisma.LessonContentUncheckedUpdateOneWithoutLessonNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUncheckedUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyInput = {
@@ -603,6 +610,20 @@ export type LessonUpdateOneRequiredWithoutAttemptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutAttemptsInput, Prisma.LessonUpdateWithoutAttemptsInput>, Prisma.LessonUncheckedUpdateWithoutAttemptsInput>
 }
 
+export type LessonCreateNestedOneWithoutVocabularyInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutVocabularyInput, Prisma.LessonUncheckedCreateWithoutVocabularyInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutVocabularyInput
+  connect?: Prisma.LessonWhereUniqueInput
+}
+
+export type LessonUpdateOneRequiredWithoutVocabularyNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutVocabularyInput, Prisma.LessonUncheckedCreateWithoutVocabularyInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutVocabularyInput
+  upsert?: Prisma.LessonUpsertWithoutVocabularyInput
+  connect?: Prisma.LessonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutVocabularyInput, Prisma.LessonUpdateWithoutVocabularyInput>, Prisma.LessonUncheckedUpdateWithoutVocabularyInput>
+}
+
 export type LessonCreateWithoutModuleInput = {
   id?: string
   order: number
@@ -616,6 +637,7 @@ export type LessonCreateWithoutModuleInput = {
   content?: Prisma.LessonContentCreateNestedOneWithoutLessonInput
   questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutModuleInput = {
@@ -631,6 +653,7 @@ export type LessonUncheckedCreateWithoutModuleInput = {
   content?: Prisma.LessonContentUncheckedCreateNestedOneWithoutLessonInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptUncheckedCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutModuleInput = {
@@ -687,6 +710,7 @@ export type LessonCreateWithoutProgressInput = {
   content?: Prisma.LessonContentCreateNestedOneWithoutLessonInput
   questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutProgressInput = {
@@ -702,6 +726,7 @@ export type LessonUncheckedCreateWithoutProgressInput = {
   content?: Prisma.LessonContentUncheckedCreateNestedOneWithoutLessonInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptUncheckedCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutProgressInput = {
@@ -733,6 +758,7 @@ export type LessonUpdateWithoutProgressInput = {
   content?: Prisma.LessonContentUpdateOneWithoutLessonNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutProgressInput = {
@@ -748,6 +774,7 @@ export type LessonUncheckedUpdateWithoutProgressInput = {
   content?: Prisma.LessonContentUncheckedUpdateOneWithoutLessonNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUncheckedUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateWithoutContentInput = {
@@ -763,6 +790,7 @@ export type LessonCreateWithoutContentInput = {
   progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
   questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutContentInput = {
@@ -778,6 +806,7 @@ export type LessonUncheckedCreateWithoutContentInput = {
   progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptUncheckedCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutContentInput = {
@@ -809,6 +838,7 @@ export type LessonUpdateWithoutContentInput = {
   progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutContentInput = {
@@ -824,6 +854,7 @@ export type LessonUncheckedUpdateWithoutContentInput = {
   progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUncheckedUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateWithoutQuestionsInput = {
@@ -839,6 +870,7 @@ export type LessonCreateWithoutQuestionsInput = {
   progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
   content?: Prisma.LessonContentCreateNestedOneWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutQuestionsInput = {
@@ -854,6 +886,7 @@ export type LessonUncheckedCreateWithoutQuestionsInput = {
   progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
   content?: Prisma.LessonContentUncheckedCreateNestedOneWithoutLessonInput
   attempts?: Prisma.ExerciseAttemptUncheckedCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutQuestionsInput = {
@@ -885,6 +918,7 @@ export type LessonUpdateWithoutQuestionsInput = {
   progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
   content?: Prisma.LessonContentUpdateOneWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutQuestionsInput = {
@@ -900,6 +934,7 @@ export type LessonUncheckedUpdateWithoutQuestionsInput = {
   progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
   content?: Prisma.LessonContentUncheckedUpdateOneWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUncheckedUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateWithoutAttemptsInput = {
@@ -915,6 +950,7 @@ export type LessonCreateWithoutAttemptsInput = {
   progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
   content?: Prisma.LessonContentCreateNestedOneWithoutLessonInput
   questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutAttemptsInput = {
@@ -930,6 +966,7 @@ export type LessonUncheckedCreateWithoutAttemptsInput = {
   progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
   content?: Prisma.LessonContentUncheckedCreateNestedOneWithoutLessonInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput
+  vocabulary?: Prisma.VocabularyItemUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutAttemptsInput = {
@@ -961,6 +998,7 @@ export type LessonUpdateWithoutAttemptsInput = {
   progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
   content?: Prisma.LessonContentUpdateOneWithoutLessonNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutAttemptsInput = {
@@ -976,6 +1014,87 @@ export type LessonUncheckedUpdateWithoutAttemptsInput = {
   progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
   content?: Prisma.LessonContentUncheckedUpdateOneWithoutLessonNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUncheckedUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonCreateWithoutVocabularyInput = {
+  id?: string
+  order: number
+  slug: string
+  title: string
+  kind: $Enums.LessonKind
+  objective: string
+  minutes?: number
+  status?: $Enums.ContentStatus
+  module: Prisma.ModuleCreateNestedOneWithoutLessonsInput
+  progress?: Prisma.LessonProgressCreateNestedManyWithoutLessonInput
+  content?: Prisma.LessonContentCreateNestedOneWithoutLessonInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutLessonInput
+  attempts?: Prisma.ExerciseAttemptCreateNestedManyWithoutLessonInput
+}
+
+export type LessonUncheckedCreateWithoutVocabularyInput = {
+  id?: string
+  moduleId: string
+  order: number
+  slug: string
+  title: string
+  kind: $Enums.LessonKind
+  objective: string
+  minutes?: number
+  status?: $Enums.ContentStatus
+  progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutLessonInput
+  content?: Prisma.LessonContentUncheckedCreateNestedOneWithoutLessonInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutLessonInput
+  attempts?: Prisma.ExerciseAttemptUncheckedCreateNestedManyWithoutLessonInput
+}
+
+export type LessonCreateOrConnectWithoutVocabularyInput = {
+  where: Prisma.LessonWhereUniqueInput
+  create: Prisma.XOR<Prisma.LessonCreateWithoutVocabularyInput, Prisma.LessonUncheckedCreateWithoutVocabularyInput>
+}
+
+export type LessonUpsertWithoutVocabularyInput = {
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutVocabularyInput, Prisma.LessonUncheckedUpdateWithoutVocabularyInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutVocabularyInput, Prisma.LessonUncheckedCreateWithoutVocabularyInput>
+  where?: Prisma.LessonWhereInput
+}
+
+export type LessonUpdateToOneWithWhereWithoutVocabularyInput = {
+  where?: Prisma.LessonWhereInput
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutVocabularyInput, Prisma.LessonUncheckedUpdateWithoutVocabularyInput>
+}
+
+export type LessonUpdateWithoutVocabularyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumLessonKindFieldUpdateOperationsInput | $Enums.LessonKind
+  objective?: Prisma.StringFieldUpdateOperationsInput | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  module?: Prisma.ModuleUpdateOneRequiredWithoutLessonsNestedInput
+  progress?: Prisma.LessonProgressUpdateManyWithoutLessonNestedInput
+  content?: Prisma.LessonContentUpdateOneWithoutLessonNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput
+  attempts?: Prisma.ExerciseAttemptUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateWithoutVocabularyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  moduleId?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumLessonKindFieldUpdateOperationsInput | $Enums.LessonKind
+  objective?: Prisma.StringFieldUpdateOperationsInput | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutLessonNestedInput
+  content?: Prisma.LessonContentUncheckedUpdateOneWithoutLessonNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput
+  attempts?: Prisma.ExerciseAttemptUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyModuleInput = {
@@ -1002,6 +1121,7 @@ export type LessonUpdateWithoutModuleInput = {
   content?: Prisma.LessonContentUpdateOneWithoutLessonNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutModuleInput = {
@@ -1017,6 +1137,7 @@ export type LessonUncheckedUpdateWithoutModuleInput = {
   content?: Prisma.LessonContentUncheckedUpdateOneWithoutLessonNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutLessonNestedInput
   attempts?: Prisma.ExerciseAttemptUncheckedUpdateManyWithoutLessonNestedInput
+  vocabulary?: Prisma.VocabularyItemUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateManyWithoutModuleInput = {
@@ -1039,12 +1160,14 @@ export type LessonCountOutputType = {
   progress: number
   questions: number
   attempts: number
+  vocabulary: number
 }
 
 export type LessonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   progress?: boolean | LessonCountOutputTypeCountProgressArgs
   questions?: boolean | LessonCountOutputTypeCountQuestionsArgs
   attempts?: boolean | LessonCountOutputTypeCountAttemptsArgs
+  vocabulary?: boolean | LessonCountOutputTypeCountVocabularyArgs
 }
 
 /**
@@ -1078,6 +1201,13 @@ export type LessonCountOutputTypeCountAttemptsArgs<ExtArgs extends runtime.Types
   where?: Prisma.ExerciseAttemptWhereInput
 }
 
+/**
+ * LessonCountOutputType without action
+ */
+export type LessonCountOutputTypeCountVocabularyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VocabularyItemWhereInput
+}
+
 
 export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1094,6 +1224,7 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   content?: boolean | Prisma.Lesson$contentArgs<ExtArgs>
   questions?: boolean | Prisma.Lesson$questionsArgs<ExtArgs>
   attempts?: boolean | Prisma.Lesson$attemptsArgs<ExtArgs>
+  vocabulary?: boolean | Prisma.Lesson$vocabularyArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
@@ -1142,6 +1273,7 @@ export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   content?: boolean | Prisma.Lesson$contentArgs<ExtArgs>
   questions?: boolean | Prisma.Lesson$questionsArgs<ExtArgs>
   attempts?: boolean | Prisma.Lesson$attemptsArgs<ExtArgs>
+  vocabulary?: boolean | Prisma.Lesson$vocabularyArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LessonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1159,6 +1291,7 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     content: Prisma.$LessonContentPayload<ExtArgs> | null
     questions: Prisma.$QuestionPayload<ExtArgs>[]
     attempts: Prisma.$ExerciseAttemptPayload<ExtArgs>[]
+    vocabulary: Prisma.$VocabularyItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1569,6 +1702,7 @@ export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.T
   content<T extends Prisma.Lesson$contentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$contentArgs<ExtArgs>>): Prisma.Prisma__LessonContentClient<runtime.Types.Result.GetResult<Prisma.$LessonContentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   questions<T extends Prisma.Lesson$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attempts<T extends Prisma.Lesson$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExerciseAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  vocabulary<T extends Prisma.Lesson$vocabularyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$vocabularyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VocabularyItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2096,6 +2230,30 @@ export type Lesson$attemptsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ExerciseAttemptScalarFieldEnum | Prisma.ExerciseAttemptScalarFieldEnum[]
+}
+
+/**
+ * Lesson.vocabulary
+ */
+export type Lesson$vocabularyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VocabularyItem
+   */
+  select?: Prisma.VocabularyItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VocabularyItem
+   */
+  omit?: Prisma.VocabularyItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VocabularyItemInclude<ExtArgs> | null
+  where?: Prisma.VocabularyItemWhereInput
+  orderBy?: Prisma.VocabularyItemOrderByWithRelationInput | Prisma.VocabularyItemOrderByWithRelationInput[]
+  cursor?: Prisma.VocabularyItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VocabularyItemScalarFieldEnum | Prisma.VocabularyItemScalarFieldEnum[]
 }
 
 /**

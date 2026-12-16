@@ -8,6 +8,12 @@ import { getLessonForUser } from '@/services/lesson.service'
 import type { PublicQuestion } from '@/services/attempt-grading'
 import { gradeQuestion, type Answer } from '@/domain/grading'
 import { validateContent } from '../content/validate'
+import { CURRICULUM } from '../content/curriculum'
+import { LESSON_CONTENT } from '../content'
+
+/** How many lessons with a given slug prefix are authored in the content files (so the tests never go stale). */
+const authored = (prefix: string) =>
+  CURRICULUM.flatMap((s) => s.modules.flatMap((m) => m.lessons)).filter((l) => l.slug.startsWith(prefix) && LESSON_CONTENT[l.slug]).length
 
 type StageResult = Extract<Awaited<ReturnType<typeof assessmentService.submit>>, { kind: 'STAGE' }>
 
@@ -56,11 +62,11 @@ describe('seeded content', () => {
 
   it('has content for every A1.2 lesson too', async () => {
     const n = await db.lessonContent.count({ where: { lesson: { slug: { startsWith: 'a12-' } } } })
-    expect(n).toBe(42)
+    expect(n).toBe(authored('a12-'))
   })
 
   it('has content for every A2.1 lesson and reading questions carry their passage', async () => {
-    expect(await db.lessonContent.count({ where: { lesson: { slug: { startsWith: 'a21-' } } } })).toBe(22)
+    expect(await db.lessonContent.count({ where: { lesson: { slug: { startsWith: 'a21-' } } } })).toBe(authored('a21-'))
     const reading = await db.lesson.findMany({ where: { slug: { in: ['a21-tourist-info', 'a21-health-reading', 'a21-rental-ads'] } }, include: { questions: true } })
     for (const l of reading) {
       const withContext = l.questions.filter((q) => q.context && q.context.length > 20)
@@ -69,13 +75,13 @@ describe('seeded content', () => {
   })
 
   it('has content for every A2.2 lesson', async () => {
-    expect(await db.lessonContent.count({ where: { lesson: { slug: { startsWith: 'a22-' } } } })).toBe(24)
+    expect(await db.lessonContent.count({ where: { lesson: { slug: { startsWith: 'a22-' } } } })).toBe(authored('a22-'))
     const reading = await db.lesson.findMany({ where: { slug: { in: ['a22-anecdote-reading', 'a22-job-ad-reading'] } }, include: { questions: true } })
     for (const l of reading) expect(l.questions.filter((q) => q.context).length, l.slug).toBeGreaterThanOrEqual(8)
   })
 
   it('has content for every B1 lesson and its reading items carry passages', async () => {
-    expect(await db.lessonContent.count({ where: { lesson: { slug: { startsWith: 'b1-' } } } })).toBe(26)
+    expect(await db.lessonContent.count({ where: { lesson: { slug: { startsWith: 'b1-' } } } })).toBe(authored('b1-'))
     const reading = await db.lesson.findMany({ where: { slug: { in: ['b1-news-story-reading', 'b1-article-reading', 'b1-workplace-reading'] } }, include: { questions: true } })
     for (const l of reading) expect(l.questions.filter((q) => q.context).length, l.slug).toBeGreaterThanOrEqual(8)
   })

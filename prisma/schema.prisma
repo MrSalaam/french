@@ -53,6 +53,7 @@ model User {
   studySessions      StudySession[]
   exerciseAttempts   ExerciseAttempt[]
   assessmentAttempts AssessmentAttempt[]
+  vocabularyProgress VocabularyProgress[]
 }
 
 model Session {
@@ -138,11 +139,12 @@ model Lesson {
   minutes   Int           @default(20)
   status    ContentStatus @default(PUBLISHED)
 
-  module    Module            @relation(fields: [moduleId], references: [id], onDelete: Restrict)
-  progress  LessonProgress[]
-  content   LessonContent?
-  questions Question[]
-  attempts  ExerciseAttempt[]
+  module     Module            @relation(fields: [moduleId], references: [id], onDelete: Restrict)
+  progress   LessonProgress[]
+  content    LessonContent?
+  questions  Question[]
+  attempts   ExerciseAttempt[]
+  vocabulary VocabularyItem[]
 
   @@unique([moduleId, order])
 }
@@ -307,4 +309,45 @@ model AudioClip {
   data       Bytes
   durationMs Int
   createdAt  DateTime @default(now())
+}
+
+// ───────── Phase 3: vocabulary and spaced repetition ─────────
+
+/// A word or phrase taught in a lesson's phrase table. Seeded from content (see content/vocabulary.ts).
+/// `key` is stable (hash of the French text) so re-seeding updates in place; `position` is the curriculum order.
+model VocabularyItem {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  fr        String
+  en        String
+  note      String?
+  lessonId  String
+  position  Int
+  createdAt DateTime @default(now())
+
+  lesson   Lesson               @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  progress VocabularyProgress[]
+
+  @@index([lessonId])
+  @@index([position])
+}
+
+/// One student's memory state for one item (SM-2 variant, see src/domain/srs.ts). Created when the card is first shown.
+model VocabularyProgress {
+  id             String    @id @default(cuid())
+  userId         String
+  itemId         String
+  ease           Float     @default(2.5)
+  intervalDays   Int       @default(0)
+  reps           Int       @default(0)
+  lapses         Int       @default(0)
+  dueAt          DateTime
+  lastReviewedAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  user User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item VocabularyItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemId])
+  @@index([userId, dueAt])
 }

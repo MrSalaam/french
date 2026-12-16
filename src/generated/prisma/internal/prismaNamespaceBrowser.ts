@@ -67,7 +67,9 @@ export const ModelName = {
   AnswerOption: 'AnswerOption',
   ExerciseAttempt: 'ExerciseAttempt',
   AssessmentAttempt: 'AssessmentAttempt',
-  AudioClip: 'AudioClip'
+  AudioClip: 'AudioClip',
+  VocabularyItem: 'VocabularyItem',
+  VocabularyProgress: 'VocabularyProgress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -304,6 +306,36 @@ export const AudioClipScalarFieldEnum = {
 } as const
 
 export type AudioClipScalarFieldEnum = (typeof AudioClipScalarFieldEnum)[keyof typeof AudioClipScalarFieldEnum]
+
+
+export const VocabularyItemScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  fr: 'fr',
+  en: 'en',
+  note: 'note',
+  lessonId: 'lessonId',
+  position: 'position',
+  createdAt: 'createdAt'
+} as const
+
+export type VocabularyItemScalarFieldEnum = (typeof VocabularyItemScalarFieldEnum)[keyof typeof VocabularyItemScalarFieldEnum]
+
+
+export const VocabularyProgressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  itemId: 'itemId',
+  ease: 'ease',
+  intervalDays: 'intervalDays',
+  reps: 'reps',
+  lapses: 'lapses',
+  dueAt: 'dueAt',
+  lastReviewedAt: 'lastReviewedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type VocabularyProgressScalarFieldEnum = (typeof VocabularyProgressScalarFieldEnum)[keyof typeof VocabularyProgressScalarFieldEnum]
 
 
 export const SortOrder = {

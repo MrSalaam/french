@@ -103,3 +103,14 @@ export type AssessmentAttempt = Prisma.AssessmentAttemptModel
  * so the app can find a clip without a lookup table. Served by GET /api/audio/[key].
  */
 export type AudioClip = Prisma.AudioClipModel
+/**
+ * Model VocabularyItem
+ * A word or phrase taught in a lesson's phrase table. Seeded from content (see content/vocabulary.ts).
+ * `key` is stable (hash of the French text) so re-seeding updates in place; `position` is the curriculum order.
+ */
+export type VocabularyItem = Prisma.VocabularyItemModel
+/**
+ * Model VocabularyProgress
+ * One student's memory state for one item (SM-2 variant, see src/domain/srs.ts). Created when the card is first shown.
+ */
+export type VocabularyProgress = Prisma.VocabularyProgressModel
