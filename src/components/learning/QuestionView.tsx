@@ -8,12 +8,12 @@ import { SpeakButton } from './SpeakButton'
 const ACCENTS = ['é', 'è', 'ê', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û', 'œ']
 type Value = { optionId?: string; text?: string } | undefined
 
-export function QuestionView({ q, value, onChange }: { q: PublicQuestion; value: Value; onChange: (v: { optionId?: string; text?: string }) => void }) {
+export function QuestionView({ q, value, onChange, hideAudio }: { q: PublicQuestion; value: Value; onChange: (v: { optionId?: string; text?: string }) => void; hideAudio?: boolean }) {
   // Listening-style items speak automatically when they appear.
   useEffect(() => {
     // Mobile browsers block speech until the student has tapped once; the speaker button covers the rest.
-    if (q.audioText && audioUnlocked()) speak(q.audioText)
-  }, [q.id, q.audioText])
+    if (q.audioText && !hideAudio && audioUnlocked()) speak(q.audioText)
+  }, [q.id, q.audioText, hideAudio])
 
   return (
     <div>
@@ -23,7 +23,7 @@ export function QuestionView({ q, value, onChange }: { q: PublicQuestion; value:
         </blockquote>
       )}
       <div className="flex items-start gap-3">
-        {q.audioText && <SpeakButton text={q.audioText} label="the audio" />}
+        {q.audioText && !hideAudio && <SpeakButton text={q.audioText} label="the audio" />}
         <h2 className="text-lg font-semibold leading-snug">{q.prompt}</h2>
       </div>
 

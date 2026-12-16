@@ -12,13 +12,16 @@ export interface AttemptResult {
   passPercent?: number
   next?: { title: string; href: string; kind: string } | null
   // placement only
-  kind?: 'MODULE' | 'PLACEMENT' | 'STAGE'
+  kind?: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB'
   failedBecause?: 'score' | 'weak-section' | null
   sections?: { moduleId: string; title: string; correct: number; total: number; weak: boolean }[]
   estimatedStageCode?: string
   appliedStageCode?: string
   capped?: boolean
   tally?: Record<string, { correct: number; total: number }>
+  // labs only
+  skill?: string
+  estimatedLevel?: string
 }
 
 type Phase = 'idle' | 'loading' | 'running' | 'submitting' | 'done' | 'error'
@@ -32,6 +35,8 @@ export function useAttempt(startUrl: string, submitBase: string, startBody: unkn
   const [answers, setAnswers] = useState<AnswerMap>({})
   const [index, setIndex] = useState(0)
   const [result, setResult] = useState<AttemptResult | null>(null)
+  const [timeLimitSeconds, setTimeLimitSeconds] = useState<number | null>(null)
+  const [startedAt, setStartedAt] = useState<number | null>(null)
 
   const post = useCallback(async (url: string, body: unknown) => {
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -46,6 +51,8 @@ export function useAttempt(startUrl: string, submitBase: string, startBody: unkn
     try {
       const data = await post(startUrl, startBody)
       setAttemptId(data.attemptId)
+      setTimeLimitSeconds(data.timeLimitSeconds ?? null)
+      setStartedAt(Date.now())
       setQuestions(data.questions)
       setAnswers({})
       setIndex(0)
@@ -70,5 +77,5 @@ export function useAttempt(startUrl: string, submitBase: string, startBody: unkn
 
   const setAnswer = (qid: string, a: { optionId?: string; text?: string }) => setAnswers((s) => ({ ...s, [qid]: a }))
 
-  return { phase, error, questions, answers, index, setIndex, result, start, submit, setAnswer }
+  return { phase, error, questions, answers, index, setIndex, result, start, submit, setAnswer, timeLimitSeconds, startedAt }
 }

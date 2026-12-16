@@ -48,6 +48,11 @@ export const questionRepo = {
     return new Map(rows.map((r) => [r.id, r.moduleId ?? r.lesson?.moduleId ?? null]))
   },
 
+  /** The TCF-style question bank for one skill (listening | reading). */
+  labPool(skill: string) {
+    return db.question.findMany({ where: { purpose: 'LAB', skill, status: 'PUBLISHED' }, include: withOptions })
+  },
+
   placement() {
     return db.question.findMany({
       where: { purpose: 'PLACEMENT', status: 'PUBLISHED' },

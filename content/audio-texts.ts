@@ -1,4 +1,5 @@
 import { LESSON_CONTENT, ASSESSMENTS, PLACEMENT } from './index'
+import { LABS } from './labs'
 import { normaliseSpeakText } from '../src/lib/audio-key'
 
 /**
@@ -20,5 +21,6 @@ export function collectSpeakTexts(): string[] {
   }
   for (const a of Object.values(ASSESSMENTS)) for (const q of a.questions) if ('audio' in q) add(q.audio)
   for (const q of PLACEMENT) if ('audio' in q) add(q.audio)
+  for (const items of Object.values(LABS)) for (const q of items) if ('audio' in q) add(q.audio)
   return [...texts]
 }

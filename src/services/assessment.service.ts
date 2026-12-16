@@ -1,6 +1,7 @@
 import { HttpError } from '@/lib/http'
 import { db } from '@/lib/db'
 import { pickQuestions, type Answer } from '@/domain/grading'
+import { emptyLabTally, estimateLabLevel, isLabLevel } from '@/domain/lab'
 import { emptyTally, estimateStage, type PlacementLevel } from '@/domain/placement'
 import { cappedSeconds } from '@/domain/progress'
 import { evaluateStageExam, questionsPerModule, type Section } from '@/domain/stage-exam'
@@ -95,6 +96,24 @@ export const assessmentService = {
         kind: 'PLACEMENT' as const, scorePercent: graded.scorePercent, results: graded.revealed, tally,
         estimatedStageCode: STAGE_CODES[stage - 1], appliedStageCode: STAGE_CODES[appliedStage - 1],
         capped: appliedStage < stage, passedBlocks: passed,
+      }
+    }
+
+    if (attempt.kind === 'LAB') {
+      const tally = emptyLabTally()
+      graded.questions.forEach((q, i) => {
+        if (!isLabLevel(q.level)) return
+        tally[q.level].total++
+        if (graded.results[i].correct) tally[q.level].correct++
+      })
+      const estimatedLevel = estimateLabLevel(tally)
+      await attemptRepo.finishAssessment({
+        attemptId, userId, seconds, scorePercent: graded.scorePercent, passed: true, skill: attempt.skill ?? undefined,
+        results: JSON.parse(JSON.stringify({ revealed: graded.revealed, tally, estimatedLevel })),
+      })
+      return {
+        kind: 'LAB' as const, skill: attempt.skill, scorePercent: graded.scorePercent, correct: graded.correct, total: graded.total,
+        results: graded.revealed, tally, estimatedLevel,
       }
     }
 

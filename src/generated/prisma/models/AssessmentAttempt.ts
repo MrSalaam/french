@@ -47,6 +47,7 @@ export type AssessmentAttemptMinAggregateOutputType = {
   scorePercent: number | null
   passed: boolean | null
   estimatedStage: number | null
+  skill: string | null
 }
 
 export type AssessmentAttemptMaxAggregateOutputType = {
@@ -60,6 +61,7 @@ export type AssessmentAttemptMaxAggregateOutputType = {
   scorePercent: number | null
   passed: boolean | null
   estimatedStage: number | null
+  skill: string | null
 }
 
 export type AssessmentAttemptCountAggregateOutputType = {
@@ -74,6 +76,7 @@ export type AssessmentAttemptCountAggregateOutputType = {
   scorePercent: number
   passed: number
   estimatedStage: number
+  skill: number
   results: number
   _all: number
 }
@@ -100,6 +103,7 @@ export type AssessmentAttemptMinAggregateInputType = {
   scorePercent?: true
   passed?: true
   estimatedStage?: true
+  skill?: true
 }
 
 export type AssessmentAttemptMaxAggregateInputType = {
@@ -113,6 +117,7 @@ export type AssessmentAttemptMaxAggregateInputType = {
   scorePercent?: true
   passed?: true
   estimatedStage?: true
+  skill?: true
 }
 
 export type AssessmentAttemptCountAggregateInputType = {
@@ -127,6 +132,7 @@ export type AssessmentAttemptCountAggregateInputType = {
   scorePercent?: true
   passed?: true
   estimatedStage?: true
+  skill?: true
   results?: true
   _all?: true
 }
@@ -229,6 +235,7 @@ export type AssessmentAttemptGroupByOutputType = {
   scorePercent: number | null
   passed: boolean | null
   estimatedStage: number | null
+  skill: string | null
   results: runtime.JsonValue | null
   _count: AssessmentAttemptCountAggregateOutputType | null
   _avg: AssessmentAttemptAvgAggregateOutputType | null
@@ -267,6 +274,7 @@ export type AssessmentAttemptWhereInput = {
   scorePercent?: Prisma.IntNullableFilter<"AssessmentAttempt"> | number | null
   passed?: Prisma.BoolNullableFilter<"AssessmentAttempt"> | boolean | null
   estimatedStage?: Prisma.IntNullableFilter<"AssessmentAttempt"> | number | null
+  skill?: Prisma.StringNullableFilter<"AssessmentAttempt"> | string | null
   results?: Prisma.JsonNullableFilter<"AssessmentAttempt">
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -283,6 +291,7 @@ export type AssessmentAttemptOrderByWithRelationInput = {
   scorePercent?: Prisma.SortOrderInput | Prisma.SortOrder
   passed?: Prisma.SortOrderInput | Prisma.SortOrder
   estimatedStage?: Prisma.SortOrderInput | Prisma.SortOrder
+  skill?: Prisma.SortOrderInput | Prisma.SortOrder
   results?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
@@ -302,6 +311,7 @@ export type AssessmentAttemptWhereUniqueInput = Prisma.AtLeast<{
   scorePercent?: Prisma.IntNullableFilter<"AssessmentAttempt"> | number | null
   passed?: Prisma.BoolNullableFilter<"AssessmentAttempt"> | boolean | null
   estimatedStage?: Prisma.IntNullableFilter<"AssessmentAttempt"> | number | null
+  skill?: Prisma.StringNullableFilter<"AssessmentAttempt"> | string | null
   results?: Prisma.JsonNullableFilter<"AssessmentAttempt">
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
@@ -318,6 +328,7 @@ export type AssessmentAttemptOrderByWithAggregationInput = {
   scorePercent?: Prisma.SortOrderInput | Prisma.SortOrder
   passed?: Prisma.SortOrderInput | Prisma.SortOrder
   estimatedStage?: Prisma.SortOrderInput | Prisma.SortOrder
+  skill?: Prisma.SortOrderInput | Prisma.SortOrder
   results?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AssessmentAttemptCountOrderByAggregateInput
   _avg?: Prisma.AssessmentAttemptAvgOrderByAggregateInput
@@ -341,6 +352,7 @@ export type AssessmentAttemptScalarWhereWithAggregatesInput = {
   scorePercent?: Prisma.IntNullableWithAggregatesFilter<"AssessmentAttempt"> | number | null
   passed?: Prisma.BoolNullableWithAggregatesFilter<"AssessmentAttempt"> | boolean | null
   estimatedStage?: Prisma.IntNullableWithAggregatesFilter<"AssessmentAttempt"> | number | null
+  skill?: Prisma.StringNullableWithAggregatesFilter<"AssessmentAttempt"> | string | null
   results?: Prisma.JsonNullableWithAggregatesFilter<"AssessmentAttempt">
 }
 
@@ -355,6 +367,7 @@ export type AssessmentAttemptCreateInput = {
   scorePercent?: number | null
   passed?: boolean | null
   estimatedStage?: number | null
+  skill?: string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   user: Prisma.UserCreateNestedOneWithoutAssessmentAttemptsInput
 }
@@ -371,6 +384,7 @@ export type AssessmentAttemptUncheckedCreateInput = {
   scorePercent?: number | null
   passed?: boolean | null
   estimatedStage?: number | null
+  skill?: string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -385,6 +399,7 @@ export type AssessmentAttemptUpdateInput = {
   scorePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   estimatedStage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skill?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   user?: Prisma.UserUpdateOneRequiredWithoutAssessmentAttemptsNestedInput
 }
@@ -401,6 +416,7 @@ export type AssessmentAttemptUncheckedUpdateInput = {
   scorePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   estimatedStage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skill?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -416,6 +432,7 @@ export type AssessmentAttemptCreateManyInput = {
   scorePercent?: number | null
   passed?: boolean | null
   estimatedStage?: number | null
+  skill?: string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -430,6 +447,7 @@ export type AssessmentAttemptUpdateManyMutationInput = {
   scorePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   estimatedStage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skill?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -445,6 +463,7 @@ export type AssessmentAttemptUncheckedUpdateManyInput = {
   scorePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   estimatedStage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skill?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -470,6 +489,7 @@ export type AssessmentAttemptCountOrderByAggregateInput = {
   scorePercent?: Prisma.SortOrder
   passed?: Prisma.SortOrder
   estimatedStage?: Prisma.SortOrder
+  skill?: Prisma.SortOrder
   results?: Prisma.SortOrder
 }
 
@@ -489,6 +509,7 @@ export type AssessmentAttemptMaxOrderByAggregateInput = {
   scorePercent?: Prisma.SortOrder
   passed?: Prisma.SortOrder
   estimatedStage?: Prisma.SortOrder
+  skill?: Prisma.SortOrder
 }
 
 export type AssessmentAttemptMinOrderByAggregateInput = {
@@ -502,6 +523,7 @@ export type AssessmentAttemptMinOrderByAggregateInput = {
   scorePercent?: Prisma.SortOrder
   passed?: Prisma.SortOrder
   estimatedStage?: Prisma.SortOrder
+  skill?: Prisma.SortOrder
 }
 
 export type AssessmentAttemptSumOrderByAggregateInput = {
@@ -575,6 +597,7 @@ export type AssessmentAttemptCreateWithoutUserInput = {
   scorePercent?: number | null
   passed?: boolean | null
   estimatedStage?: number | null
+  skill?: string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -589,6 +612,7 @@ export type AssessmentAttemptUncheckedCreateWithoutUserInput = {
   scorePercent?: number | null
   passed?: boolean | null
   estimatedStage?: number | null
+  skill?: string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -633,6 +657,7 @@ export type AssessmentAttemptScalarWhereInput = {
   scorePercent?: Prisma.IntNullableFilter<"AssessmentAttempt"> | number | null
   passed?: Prisma.BoolNullableFilter<"AssessmentAttempt"> | boolean | null
   estimatedStage?: Prisma.IntNullableFilter<"AssessmentAttempt"> | number | null
+  skill?: Prisma.StringNullableFilter<"AssessmentAttempt"> | string | null
   results?: Prisma.JsonNullableFilter<"AssessmentAttempt">
 }
 
@@ -647,6 +672,7 @@ export type AssessmentAttemptCreateManyUserInput = {
   scorePercent?: number | null
   passed?: boolean | null
   estimatedStage?: number | null
+  skill?: string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -661,6 +687,7 @@ export type AssessmentAttemptUpdateWithoutUserInput = {
   scorePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   estimatedStage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skill?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -675,6 +702,7 @@ export type AssessmentAttemptUncheckedUpdateWithoutUserInput = {
   scorePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   estimatedStage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skill?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -689,6 +717,7 @@ export type AssessmentAttemptUncheckedUpdateManyWithoutUserInput = {
   scorePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   passed?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   estimatedStage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  skill?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
@@ -706,6 +735,7 @@ export type AssessmentAttemptSelect<ExtArgs extends runtime.Types.Extensions.Int
   scorePercent?: boolean
   passed?: boolean
   estimatedStage?: boolean
+  skill?: boolean
   results?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assessmentAttempt"]>
@@ -722,6 +752,7 @@ export type AssessmentAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.T
   scorePercent?: boolean
   passed?: boolean
   estimatedStage?: boolean
+  skill?: boolean
   results?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assessmentAttempt"]>
@@ -738,6 +769,7 @@ export type AssessmentAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   scorePercent?: boolean
   passed?: boolean
   estimatedStage?: boolean
+  skill?: boolean
   results?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assessmentAttempt"]>
@@ -754,10 +786,11 @@ export type AssessmentAttemptSelectScalar = {
   scorePercent?: boolean
   passed?: boolean
   estimatedStage?: boolean
+  skill?: boolean
   results?: boolean
 }
 
-export type AssessmentAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "kind" | "moduleId" | "stageId" | "questionIds" | "startedAt" | "submittedAt" | "scorePercent" | "passed" | "estimatedStage" | "results", ExtArgs["result"]["assessmentAttempt"]>
+export type AssessmentAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "kind" | "moduleId" | "stageId" | "questionIds" | "startedAt" | "submittedAt" | "scorePercent" | "passed" | "estimatedStage" | "skill" | "results", ExtArgs["result"]["assessmentAttempt"]>
 export type AssessmentAttemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -785,6 +818,7 @@ export type $AssessmentAttemptPayload<ExtArgs extends runtime.Types.Extensions.I
     scorePercent: number | null
     passed: boolean | null
     estimatedStage: number | null
+    skill: string | null
     results: runtime.JsonValue | null
   }, ExtArgs["result"]["assessmentAttempt"]>
   composites: {}
@@ -1221,6 +1255,7 @@ export interface AssessmentAttemptFieldRefs {
   readonly scorePercent: Prisma.FieldRef<"AssessmentAttempt", 'Int'>
   readonly passed: Prisma.FieldRef<"AssessmentAttempt", 'Boolean'>
   readonly estimatedStage: Prisma.FieldRef<"AssessmentAttempt", 'Int'>
+  readonly skill: Prisma.FieldRef<"AssessmentAttempt", 'String'>
   readonly results: Prisma.FieldRef<"AssessmentAttempt", 'Json'>
 }
     

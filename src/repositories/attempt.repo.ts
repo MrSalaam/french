@@ -25,6 +25,8 @@ export interface FinishAssessment {
   estimatedStage?: number
   /** Present only for placement attempts. */
   placement?: { appliedStage: number }
+  /** Lab attempts: the skill practised (listening | reading), recorded as study time. */
+  skill?: string
 }
 
 export const attemptRepo = {
@@ -71,8 +73,8 @@ export const attemptRepo = {
   },
 
   // ───── assessments and placement ─────
-  createAssessment(userId: string, kind: 'MODULE' | 'PLACEMENT' | 'STAGE', scope: { moduleId?: string; stageId?: string }, questionIds: string[]) {
-    return db.assessmentAttempt.create({ data: { userId, kind, moduleId: scope.moduleId ?? null, stageId: scope.stageId ?? null, questionIds } })
+  createAssessment(userId: string, kind: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB', scope: { moduleId?: string; stageId?: string; skill?: string }, questionIds: string[]) {
+    return db.assessmentAttempt.create({ data: { userId, kind, moduleId: scope.moduleId ?? null, stageId: scope.stageId ?? null, skill: scope.skill ?? null, questionIds } })
   },
 
   findAssessment(id: string, userId: string) {
@@ -104,7 +106,7 @@ export const attemptRepo = {
         })
       }
       await tx.studySession.create({
-        data: { userId: f.userId, seconds: f.seconds, skill: 'assessment', endedAt: new Date() },
+        data: { userId: f.userId, seconds: f.seconds, skill: f.skill ?? 'assessment', endedAt: new Date() },
       })
     })
   },
@@ -127,6 +129,21 @@ export const attemptRepo = {
       _max: { scorePercent: true },
     })
     return new Map(rows.filter((r) => r.stageId).map((r) => [r.stageId as string, r._max.scorePercent ?? 0]))
+  },
+
+  async recentLabQuestionIds(userId: string, skill: string): Promise<Set<string>> {
+    const rows = await db.assessmentAttempt.findMany({ where: { userId, kind: 'LAB', skill }, orderBy: { startedAt: 'desc' }, take: 3, select: { questionIds: true } })
+    return new Set(rows.flatMap((r) => r.questionIds))
+  },
+
+  /** A student's finished lab attempts, newest first. */
+  labHistory(userId: string, skill: string, take: number) {
+    return db.assessmentAttempt.findMany({
+      where: { userId, kind: 'LAB', skill, submittedAt: { not: null } },
+      orderBy: { submittedAt: 'desc' },
+      take,
+      select: { submittedAt: true, scorePercent: true, results: true },
+    })
   },
 
   async recentStageQuestionIds(userId: string, stageId: string): Promise<Set<string>> {

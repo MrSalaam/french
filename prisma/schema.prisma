@@ -193,12 +193,14 @@ enum QuestionPurpose {
   PRACTICE
   ASSESSMENT
   PLACEMENT
+  LAB // TCF-style listening / reading lab items (see content/labs)
 }
 
 enum AssessmentKind {
   MODULE
   PLACEMENT
   STAGE
+  LAB
 }
 
 /// Teaching content as validated JSON blocks (see src/domain/content-blocks.ts).
@@ -289,12 +291,14 @@ model AssessmentAttempt {
   scorePercent   Int?
   passed         Boolean?
   estimatedStage Int?
+  skill          String? // LAB attempts: listening | reading
   results        Json?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, kind, moduleId])
   @@index([userId, kind, stageId])
+  @@index([userId, kind, skill])
 }
 
 // ───────── Stored audio (Phase 4) ─────────

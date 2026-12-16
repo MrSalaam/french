@@ -289,6 +289,7 @@ export const AssessmentAttemptScalarFieldEnum = {
   scorePercent: 'scorePercent',
   passed: 'passed',
   estimatedStage: 'estimatedStage',
+  skill: 'skill',
   results: 'results'
 } as const
 

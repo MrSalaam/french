@@ -23,6 +23,8 @@ export const settingsSchema = z.object({
   examDate: z.string().date().nullable(),
 })
 
+export const labStartSchema = z.object({ skill: z.enum(['listening', 'reading']) })
+
 export const vocabularyReviewSchema = z.object({
   itemId: z.string().min(1).max(40),
   grade: z.enum(['again', 'hard', 'good', 'easy']),

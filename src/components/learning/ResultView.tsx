@@ -10,10 +10,12 @@ interface Props {
   questions: PublicQuestion[]
   answers: AnswerMap
   placement?: boolean
+  /** TCF-style lab (listening | reading): shows an estimated level instead of pass/fail. */
+  lab?: string
   onRetry: () => void
 }
 
-export function ResultView({ result, questions, answers, placement, onRetry }: Props) {
+export function ResultView({ result, questions, answers, placement, lab, onRetry }: Props) {
   const resultFor = new Map(result.results.map((r) => [r.questionId, r]))
 
   return (
@@ -21,7 +23,26 @@ export function ResultView({ result, questions, answers, placement, onRetry }: P
       <Card>
         <p className="text-xs font-medium uppercase tracking-wide text-ink-3">Your result</p>
         <p className="mt-1 font-display text-4xl font-semibold tabular-nums">{result.scorePercent}%</p>
-        {placement ? (
+        {lab ? (
+          <div className="mt-2 space-y-3 text-sm text-ink-2">
+            <p>
+              Estimated working level in {lab}: <strong className="text-base text-ink">{result.estimatedLevel}</strong>
+            </p>
+            <p>
+              This is a rough platform estimate from ten questions. It is not a TCF score, a CEFR certificate or an NCLC level, and the real
+              test is longer (39 questions) and scored differently.
+            </p>
+            {result.tally && (
+              <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                {Object.entries(result.tally).map(([lvl, t]) => (
+                  <li key={lvl}>
+                    <span className="font-medium text-ink">{lvl}</span> {t.correct}/{t.total}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ) : placement ? (
           <div className="mt-2 space-y-2 text-sm text-ink-2">
             <p>
               Estimated starting stage: <strong>{result.estimatedStageCode}</strong>. This is a platform estimate from a short test, not a CEFR
@@ -61,8 +82,17 @@ export function ResultView({ result, questions, answers, placement, onRetry }: P
         )}
         <div className="mt-5 flex flex-wrap gap-3">
           {result.passed && result.next && <ButtonLink href={result.next.href}>Continue: {result.next.title}</ButtonLink>}
-          {placement ? <ButtonLink href="/curriculum">Go to course map</ButtonLink> : <Button tone={result.passed ? 'secondary' : 'primary'} onClick={onRetry}>Try again</Button>}
-          {!placement && <Link href="/curriculum" className="self-center text-sm text-ink-2 underline underline-offset-2">Back to course map</Link>}
+          {lab ? (
+            <>
+              <Button onClick={onRetry}>Another set</Button>
+              <Link href="/practice" className="self-center text-sm text-ink-2 underline underline-offset-2">Back to practice</Link>
+            </>
+          ) : (
+            <>
+              {placement ? <ButtonLink href="/curriculum">Go to course map</ButtonLink> : <Button tone={result.passed ? 'secondary' : 'primary'} onClick={onRetry}>Try again</Button>}
+              {!placement && <Link href="/curriculum" className="self-center text-sm text-ink-2 underline underline-offset-2">Back to course map</Link>}
+            </>
+          )}
         </div>
       </Card>
 
@@ -79,6 +109,12 @@ export function ResultView({ result, questions, answers, placement, onRetry }: P
               <Card className={r.correct ? 'border-ok/40' : 'border-danger/40'}>
                 <p className="text-sm text-ink-3">{i + 1}. {r.correct ? 'Correct' : r.answered ? 'Incorrect' : 'Not answered'}</p>
                 {q.context && <p lang="fr" className="mt-2 whitespace-pre-line rounded bg-surface-2 px-3 py-2 text-sm text-ink-2">{q.context}</p>}
+                {q.audioText && (
+                  <p lang="fr" className="mt-2 rounded bg-surface-2 px-3 py-2 text-sm text-ink-2">
+                    <span className="font-medium text-ink">Transcript: </span>
+                    {q.audioText}
+                  </p>
+                )}
                 <p className="mt-1 font-medium">{q.prompt}</p>
                 {!r.correct && <p className="mt-2 text-sm">Your answer: <span lang="fr" className="text-danger">{givenText || '—'}</span></p>}
                 <p className="text-sm">Correct answer: <span lang="fr" className="font-medium text-ok">{rightText}</span></p>

@@ -15,7 +15,8 @@ export function LearnHeader({ name }: { name: string }) {
   }
 
   const link = (href: string, label: string) => {
-    const active = pathname === href || (href !== '/' && pathname.startsWith(href + '/'))
+    const inPractice = href === '/practice' && ['/listening', '/reading', '/vocabulary', '/grammar'].some((p) => pathname === p || pathname.startsWith(p + '/'))
+    const active = pathname === href || (href !== '/' && pathname.startsWith(href + '/')) || inPractice
     return (
       <Link
         href={href}
@@ -36,8 +37,7 @@ export function LearnHeader({ name }: { name: string }) {
         <nav aria-label="Learning" className="flex flex-wrap items-center justify-end gap-1">
           {link('/', 'Learn')}
           {link('/curriculum', 'Course map')}
-          {link('/vocabulary', 'Words')}
-          {link('/grammar', 'Grammar')}
+          {link('/practice', 'Practice')}
           <Link href="/dashboard" className="rounded-lg px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2">
             Progress
           </Link>

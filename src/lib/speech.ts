@@ -20,7 +20,14 @@ let frVoice: SpeechSynthesisVoice | null = null
 let current: SpeechSynthesisUtterance | null = null
 let unlocked = false
 let player: HTMLAudioElement | null = null
-let playing: { text: string; rate: number; fellBack: boolean } | null = null
+export interface SpeakOptions {
+  /** Called when sound actually starts (not merely when the tap happened). */
+  onStart?: () => void
+  /** Called when the recording finishes, or could not be played at all. */
+  onEnd?: () => void
+}
+
+let playing: { text: string; rate: number; fellBack: boolean; opts?: SpeakOptions } | null = null
 
 // An empty WAV, played silently on the first tap to unlock the shared audio element.
 const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
@@ -47,8 +54,11 @@ function getPlayer(): HTMLAudioElement {
     player.preload = 'auto'
     // A 404 (no clip) or undecodable file lands here: fall back to the browser voice.
     player.addEventListener('error', () => fallBack())
+    player.addEventListener('playing', () => playing?.opts?.onStart?.())
     player.addEventListener('ended', () => {
+      const done = playing?.opts?.onEnd
       playing = null
+      done?.()
     })
   }
   return player
@@ -57,7 +67,7 @@ function getPlayer(): HTMLAudioElement {
 function fallBack() {
   if (!playing || playing.fellBack) return
   playing.fellBack = true
-  speakWithBrowser(playing.text, playing.rate)
+  speakWithBrowser(playing.text, playing.rate, playing.opts)
 }
 
 if (typeof window !== 'undefined') {
@@ -103,11 +113,11 @@ if (typeof window !== 'undefined') {
 export const audioUnlocked = () => unlocked
 
 /** Plays the stored recording of `text`; falls back to the browser voice if there is none. */
-export function speak(text: string, rate = 0.85) {
+export function speak(text: string, rate = 0.85, opts?: SpeakOptions) {
   if (typeof window === 'undefined') return
   stopBrowserSpeech()
   const p = getPlayer()
-  playing = { text, rate, fellBack: false }
+  playing = { text, rate, fellBack: false, opts }
   p.muted = false
   p.src = `/api/audio/${audioKey(text)}`
   const started = p.play()
@@ -115,7 +125,8 @@ export function speak(text: string, rate = 0.85) {
     const name = (err as { name?: string })?.name
     // AbortError: another clip replaced this one. NotAllowedError: autoplay blocked, and the browser
     // voice would be blocked too, so stay silent and let the student tap the speaker button.
-    if (name === 'AbortError' || name === 'NotAllowedError') return
+    if (name === 'AbortError') return
+    if (name === 'NotAllowedError') return opts?.onEnd?.()
     fallBack()
   })
 }
@@ -124,8 +135,8 @@ function stopBrowserSpeech() {
   if (ttsSupported() && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel()
 }
 
-function speakWithBrowser(text: string, rate: number) {
-  if (!ttsSupported()) return
+function speakWithBrowser(text: string, rate: number, opts?: SpeakOptions) {
+  if (!ttsSupported()) return opts?.onEnd?.()
   const synth = window.speechSynthesis
   if (!frVoice) pickVoice()
   // Only cancel if something is actually playing/queued; an unconditional cancel() mutes mobile.
@@ -138,8 +149,10 @@ function speakWithBrowser(text: string, rate: number) {
   u.lang = frVoice?.lang.replace('_', '-') ?? 'fr-FR'
   if (frVoice) u.voice = frVoice
   u.rate = rate
+  u.onstart = () => opts?.onStart?.()
   u.onend = u.onerror = () => {
     if (current === u) current = null
+    opts?.onEnd?.()
   }
   current = u
   // Start synchronously (iOS needs this inside the tap); only wait after a cancel(), which

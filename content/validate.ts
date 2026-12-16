@@ -2,6 +2,8 @@ import { blocksSchema } from '../src/domain/content-blocks'
 import { normaliseAnswer } from '../src/domain/grading'
 import { CURRICULUM } from './curriculum'
 import { ASSESSMENTS, LESSON_CONTENT, PLACEMENT } from './index'
+import { LABS } from './labs'
+import { LAB_LADDER, LAB_LEVELS } from '../src/domain/lab'
 import type { QuestionSeed } from './types'
 
 const MIN_PRACTICE_POOL = 10 // attempts show 8, so retries can vary
@@ -64,5 +66,24 @@ export function validateContent(): string[] {
     if (n < 6) errors.push(`placement ${lvl}: only ${n} questions (need 6)`)
   }
   PLACEMENT.forEach((q, i) => checkQuestion(q, `placement#${i + 1}`, errors))
+
+  // TCF-style labs: four options, a level, and the material the skill needs (audio to listen to / a passage to read).
+  for (const [skill, items] of Object.entries(LABS)) {
+    items.forEach((q, i) => {
+      const where = `lab:${skill}#${i + 1}`
+      checkQuestion(q, where, errors)
+      if (q.type !== 'MCQ') return errors.push(`${where}: lab items must be multiple choice`)
+      if (q.options.length !== 4) errors.push(`${where}: TCF items have exactly 4 options`)
+      if (!q.level || !(LAB_LEVELS as readonly string[]).includes(q.level)) errors.push(`${where}: missing or invalid level`)
+      if (skill === 'listening' && !q.audio) errors.push(`${where}: listening item has no audio`)
+      if (skill === 'reading' && !q.context) errors.push(`${where}: reading item has no passage`)
+    })
+    const keys = items.map((q) => `${q.prompt.trim().toLowerCase()}|${'audio' in q ? q.audio ?? '' : ''}|${'context' in q ? q.context ?? '' : ''}`)
+    if (new Set(keys).size !== keys.length) errors.push(`lab:${skill}: duplicate items`)
+    for (const level of LAB_LEVELS) {
+      const n = items.filter((q) => q.type === 'MCQ' && q.level === level).length
+      if (n < LAB_LADDER[level] * 2) errors.push(`lab:${skill} ${level}: only ${n} items (need ${LAB_LADDER[level] * 2}+ so sets vary)`)
+    }
+  }
   return errors
 }

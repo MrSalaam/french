@@ -62,7 +62,8 @@ export type QuestionType = (typeof QuestionType)[keyof typeof QuestionType]
 export const QuestionPurpose = {
   PRACTICE: 'PRACTICE',
   ASSESSMENT: 'ASSESSMENT',
-  PLACEMENT: 'PLACEMENT'
+  PLACEMENT: 'PLACEMENT',
+  LAB: 'LAB'
 } as const
 
 export type QuestionPurpose = (typeof QuestionPurpose)[keyof typeof QuestionPurpose]
@@ -71,7 +72,8 @@ export type QuestionPurpose = (typeof QuestionPurpose)[keyof typeof QuestionPurp
 export const AssessmentKind = {
   MODULE: 'MODULE',
   PLACEMENT: 'PLACEMENT',
-  STAGE: 'STAGE'
+  STAGE: 'STAGE',
+  LAB: 'LAB'
 } as const
 
 export type AssessmentKind = (typeof AssessmentKind)[keyof typeof AssessmentKind]

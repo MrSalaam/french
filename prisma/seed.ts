@@ -5,6 +5,7 @@ import { CURRICULUM } from '../content/curriculum'
 import { ASSESSMENTS, LESSON_CONTENT, PLACEMENT } from '../content'
 import { validateContent } from '../content/validate'
 import { collectVocabulary } from '../content/vocabulary'
+import { LABS } from '../content/labs'
 import type { QuestionSeed } from '../content/types'
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) })
@@ -25,7 +26,7 @@ async function inBatches<T>(items: T[], fn: (item: T, index: number) => Promise<
 async function upsertQuestion(
   key: string,
   q: QuestionSeed,
-  scope: { purpose: 'PRACTICE' | 'ASSESSMENT' | 'PLACEMENT'; lessonId?: string; moduleId?: string; level?: string; topic: string; skill: string },
+  scope: { purpose: 'PRACTICE' | 'ASSESSMENT' | 'PLACEMENT' | 'LAB'; lessonId?: string; moduleId?: string; level?: string; topic: string; skill: string },
 ) {
   const accepted = q.type === 'TYPED' ? q.accept : q.type === 'ORDER' ? [q.sentence] : []
   const data = {
@@ -136,6 +137,17 @@ async function main() {
     return db.vocabularyItem.upsert({ where: { key: v.key }, update: data, create: { key: v.key, ...data } })
   })
   await db.vocabularyItem.deleteMany({ where: { key: { notIn: vocab.map((v) => v.key) }, progress: { none: {} } } })
+
+  // TCF-style labs: one question bank per skill (listening / reading).
+  for (const [skill, items] of Object.entries(LABS)) {
+    const keepLab: string[] = []
+    await inBatches(items, (q, i) => {
+      const key = `lab:${skill}:${String(i + 1).padStart(2, '0')}`
+      keepLab.push(key)
+      return upsertQuestion(key, q, { purpose: 'LAB', topic: `TCF-style ${skill}`, skill })
+    })
+    await db.question.deleteMany({ where: { purpose: 'LAB', skill, key: { notIn: keepLab } } })
+  }
 
   const keepPlacement: string[] = []
   await inBatches(PLACEMENT, (q, i) => {
