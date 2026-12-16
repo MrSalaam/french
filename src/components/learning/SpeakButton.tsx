@@ -1,9 +1,8 @@
 'use client'
 
-import { speak, ttsSupported } from '@/lib/speech'
+import { speak } from '@/lib/speech'
 
 export function SpeakButton({ text, label }: { text: string; label?: string }) {
-  if (typeof window !== 'undefined' && !ttsSupported()) return null
   return (
     <button
       type="button"

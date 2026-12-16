@@ -4,7 +4,9 @@ import { audioRepo } from '@/repositories/audio.repo'
 
 // Public on purpose: clips are static French phrases from the curriculum, not user data. The key is a
 // hash of the text, so a clip can only be fetched if it was generated; nothing here calls an AI service.
-const CACHE = 'public, max-age=31536000, immutable'
+// `private`, not `public`: if Vercel's edge cached the whole file it would answer Range requests with a plain 200,
+// and iOS Safari needs a 206. The browser still caches each clip for a year, and a clip is only ~10 KB.
+const CACHE = 'private, max-age=31536000, immutable'
 
 export async function GET(req: Request, ctx: { params: Promise<{ key: string }> }) {
   const { key } = await ctx.params
