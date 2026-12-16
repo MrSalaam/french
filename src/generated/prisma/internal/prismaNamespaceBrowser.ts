@@ -66,7 +66,8 @@ export const ModelName = {
   Question: 'Question',
   AnswerOption: 'AnswerOption',
   ExerciseAttempt: 'ExerciseAttempt',
-  AssessmentAttempt: 'AssessmentAttempt'
+  AssessmentAttempt: 'AssessmentAttempt',
+  AudioClip: 'AudioClip'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -290,6 +291,19 @@ export const AssessmentAttemptScalarFieldEnum = {
 } as const
 
 export type AssessmentAttemptScalarFieldEnum = (typeof AssessmentAttemptScalarFieldEnum)[keyof typeof AssessmentAttemptScalarFieldEnum]
+
+
+export const AudioClipScalarFieldEnum = {
+  key: 'key',
+  text: 'text',
+  voice: 'voice',
+  mime: 'mime',
+  data: 'data',
+  durationMs: 'durationMs',
+  createdAt: 'createdAt'
+} as const
+
+export type AudioClipScalarFieldEnum = (typeof AudioClipScalarFieldEnum)[keyof typeof AudioClipScalarFieldEnum]
 
 
 export const SortOrder = {

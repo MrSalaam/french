@@ -294,3 +294,17 @@ model AssessmentAttempt {
   @@index([userId, kind, moduleId])
   @@index([userId, kind, stageId])
 }
+
+// ───────── Stored audio (Phase 4) ─────────
+
+/// One generated recording of a French text. `key` is a hash of the normalised text (see src/lib/audio-key.ts),
+/// so the app can find a clip without a lookup table. Served by GET /api/audio/[key].
+model AudioClip {
+  key        String   @id
+  text       String
+  voice      String
+  mime       String   @default("audio/mpeg")
+  data       Bytes
+  durationMs Int
+  createdAt  DateTime @default(now())
+}

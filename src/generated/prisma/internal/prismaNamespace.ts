@@ -412,7 +412,8 @@ export const ModelName = {
   Question: 'Question',
   AnswerOption: 'AnswerOption',
   ExerciseAttempt: 'ExerciseAttempt',
-  AssessmentAttempt: 'AssessmentAttempt'
+  AssessmentAttempt: 'AssessmentAttempt',
+  AudioClip: 'AudioClip'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -428,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "userProfile" | "userSettings" | "learningGoal" | "curriculumStage" | "module" | "lesson" | "lessonProgress" | "studySession" | "lessonContent" | "moduleAssessment" | "question" | "answerOption" | "exerciseAttempt" | "assessmentAttempt"
+    modelProps: "user" | "session" | "userProfile" | "userSettings" | "learningGoal" | "curriculumStage" | "module" | "lesson" | "lessonProgress" | "studySession" | "lessonContent" | "moduleAssessment" | "question" | "answerOption" | "exerciseAttempt" | "assessmentAttempt" | "audioClip"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1616,6 +1617,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AudioClip: {
+      payload: Prisma.$AudioClipPayload<ExtArgs>
+      fields: Prisma.AudioClipFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AudioClipFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AudioClipFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>
+        }
+        findFirst: {
+          args: Prisma.AudioClipFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AudioClipFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>
+        }
+        findMany: {
+          args: Prisma.AudioClipFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>[]
+        }
+        create: {
+          args: Prisma.AudioClipCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>
+        }
+        createMany: {
+          args: Prisma.AudioClipCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AudioClipCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>[]
+        }
+        delete: {
+          args: Prisma.AudioClipDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>
+        }
+        update: {
+          args: Prisma.AudioClipUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>
+        }
+        deleteMany: {
+          args: Prisma.AudioClipDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AudioClipUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AudioClipUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>[]
+        }
+        upsert: {
+          args: Prisma.AudioClipUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AudioClipPayload>
+        }
+        aggregate: {
+          args: Prisma.AudioClipAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAudioClip>
+        }
+        groupBy: {
+          args: Prisma.AudioClipGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AudioClipGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AudioClipCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AudioClipCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1862,6 +1937,19 @@ export const AssessmentAttemptScalarFieldEnum = {
 export type AssessmentAttemptScalarFieldEnum = (typeof AssessmentAttemptScalarFieldEnum)[keyof typeof AssessmentAttemptScalarFieldEnum]
 
 
+export const AudioClipScalarFieldEnum = {
+  key: 'key',
+  text: 'text',
+  voice: 'voice',
+  mime: 'mime',
+  data: 'data',
+  durationMs: 'durationMs',
+  createdAt: 'createdAt'
+} as const
+
+export type AudioClipScalarFieldEnum = (typeof AudioClipScalarFieldEnum)[keyof typeof AudioClipScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2078,6 +2166,20 @@ export type ListEnumAssessmentKindFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'Bytes'
+ */
+export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes[]'
+ */
+export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2257,6 +2359,7 @@ export type GlobalOmitConfig = {
   answerOption?: Prisma.AnswerOptionOmit
   exerciseAttempt?: Prisma.ExerciseAttemptOmit
   assessmentAttempt?: Prisma.AssessmentAttemptOmit
+  audioClip?: Prisma.AudioClipOmit
 }
 
 /* Types for Logging */

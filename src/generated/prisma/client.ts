@@ -121,3 +121,9 @@ export type ExerciseAttempt = Prisma.ExerciseAttemptModel
  * 
  */
 export type AssessmentAttempt = Prisma.AssessmentAttemptModel
+/**
+ * Model AudioClip
+ * One generated recording of a French text. `key` is a hash of the normalised text (see src/lib/audio-key.ts),
+ * so the app can find a clip without a lookup table. Served by GET /api/audio/[key].
+ */
+export type AudioClip = Prisma.AudioClipModel
