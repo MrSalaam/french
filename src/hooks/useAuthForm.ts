@@ -25,7 +25,7 @@ export function useAuthForm(endpoint: '/api/auth/login' | '/api/auth/register') 
         setError(data?.error ?? 'Something went wrong. Please try again.')
         return
       }
-      router.replace('/dashboard')
+      router.replace('/')
       router.refresh()
     } catch {
       setError('Network error. Check your connection and try again.')

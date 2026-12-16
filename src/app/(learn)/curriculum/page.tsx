@@ -5,7 +5,7 @@ import { requireUser } from '@/lib/auth/session'
 import { getCurriculumForUser, type LessonView } from '@/services/curriculum.service'
 import { userRepo } from '@/repositories/user.repo'
 
-export const metadata: Metadata = { title: 'Curriculum' }
+export const metadata: Metadata = { title: 'Course map' }
 
 const STATE_LABEL: Record<LessonView['state'], string> = {
   LOCKED: 'Locked',
@@ -28,7 +28,7 @@ export default async function CurriculumPage() {
   return (
     <>
       <PageHeader
-        title="Curriculum"
+        title="Course map"
         subtitle="Six stages from absolute beginner to B2. Each lesson unlocks when you pass the one before it, and each module ends with an assessment."
       />
       <div className="mb-8 max-w-md">

@@ -16,7 +16,7 @@ export default async function StageExamPage(props: PageProps<'/exam/[stageCode]'
 
   return (
     <article className="mx-auto max-w-3xl">
-      <Link href="/curriculum" className="text-sm text-ink-2 underline underline-offset-2">← Curriculum</Link>
+      <Link href="/curriculum" className="text-sm text-ink-2 underline underline-offset-2">← Course map</Link>
       <p className="mt-4 text-xs font-medium uppercase tracking-wide text-ink-3">Stage exam</p>
       <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">{stage.code} · {stage.title}</h1>
       <p className="mb-8 mt-2 text-ink-2">

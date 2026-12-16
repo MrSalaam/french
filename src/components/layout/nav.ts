@@ -6,8 +6,8 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  { label: 'Dashboard', href: '/dashboard' },
-  { label: 'Curriculum', href: '/curriculum' },
+  { label: 'Back to learning', href: '/' },
+  { label: 'Progress dashboard', href: '/dashboard' },
   { label: 'Listening', href: '/listening', phase: 4 },
   { label: 'Reading', href: '/reading', phase: 4 },
   { label: 'Speaking', href: '/speaking', phase: 5 },

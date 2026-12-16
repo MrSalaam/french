@@ -61,8 +61,8 @@ export function ResultView({ result, questions, answers, placement, onRetry }: P
         )}
         <div className="mt-5 flex flex-wrap gap-3">
           {result.passed && result.next && <ButtonLink href={result.next.href}>Continue: {result.next.title}</ButtonLink>}
-          {placement ? <ButtonLink href="/curriculum">Go to curriculum</ButtonLink> : <Button tone={result.passed ? 'secondary' : 'primary'} onClick={onRetry}>Try again</Button>}
-          {!placement && <Link href="/curriculum" className="self-center text-sm text-ink-2 underline underline-offset-2">Back to curriculum</Link>}
+          {placement ? <ButtonLink href="/curriculum">Go to course map</ButtonLink> : <Button tone={result.passed ? 'secondary' : 'primary'} onClick={onRetry}>Try again</Button>}
+          {!placement && <Link href="/curriculum" className="self-center text-sm text-ink-2 underline underline-offset-2">Back to course map</Link>}
         </div>
       </Card>
 

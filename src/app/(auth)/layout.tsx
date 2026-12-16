@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/lib/auth/session'
 
 export default async function AuthLayout({ children }: LayoutProps<'/'>) {
-  if (await getCurrentUser()) redirect('/dashboard')
+  if (await getCurrentUser()) redirect('/')
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
       <p className="font-display text-2xl font-semibold">École</p>

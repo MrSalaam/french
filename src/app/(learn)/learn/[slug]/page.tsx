@@ -27,7 +27,7 @@ export default async function LessonPage(props: PageProps<'/learn/[slug]'>) {
 
   return (
     <article className="mx-auto max-w-3xl">
-      <Link href="/curriculum" className="text-sm text-ink-2 underline underline-offset-2">← Curriculum</Link>
+      <Link href="/curriculum" className="text-sm text-ink-2 underline underline-offset-2">← Course map</Link>
       <p className="mt-4 text-xs font-medium uppercase tracking-wide text-ink-3">
         {lesson.stageCode} · {lesson.moduleTitle} · about {lesson.minutes} min
       </p>
