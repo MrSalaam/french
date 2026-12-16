@@ -4,15 +4,15 @@ import Link from 'next/link'
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={cx('rounded-xl border border-line bg-surface p-5', className)}>{children}</section>
+  return <section className={cx('rounded-2xl border border-line bg-surface p-5 sm:p-6', className)}>{children}</section>
 }
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 max-w-2xl text-ink-2">{subtitle}</p>}
+        <h1 className="text-3xl font-semibold sm:text-4xl">{title}</h1>
+        {subtitle && <p className="mt-2 max-w-2xl text-ink-2">{subtitle}</p>}
       </div>
       {action}
     </header>
@@ -20,9 +20,9 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 }
 
 const buttonBase =
-  'inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-semibold transition-[background-color,transform] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50'
 const buttonTone = {
-  primary: 'bg-accent text-accent-ink hover:opacity-90',
+  primary: 'bg-accent text-accent-ink shadow-[0_2px_0_0_rgba(20,24,48,0.28)] hover:brightness-110',
   secondary: 'border border-line bg-surface text-ink hover:bg-surface-2',
 }
 
@@ -30,9 +30,9 @@ export function Button({ tone = 'primary', className, ...p }: ButtonHTMLAttribut
   return <button {...p} className={cx(buttonBase, buttonTone[tone], className)} />
 }
 
-export function ButtonLink({ href, tone = 'primary', children }: { href: string; tone?: keyof typeof buttonTone; children: ReactNode }) {
+export function ButtonLink({ href, tone = 'primary', children, className }: { href: string; tone?: keyof typeof buttonTone; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={cx(buttonBase, buttonTone[tone])}>
+    <Link href={href} className={cx(buttonBase, buttonTone[tone], className)}>
       {children}
     </Link>
   )
@@ -41,17 +41,56 @@ export function ButtonLink({ href, tone = 'primary', children }: { href: string;
 export function ProgressBar({ value, label }: { value: number; label: string }) {
   const v = Math.max(0, Math.min(100, value))
   return (
-    <div role="progressbar" aria-label={label} aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} className="h-2 overflow-hidden rounded-full bg-surface-2">
-      <div className="h-full rounded-full bg-accent" style={{ width: `${v}%` }} />
+    <div role="progressbar" aria-label={label} aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} className="h-2.5 overflow-hidden rounded-full bg-surface-2">
+      <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${v}%` }} />
     </div>
   )
+}
+
+/** A circular progress meter with something written in the middle. */
+export function ProgressRing({ value, label, size = 96, children }: { value: number; label: string; size?: number; children?: ReactNode }) {
+  const v = Math.max(0, Math.min(100, value))
+  const stroke = 9
+  const r = (size - stroke) / 2
+  const c = 2 * Math.PI * r
+  return (
+    <div role="progressbar" aria-label={label} aria-valuenow={Math.round(v)} aria-valuemin={0} aria-valuemax={100} className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--surface-2)" strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - v / 100)}
+          className="transition-[stroke-dashoffset] duration-700"
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-tight">{children}</div>
+    </div>
+  )
+}
+
+export function Chip({ children, tone = 'plain' }: { children: ReactNode; tone?: 'plain' | 'accent' | 'ok' | 'danger' | 'marker' }) {
+  const t = {
+    plain: 'bg-surface-2 text-ink-2',
+    accent: 'bg-accent-soft text-accent',
+    ok: 'bg-ok-soft text-ok',
+    danger: 'bg-danger-soft text-danger',
+    marker: 'bg-marker text-[#3a2f00]',
+  }[tone]
+  return <span className={cx('inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold', t)}>{children}</span>
 }
 
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-ink-3">{label}</p>
-      <p className="mt-1 font-display text-2xl font-semibold tabular-nums">{value}</p>
+      <p className="text-sm text-ink-3">{label}</p>
+      <p className="mt-0.5 text-2xl font-semibold tabular-nums">{value}</p>
       {hint && <p className="text-xs text-ink-3">{hint}</p>}
     </div>
   )
@@ -59,7 +98,7 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-line p-5 text-sm">
+    <div className="rounded-2xl border border-dashed border-line p-5 text-sm">
       <p className="font-medium">{title}</p>
       {children && <p className="mt-1 text-ink-2">{children}</p>}
     </div>

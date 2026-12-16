@@ -2,32 +2,37 @@ import type { Block } from '@/domain/content-blocks'
 import { SpeakButton } from './SpeakButton'
 
 function Title({ children }: { children?: string }) {
-  return children ? <h3 className="mb-2 text-base font-semibold">{children}</h3> : null
+  return children ? <h3 className="mb-3 text-xl font-semibold">{children}</h3> : null
 }
 
+/**
+ * Teaching content. French is set in blue ink (via lang="fr"), English in graphite, a tip is highlighted,
+ * and a common mistake is shown as a teacher would correct it: the wrong form struck through in red.
+ */
 export function LessonBlocks({ blocks }: { blocks: Block[] }) {
   return (
-    <div className="space-y-5">
+    <div className="space-y-8">
       {blocks.map((b, i) => {
         switch (b.type) {
           case 'text':
             return (
               <div key={i}>
                 <Title>{b.title}</Title>
-                <p className="whitespace-pre-line leading-relaxed text-ink-2">{b.body}</p>
+                <p className="max-w-[65ch] whitespace-pre-line font-serif text-[1.0625rem] leading-8">{b.body}</p>
               </div>
             )
           case 'phrases':
             return (
               <div key={i}>
                 <Title>{b.title}</Title>
-                <ul className="divide-y divide-line rounded-xl border border-line bg-surface">
+                <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
                   {b.items.map((p) => (
-                    <li key={p.fr} className="flex items-center gap-3 px-4 py-2.5">
+                    <li key={p.fr} className="flex items-center gap-3 px-4 py-3.5">
                       <SpeakButton text={p.fr} />
                       <div className="min-w-0">
-                        <p lang="fr" className="font-medium">{p.fr}</p>
-                        <p className="text-sm text-ink-2">{p.en}{p.note ? ` — ${p.note}` : ''}</p>
+                        <p lang="fr" className="text-lg font-medium leading-snug">{p.fr}</p>
+                        <p className="text-ink-2">{p.en}</p>
+                        {p.note && <p className="mt-0.5 text-sm text-ink-3">{p.note}</p>}
                       </div>
                     </li>
                   ))}
@@ -36,46 +41,85 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
             )
           case 'table':
             return (
-              <div key={i} className="overflow-x-auto">
+              <div key={i}>
                 <Title>{b.title}</Title>
-                <table className="w-full min-w-[320px] border-collapse text-sm">
-                  <thead>
-                    <tr>{b.head.map((h) => <th key={h} className="border-b border-line px-3 py-2 text-left font-semibold">{h}</th>)}</tr>
-                  </thead>
-                  <tbody>
-                    {b.rows.map((r, ri) => (
-                      <tr key={ri}>{r.map((c, ci) => <td key={ci} lang={ci === 0 || b.head.length < 3 ? 'fr' : undefined} className="border-b border-line px-3 py-2">{c}</td>)}</tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+                  <table className="w-full min-w-[320px] border-collapse">
+                    <thead>
+                      <tr className="bg-surface-2">
+                        {b.head.map((h) => (
+                          <th key={h} scope="col" className="px-4 py-3 text-left text-sm font-semibold text-ink-2">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {b.rows.map((r, ri) => (
+                        <tr key={ri}>
+                          {r.map((c, ci) => {
+                            const french = ci === 0 || b.head.length < 3
+                            return (
+                              <td key={ci} lang={french ? 'fr' : undefined} className={`px-4 py-3 align-top ${french ? 'font-medium' : 'text-ink-2'}`}>
+                                {c}
+                              </td>
+                            )
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )
-          case 'dialogue':
+          case 'dialogue': {
+            const speakers = [...new Set(b.lines.map((l) => l.who))]
             return (
               <div key={i}>
                 <Title>{b.title}</Title>
-                <ul className="space-y-2 rounded-xl border border-line bg-surface p-4">
-                  {b.lines.map((l, li) => (
-                    <li key={li} className="flex items-start gap-3">
-                      <SpeakButton text={l.fr} />
-                      <div>
-                        <p><span className="font-semibold">{l.who}: </span><span lang="fr">{l.fr}</span></p>
-                        <p className="text-sm text-ink-2">{l.en}</p>
-                      </div>
-                    </li>
-                  ))}
+                <ul className="space-y-3">
+                  {b.lines.map((l, li) => {
+                    const right = speakers.indexOf(l.who) % 2 === 1
+                    return (
+                      <li key={li} className={`flex ${right ? 'sm:justify-end' : ''}`}>
+                        <div className={`max-w-[34rem] rounded-2xl px-4 py-3 ${right ? 'bg-accent-soft sm:rounded-br-md' : 'border border-line bg-surface sm:rounded-bl-md'}`}>
+                          <p className="text-sm font-semibold text-ink-3">{l.who}</p>
+                          <div className="mt-0.5 flex items-start gap-2.5">
+                            <SpeakButton text={l.fr} />
+                            <div>
+                              <p lang="fr" className="text-lg font-medium leading-snug">{l.fr}</p>
+                              <p className="text-ink-2">{l.en}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             )
+          }
           case 'tip':
-            return <p key={i} className="rounded-lg bg-accent-soft px-4 py-3 text-sm"><strong>Tip: </strong>{b.body}</p>
+            return (
+              <aside key={i} className="rounded-2xl border-l-[5px] border-marker bg-warn-soft px-5 py-4">
+                <p className="font-semibold text-warn">Tip</p>
+                <p className="mt-0.5 font-serif leading-7 text-ink">{b.body}</p>
+              </aside>
+            )
           case 'mistake':
             return (
-              <div key={i} className="rounded-lg bg-warn-soft px-4 py-3 text-sm">
-                <p className="font-semibold">Common mistake</p>
-                <p><span className="text-danger line-through" lang="fr">{b.wrong}</span> → <span className="font-medium text-ok" lang="fr">{b.right}</span></p>
-                <p className="mt-1 text-ink-2">{b.why}</p>
-              </div>
+              <aside key={i} className="rounded-2xl border border-line bg-surface px-5 py-4">
+                <p className="text-sm font-semibold text-danger">Common mistake</p>
+                <p className="mt-2 flex items-baseline gap-2">
+                  <span aria-hidden="true" className="font-bold text-danger">✗</span>
+                  <span className="sr-only">Not this: </span>
+                  <span lang="fr" className="text-lg text-danger! line-through decoration-wavy decoration-danger/70">{b.wrong}</span>
+                </p>
+                <p className="mt-1 flex items-baseline gap-2">
+                  <span aria-hidden="true" className="font-bold text-ok">✓</span>
+                  <span className="sr-only">Say this: </span>
+                  <span lang="fr" className="text-lg font-medium text-ok! underline decoration-ok/60 decoration-2 underline-offset-4">{b.right}</span>
+                </p>
+                <p className="mt-3 font-serif leading-7 text-ink-2">{b.why}</p>
+              </aside>
             )
         }
       })}
