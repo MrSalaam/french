@@ -42,7 +42,7 @@ See `BOOK_GAP_MAP.md`. Added four modules (18 lessons): **A1.2 Nouns, numbers an
 - There is no conjugation tool yet; conjugation tables live inside lesson notes.
 
 ## Phase 4 — Listening and reading labs ✅ (first version)
-- **TCF-style practice sets** at `/listening` and `/reading`: 10 multiple-choice questions (four options, French prompts), rising difficulty (2 × A1, 3 × A2, 3 × B1, 2 × B2). 28 original items per skill, written for this course (real TCF items are copyrighted).
+- **TCF-style practice sets** at `/listening` and `/reading`: 10 multiple-choice questions (four options, French prompts), rising difficulty (2 × A1, 3 × A2, 3 × B1, 2 × B2). 84 original items per skill (21 per level), written for this course and themed on everyday life in Canada: work, housing, health, public services, immigration, Québec (real TCF items are copyrighted).
 - **Exam conditions:** each recording plays once, a countdown scaled from the official timing (listening 35 min, reading 60 min for 39 questions), no going back, auto-submit when time runs out. **Practice mode:** replay and go back, no timer. Exam conditions are enforced in the browser, so they rely on the student's honesty.
 - **Graded on the server** by the existing exercise engine (answers never sent before submission). Result: score, an **estimated working level** (highest level with at least 60% right, every lower level secure too; deliberately conservative), a per-level tally, a review with explanations and the transcript. Always labelled a platform estimate, not a TCF/CEFR/NCLC result.
 - Question selection prefers items the student has not seen in their last three sets. Finished sets are listed on the start screen.
@@ -50,7 +50,7 @@ See `BOOK_GAP_MAP.md`. Added four modules (18 lessons): **A1.2 Nouns, numbers an
 - `/practice` hub gathers Listening, Reading, Vocabulary and Grammar.
 
 **Known limits**
-- Small banks (7 items per level per skill): sets repeat after a few attempts. More items are the main way to improve this.
+- Banks of 21 items per level per skill: sets stay fresh for several attempts but will eventually repeat. More items remain the main way to improve this.
 - One voice for every recording, European French; no dialogues between two speakers, no background noise or varied accents like the real test.
 - 10 questions give a coarse estimate. Full 39-question mock papers and NCLC mapping come with the exam centre (Phase 6).
 - The 60% rule and the ladder are our own design, not the official TCF scoring.

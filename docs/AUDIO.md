@@ -26,3 +26,9 @@ Then, from the repo:
     npx tsx scripts/audio-import.ts manifest.json clips        # DATABASE_URL = dev DB; export it for production
 
 All steps skip work already done, so re-running only records new or changed phrases. Changing `AUDIO_VOICE` changes every key and re-records everything.
+
+## Updating only the lab questions
+
+After adding lab items, record the new clips as above, then re-seed just the TCF-style banks (about a minute instead of ~20):
+
+    SEED_ONLY=labs npx prisma db seed    # DATABASE_URL = dev DB; export it for production

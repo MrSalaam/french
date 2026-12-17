@@ -68,8 +68,10 @@ async function main() {
     return
   }
 
+  // SEED_ONLY=labs re-seeds just the TCF-style question banks (fast), for when only those changed.
+  const labsOnly = process.env.SEED_ONLY === 'labs'
   const lessonIds = new Map<string, string>()
-  for (const [si, stage] of CURRICULUM.entries()) {
+  for (const [si, stage] of labsOnly ? [] : CURRICULUM.entries()) {
     const s = await db.curriculumStage.upsert({
       where: { code: stage.code },
       update: { order: si + 1, title: stage.title, description: stage.description },
@@ -129,14 +131,14 @@ async function main() {
 
   // Vocabulary bank: one card per phrase-table entry. Keyed by the phrase, so re-seeding updates in place and
   // students' card progress survives; a card is only deleted when its phrase left the content and nobody has studied it.
-  const vocab = collectVocabulary()
+  const vocab = labsOnly ? [] : collectVocabulary()
   await inBatches(vocab, (v) => {
     const lessonId = lessonIds.get(v.lessonSlug)
     if (!lessonId) throw new Error(`vocabulary: unknown lesson ${v.lessonSlug}`)
     const data = { fr: v.fr, en: v.en, note: v.note ?? null, lessonId, position: v.position }
     return db.vocabularyItem.upsert({ where: { key: v.key }, update: data, create: { key: v.key, ...data } })
   })
-  await db.vocabularyItem.deleteMany({ where: { key: { notIn: vocab.map((v) => v.key) }, progress: { none: {} } } })
+  if (!labsOnly) await db.vocabularyItem.deleteMany({ where: { key: { notIn: vocab.map((v) => v.key) }, progress: { none: {} } } })
 
   // TCF-style labs: one question bank per skill (listening / reading).
   for (const [skill, items] of Object.entries(LABS)) {
