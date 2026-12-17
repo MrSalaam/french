@@ -5,6 +5,7 @@ import { authService } from '@/services/auth.service'
 import { dictationService } from '@/services/dictation.service'
 import { collectSpeakTexts } from '../content/audio-texts'
 import { SOUND_GROUPS } from '../content/sounds'
+import { CANADA_THEMES } from '../content/canada'
 
 const A = { email: 'it-dict-a@example.com', password: 'correct-horse-1', displayName: 'Dict A' }
 const clean = () => db.user.deleteMany({ where: { email: { startsWith: 'it-dict-' } } })
@@ -36,6 +37,24 @@ describe('sound drills (content)', () => {
   it('has a recording planned for every word, so a quiz never plays silence', () => {
     const planned = new Set(collectSpeakTexts().map((t) => audioKey(t)))
     for (const g of SOUND_GROUPS) for (const set of g.sets) for (const w of set) expect(planned.has(audioKey(normaliseSpeakText(w))), w).toBe(true)
+  })
+})
+
+describe('life in Canada word list', () => {
+  it('has unique themes, no duplicate entries, and a planned recording for each', () => {
+    expect(new Set(CANADA_THEMES.map((t) => t.id)).size).toBe(CANADA_THEMES.length)
+    const planned = new Set(collectSpeakTexts().map((t) => audioKey(t)))
+    const seen = new Set<string>()
+    for (const t of CANADA_THEMES) {
+      expect(t.words.length, t.id).toBeGreaterThanOrEqual(10)
+      for (const w of t.words) {
+        expect(w.fr.trim(), w.fr).toBe(w.fr)
+        expect(w.en.length, w.fr).toBeGreaterThan(0)
+        expect(seen.has(w.fr), `duplicate ${w.fr}`).toBe(false)
+        seen.add(w.fr)
+        expect(planned.has(audioKey(normaliseSpeakText(w.fr))), w.fr).toBe(true)
+      }
+    }
   })
 })
 

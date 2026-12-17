@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { PageHeader } from '@/components/ui/primitives'
 import { VERBS } from '@/domain/verbs'
 import { requireUser } from '@/lib/auth/session'
+import { CANADA_THEMES } from '../../../../content/canada'
 import { vocabularyService } from '@/services/vocabulary.service'
 
 export const metadata = { title: 'Practice' }
@@ -59,6 +60,13 @@ export default async function PracticePage() {
       text: 'How to make the sounds English speakers struggle with, and a quiz to train your ear.',
       meta: 'u and ou, é and è, nasal vowels and more',
       icon: icon(<><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2" /></>),
+    },
+    {
+      href: '/canada',
+      title: 'Life in Canada',
+      text: 'Immigration, work, housing, health and everyday words, with Québec usage and audio.',
+      meta: `${CANADA_THEMES.reduce((n, t) => n + t.words.length, 0)} entries in ${CANADA_THEMES.length} situations`,
+      icon: icon(<><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></>),
     },
     {
       href: '/grammar',

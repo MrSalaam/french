@@ -1,6 +1,7 @@
 import { LESSON_CONTENT, ASSESSMENTS, PLACEMENT } from './index'
 import { LABS } from './labs'
 import { SOUND_GROUPS } from './sounds'
+import { CANADA_THEMES } from './canada'
 import { normaliseSpeakText } from '../src/lib/audio-key'
 
 /**
@@ -24,5 +25,6 @@ export function collectSpeakTexts(): string[] {
   for (const q of PLACEMENT) if ('audio' in q) add(q.audio)
   for (const items of Object.values(LABS)) for (const q of items) if ('audio' in q) add(q.audio)
   for (const g of SOUND_GROUPS) for (const set of g.sets) set.forEach(add)
+  for (const t of CANADA_THEMES) t.words.forEach((w) => add(w.fr))
   return [...texts]
 }
