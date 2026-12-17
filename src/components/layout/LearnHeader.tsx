@@ -19,6 +19,19 @@ const TABS: Tab[] = [
   { href: '/dashboard', label: 'Progress', match: ['/dashboard', '/settings'], icon: svg(<><path d="M5 20V11M12 20V4M19 20v-6" /></>) },
 ]
 
+/** Every practice tool, so any one of them is a tap away from the others. */
+const PRACTICE: { href: string; label: string }[] = [
+  { href: '/practice', label: 'All practice' },
+  { href: '/listening', label: 'Listening' },
+  { href: '/reading', label: 'Reading' },
+  { href: '/vocabulary', label: 'Vocabulary' },
+  { href: '/conjugation', label: 'Conjugation' },
+  { href: '/dictation', label: 'Dictation' },
+  { href: '/sounds', label: 'Sounds' },
+  { href: '/canada', label: 'Life in Canada' },
+  { href: '/grammar', label: 'Grammar' },
+]
+
 function isActive(tab: Tab, pathname: string) {
   if (tab.href === '/') return pathname === '/' || tab.match.slice(1).some((m) => pathname === m || pathname.startsWith(m + '/'))
   return tab.match.some((m) => pathname === m || pathname.startsWith(m + '/'))
@@ -31,6 +44,8 @@ function isActive(tab: Tab, pathname: string) {
 export function LearnHeader({ name }: { name: string }) {
   const pathname = usePathname()
   const router = useRouter()
+
+  const inPractice = PRACTICE.some((t) => pathname === t.href || pathname.startsWith(t.href + '/'))
 
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' })
@@ -64,6 +79,26 @@ export function LearnHeader({ name }: { name: string }) {
             Log out
           </button>
         </div>
+        {inPractice && (
+          <nav aria-label="Practice" className="border-t border-line">
+            <ul className="mx-auto flex max-w-4xl gap-2 overflow-x-auto px-4 py-2 sm:px-8">
+              {PRACTICE.map((t) => {
+                const on = pathname === t.href || pathname.startsWith(t.href + '/')
+                return (
+                  <li key={t.href} className="shrink-0">
+                    <Link
+                      href={t.href}
+                      aria-current={on ? 'page' : undefined}
+                      className={`flex min-h-9 items-center rounded-full px-3.5 text-sm font-medium ${on ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-ink-2 hover:text-ink'}`}
+                    >
+                      {t.label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        )}
       </header>
 
       <nav aria-label="Learning" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
