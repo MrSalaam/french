@@ -42,8 +42,8 @@ export default async function PracticePage() {
     {
       href: '/conjugation',
       title: 'Conjugation',
-      text: 'Practise verb forms in six tenses, or look up the full table for any verb.',
-      meta: `${VERBS.length} verbs, from présent to subjonctif`,
+      text: 'Practise verb forms in eight tenses and moods, or look up the full table for any verb.',
+      meta: `${VERBS.length} verbs, including reflexive and irregular`,
       icon: icon(<><path d="M4 6h7M4 12h7M4 18h7" /><path d="m14 7 3 3 4-5M14 13l3 3 4-5" /></>),
     },
     {

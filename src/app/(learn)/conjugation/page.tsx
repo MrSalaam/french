@@ -8,7 +8,7 @@ export default async function ConjugationPage() {
   await requireUser()
   return (
     <>
-      <PageHeader title="Conjugation" subtitle="Practise verb forms in six tenses, or look up the full table for any verb." />
+      <PageHeader title="Conjugation" subtitle="Practise verb forms in eight tenses and moods, or look up the full table for any verb." />
       <ConjugationTrainer />
     </>
   )

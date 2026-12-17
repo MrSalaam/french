@@ -2,14 +2,14 @@
 
 import { useRef, useState } from 'react'
 import { Button, Card, ProgressBar } from '@/components/ui/primitives'
-import { PERSONS, TENSES, acceptedForms, conjugate, cue, cueFor, type TenseId } from '@/domain/conjugation'
+import { PERSONS, TENSES, TENSE_PERSONS, acceptedForms, conjugate, cue, cueFor, hasTense, isReflexive, type TenseId } from '@/domain/conjugation'
 import { normaliseAnswer, stripAccents } from '@/domain/grading'
 import { VERBS, type Verb } from '@/domain/verbs'
 
 const ACCENTS = ['é', 'è', 'ê', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û', 'œ']
 const ROUND = 10
 
-type VerbSet = 'all' | 'regular' | 'irregular'
+type VerbSet = 'all' | 'regular' | 'irregular' | 'reflexive'
 type TenseChoice = TenseId | 'mixed'
 interface Prompt { verb: Verb; tense: TenseId; person: number }
 interface Miss { prompt: Prompt; given: string }
@@ -18,12 +18,16 @@ const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)]
 const tenseLabel = (t: TenseId) => TENSES.find((x) => x.id === t)!.label
 
 function buildRound(set: VerbSet, tense: TenseChoice): Prompt[] {
-  const pool = VERBS.filter((v) => (set === 'all' ? true : set === 'regular' ? v.regular : !v.regular))
+  const pool = VERBS.filter((v) =>
+    set === 'all' ? true : set === 'reflexive' ? isReflexive(v) : set === 'regular' ? v.regular && !isReflexive(v) : !v.regular && !isReflexive(v),
+  )
   const out: Prompt[] = []
   while (out.length < ROUND) {
-    const verb = pick(pool)
+    const t: TenseId = tense === 'mixed' ? pick(TENSES.map((x) => x.id)) : tense
+    const verb = pick(pool.filter((v) => hasTense(v, t)))
     if (out.at(-1)?.verb === verb) continue // never the same verb twice in a row
-    out.push({ verb, tense: tense === 'mixed' ? pick(TENSES.map((t) => t.id)) : tense, person: Math.floor(Math.random() * 6) })
+    // Ask only for persons the tense has: the imperative has tu / nous / vous, the passé simple is met in the third person.
+    out.push({ verb, tense: t, person: pick(TENSE_PERSONS[t]) })
   }
   return out
 }
@@ -95,10 +99,16 @@ function Practise() {
               <option value="all">All {VERBS.length} verbs</option>
               <option value="regular">Regular verbs only</option>
               <option value="irregular">Irregular verbs only</option>
+              <option value="reflexive">Reflexive verbs (se lever…)</option>
             </select>
           </label>
         </div>
-        <p className="mt-4 text-ink-2">{ROUND} prompts. Type the verb form for the person shown, without the pronoun. For the passé composé, include the helper verb (ai mangé).</p>
+        <ul className="mt-4 list-disc space-y-1 pl-5 text-ink-2">
+          <li>{ROUND} prompts. Type the verb form for the person shown, without the subject (type <span lang="fr">parle</span>, not <span lang="fr">je parle</span>).</li>
+          <li>Passé composé: include the helper verb (<span lang="fr">ai mangé</span>).</li>
+          <li>Reflexive verbs: include the reflexive pronoun (<span lang="fr">me lève</span>, <span lang="fr">m’appelle</span>). In the impératif: <span lang="fr">lève-toi</span>.</li>
+          <li>Impératif has tu, nous and vous only. Passé simple is a literary tense you need to recognise, so we ask for il / elle and ils / elles.</li>
+        </ul>
         <div className="mt-5">
           <Button onClick={start}>Start</Button>
         </div>
@@ -217,7 +227,8 @@ function Practise() {
 }
 
 function Lookup() {
-  const sorted = [...VERBS].sort((a, b) => a.inf.localeCompare(b.inf, 'fr'))
+  const key = (x: Verb) => x.inf.replace(/^(se |s’)/, '')
+  const sorted = [...VERBS].sort((a, b) => key(a).localeCompare(key(b), 'fr'))
   const [inf, setInf] = useState('aller')
   const v = VERBS.find((x) => x.inf === inf) ?? sorted[0]
   return (
@@ -231,28 +242,40 @@ function Lookup() {
         </select>
       </label>
       <p className="mt-3 text-ink-2">
-        <span lang="fr" className="font-semibold">{v.inf}</span>: {v.en}. Past participle <span lang="fr" className="font-semibold">{v.participle}</span>, with {v.aux === 'être' ? 'être' : 'avoir'} in the passé composé.
+        <span lang="fr" className="font-semibold">{v.inf}</span>: {v.en}. Past participle <span lang="fr" className="font-semibold">{v.participle}</span>, with {v.aux === 'être' ? 'être' : 'avoir'} in the passé composé.{v.noImperative ? ' This verb has no usable imperative.' : ''}
       </p>
       <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
-        <table className="w-full min-w-[720px] border-collapse">
+        <table className="w-full min-w-[820px] border-collapse">
           <thead>
             <tr className="bg-surface-2 text-left text-sm text-ink-2">
-              {TENSES.map((t) => (
-                <th key={t.id} scope="col" className="px-4 py-3 font-semibold">{t.label}</th>
+              <th scope="col" className="sticky left-0 bg-surface-2 px-4 py-3 font-semibold">Tense</th>
+              {PERSONS.map((p) => (
+                <th key={p} scope="col" className="px-3 py-3 font-semibold">{p}</th>
               ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            {PERSONS.map((_, p) => (
-              <tr key={p}>
-                {TENSES.map((t) => {
-                  const f = conjugate(v, t.id)[p]
-                  const c = t.id === 'subjonctif' ? cueFor(t.id, f, p) : cue(f, p)
+            {TENSES.map((t) => (
+              <tr key={t.id}>
+                <th scope="row" className="sticky left-0 bg-surface px-4 py-3 text-left align-top text-sm font-semibold">
+                  {t.label}
+                  {t.id === 'subjonctif' && <span className="block text-xs font-normal text-ink-3">after que / qu’</span>}
+                  {t.id === 'passeSimple' && <span className="block text-xs font-normal text-ink-3">literary: recognise it</span>}
+                </th>
+                {PERSONS.map((_, p) => {
+                  const f = hasTense(v, t.id) ? conjugate(v, t.id)[p] : ''
+                  if (!f)
+                    return (
+                      <td key={p} className="px-3 py-3 align-top text-ink-3">
+                        <span aria-label="not used">—</span>
+                      </td>
+                    )
+                  // Show j’ with the form, since the elision is part of what you learn (j’ai, j’irai).
+                  const elided = p === 0 && t.id !== 'imperatif' && cue(f, 0) === 'j’'
                   return (
-                    <td key={t.id} lang="fr" className="px-4 py-2.5 align-top">
-                      <span className="text-ink-3!">{c}</span>
-                      {c.endsWith('’') ? '' : ' '}
-                      <span className="font-medium">{f}</span>
+                    <td key={p} lang="fr" className="px-3 py-3 align-top font-medium">
+                      {elided && <span className="text-ink-3!">j’</span>}
+                      {f}
                     </td>
                   )
                 })}
@@ -261,7 +284,7 @@ function Lookup() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-sm text-ink-3">Verbs conjugated with être agree with the subject in the passé composé (je suis allé or allée).</p>
+      <p className="mt-3 text-sm text-ink-3">Verbs conjugated with être, and all reflexive verbs, agree with the subject in the passé composé (je suis allé or allée). The passé simple is a literary tense: learn to recognise it in reading.</p>
     </div>
   )
 }
