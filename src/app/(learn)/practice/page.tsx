@@ -47,6 +47,20 @@ export default async function PracticePage() {
       icon: icon(<><path d="M4 6h7M4 12h7M4 18h7" /><path d="m14 7 3 3 4-5M14 13l3 3 4-5" /></>),
     },
     {
+      href: '/dictation',
+      title: 'Dictation',
+      text: 'Listen to a phrase from your lessons and type what you hear.',
+      meta: 'Eight phrases a round',
+      icon: icon(<><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>),
+    },
+    {
+      href: '/sounds',
+      title: 'Sounds',
+      text: 'How to make the sounds English speakers struggle with, and a quiz to train your ear.',
+      meta: 'u and ou, é and è, nasal vowels and more',
+      icon: icon(<><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2" /></>),
+    },
+    {
       href: '/grammar',
       title: 'Grammar',
       text: 'Every grammar explanation in the course, searchable in English or French.',

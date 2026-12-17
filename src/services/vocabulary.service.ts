@@ -23,7 +23,7 @@ const startOfToday = () => {
 }
 
 /** Cards only come from lessons the student has unlocked, so vocabulary never runs ahead of the course. */
-async function unlockedLessonIds(userId: string) {
+export async function unlockedLessonIds(userId: string) {
   const { stages } = await getCurriculumForUser(userId)
   return stages.flatMap((s) => s.modules.flatMap((m) => m.lessons)).filter((l) => l.state !== 'LOCKED').map((l) => l.id)
 }

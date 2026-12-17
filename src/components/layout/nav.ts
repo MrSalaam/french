@@ -14,6 +14,8 @@ export const NAV: NavItem[] = [
   { label: 'Writing', href: '/writing', phase: 5 },
   { label: 'Grammar', href: '/grammar' },
   { label: 'Conjugation', href: '/conjugation' },
+  { label: 'Dictation', href: '/dictation' },
+  { label: 'Sounds', href: '/sounds' },
   { label: 'Vocabulary', href: '/vocabulary' },
   { label: 'TCF Canada Preparation', href: '/tcf', phase: 6 },
   { label: 'Mock Examinations', href: '/mock', phase: 6 },

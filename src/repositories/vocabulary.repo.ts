@@ -23,6 +23,11 @@ export const vocabularyRepo = {
     })
   },
 
+  /** Every phrase (French and English) from the given lessons, for dictation. */
+  phrasesFor(lessonIds: string[]) {
+    return db.vocabularyItem.findMany({ where: { lessonId: { in: lessonIds } }, select: { id: true, fr: true, en: true } })
+  },
+
   countNewAvailable(userId: string, lessonIds: string[]) {
     return db.vocabularyItem.count({ where: { lessonId: { in: lessonIds }, progress: { none: { userId } } } })
   },
