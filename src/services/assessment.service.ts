@@ -99,6 +99,15 @@ export const assessmentService = {
       }
     }
 
+    if (attempt.kind === 'DRILL') {
+      // Free practice: counts as study time, but never touches course progress or unlocks anything.
+      await attemptRepo.finishAssessment({
+        attemptId, userId, seconds, scorePercent: graded.scorePercent, passed: true, skill: 'grammar',
+        results: JSON.parse(JSON.stringify(graded.revealed)),
+      })
+      return { kind: 'DRILL' as const, scorePercent: graded.scorePercent, correct: graded.correct, total: graded.total, results: graded.revealed }
+    }
+
     if (attempt.kind === 'LAB') {
       const tally = emptyLabTally()
       graded.questions.forEach((q, i) => {

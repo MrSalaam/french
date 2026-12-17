@@ -37,7 +37,7 @@ export function normaliseAnswer(s: string): string {
     .trim()
 }
 
-const stripAccents = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '')
+export const stripAccents = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 export function gradeQuestion(q: GradableQuestion, answer: Answer | undefined): QuestionResult {
   const base = { questionId: q.id }

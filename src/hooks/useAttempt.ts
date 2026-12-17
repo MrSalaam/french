@@ -12,7 +12,7 @@ export interface AttemptResult {
   passPercent?: number
   next?: { title: string; href: string; kind: string } | null
   // placement only
-  kind?: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB'
+  kind?: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB' | 'DRILL'
   failedBecause?: 'score' | 'weak-section' | null
   sections?: { moduleId: string; title: string; correct: number; total: number; weak: boolean }[]
   estimatedStageCode?: string
@@ -22,6 +22,9 @@ export interface AttemptResult {
   // labs only
   skill?: string
   estimatedLevel?: string
+  // drills
+  correct?: number
+  total?: number
 }
 
 type Phase = 'idle' | 'loading' | 'running' | 'submitting' | 'done' | 'error'

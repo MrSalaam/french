@@ -12,14 +12,16 @@ interface Props {
   placement?: boolean
   /** TCF-style lab (listening | reading): shows an estimated level instead of pass/fail. */
   lab?: string
+  /** Free grammar practice: a friendly score, no pass or fail, and a way back to the topic notes. */
+  drill?: { backHref: string; backLabel: string }
   onRetry: () => void
 }
 
-export function ResultView({ result, questions, answers, placement, lab, onRetry }: Props) {
+export function ResultView({ result, questions, answers, placement, lab, drill, onRetry }: Props) {
   const resultFor = new Map(result.results.map((r) => [r.questionId, r]))
-  const good = lab || placement ? true : !!result.passed
+  const good = lab || placement ? true : drill ? result.scorePercent >= 50 : !!result.passed
 
-  const heading = lab ? `Estimated level: ${result.estimatedLevel}` : placement ? `Start at ${result.appliedStageCode ?? result.estimatedStageCode}` : result.passed ? 'Passed' : 'Not yet'
+  const heading = drill ? (result.scorePercent >= 80 ? 'Solid' : result.scorePercent >= 50 ? 'Getting there' : 'Keep practising') : lab ? `Estimated level: ${result.estimatedLevel}` : placement ? `Start at ${result.appliedStageCode ?? result.estimatedStageCode}` : result.passed ? 'Passed' : 'Not yet'
 
   return (
     <div className="space-y-6">
@@ -27,7 +29,11 @@ export function ResultView({ result, questions, answers, placement, lab, onRetry
         <div className="grid grid-cols-[1fr_auto] items-start gap-5">
           <div className="min-w-0">
             <h2 className={`text-3xl font-semibold sm:text-4xl ${good ? '' : 'text-danger'}`}>{heading}</h2>
-            {lab ? (
+            {drill ? (
+              <p className="mt-3 text-ink-2">
+                You got {result.correct ?? Math.round((result.scorePercent / 100) * questions.length)} of {result.total ?? questions.length} right. This practice does not affect your course progress, so use it as often as you like.
+              </p>
+            ) : lab ? (
               <div className="mt-3 space-y-3 text-ink-2">
                 <p>
                   This is a rough platform estimate from ten {lab} questions. It is not a TCF score, a CEFR certificate or an NCLC level. The real test
@@ -101,7 +107,12 @@ export function ResultView({ result, questions, answers, placement, lab, onRetry
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {result.passed && result.next && <ButtonLink href={result.next.href}>Continue: {result.next.title}</ButtonLink>}
-          {lab ? (
+          {drill ? (
+            <>
+              <Button onClick={onRetry}>Another round</Button>
+              <Link href={drill.backHref} className="px-2 py-2 font-medium text-ink-2 underline underline-offset-4 hover:text-ink">{drill.backLabel}</Link>
+            </>
+          ) : lab ? (
             <>
               <Button onClick={onRetry}>Another set</Button>
               <Link href="/practice" className="px-2 py-2 font-medium text-ink-2 underline underline-offset-4 hover:text-ink">Back to practice</Link>

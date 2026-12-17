@@ -13,10 +13,11 @@ interface Props {
   startLabel: string
   intro?: string
   placement?: boolean
+  drill?: { backHref: string; backLabel: string }
 }
 
 /** Start → answer one question at a time → submit for server grading → review. */
-export function AttemptRunner({ startUrl, submitBase, startBody, startLabel, intro, placement }: Props) {
+export function AttemptRunner({ startUrl, submitBase, startBody, startLabel, intro, placement, drill }: Props) {
   const body = useMemo(() => startBody, [startBody])
   const a = useAttempt(startUrl, submitBase, body)
 
@@ -31,7 +32,7 @@ export function AttemptRunner({ startUrl, submitBase, startBody, startLabel, int
   }
 
   if (a.phase === 'done' && a.result) {
-    return <ResultView result={a.result} questions={a.questions} answers={a.answers} placement={placement} onRetry={a.start} />
+    return <ResultView result={a.result} questions={a.questions} answers={a.answers} placement={placement} drill={drill} onRetry={a.start} />
   }
 
   const q = a.questions[a.index]

@@ -55,5 +55,12 @@ See `BOOK_GAP_MAP.md`. Added four modules (18 lessons): **A1.2 Nouns, numbers an
 - 10 questions give a coarse estimate. Full 39-question mock papers and NCLC mapping come with the exam centre (Phase 6).
 - The 60% rule and the ladder are our own design, not the official TCF scoring.
 
+## Practice additions ✅
+- **Grammar drills:** every grammar topic has a "Practise this topic" round (8 questions from the topic's own pool, with explanations). It works for any topic whether or not the course has reached it, counts as study time, and never changes course progress (`AssessmentKind.DRILL`, `drill.service.ts`).
+- **Conjugation trainer** (`/conjugation`): 45 verbs (regular and irregular, A1 to B1) in six tenses (présent, passé composé, imparfait, futur simple, conditionnel présent, subjonctif présent). Practise mode (10 prompts, accent keys, agreement accepted for être verbs) and a full lookup table. Forms are generated from each verb's present forms plus its real irregularities (`domain/verbs.ts`, `domain/conjugation.ts`) and tested against known forms. Checked in the browser: there is no score to protect.
+- **Bigger lab banks:** 84 items per skill (see Phase 4).
+
+**Known limits:** no pronominal verbs (se lever), no impératif or passé simple, and no verbs with spelling changes like acheter or appeler. The conjugation data has been checked by tests I wrote against forms I know, not by a French teacher.
+
 ## Next: Phase 5 — Speaking and writing
 Recorded speaking tasks with transcription and AI feedback; the three TCF Canada writing tasks with word counts and AI marking, always labelled as estimates.

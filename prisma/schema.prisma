@@ -201,6 +201,7 @@ enum AssessmentKind {
   PLACEMENT
   STAGE
   LAB
+  DRILL // free grammar practice on any topic; never affects course progress
 }
 
 /// Teaching content as validated JSON blocks (see src/domain/content-blocks.ts).

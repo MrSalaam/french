@@ -18,6 +18,11 @@ export const grammarRepo = {
     })
   },
 
+  /** Just enough to start a drill: the lesson's id and title, if it is a published grammar lesson. */
+  idBySlug(slug: string) {
+    return db.lesson.findFirst({ where: { slug, kind: 'GRAMMAR', status: 'PUBLISHED' }, select: { id: true, title: true } })
+  },
+
   bySlug(slug: string) {
     return db.lesson.findFirst({ where: { slug, kind: 'GRAMMAR', status: 'PUBLISHED' }, select })
   },

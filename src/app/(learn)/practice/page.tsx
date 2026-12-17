@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { PageHeader } from '@/components/ui/primitives'
+import { VERBS } from '@/domain/verbs'
 import { requireUser } from '@/lib/auth/session'
 import { vocabularyService } from '@/services/vocabulary.service'
 
@@ -37,6 +38,13 @@ export default async function PracticePage() {
       text: 'Flashcards that come back just before you would forget them, plus a searchable word bank.',
       meta: words.inNextSession > 0 ? `${words.inNextSession} cards ready now` : 'You are all caught up',
       icon: icon(<><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v10" /></>),
+    },
+    {
+      href: '/conjugation',
+      title: 'Conjugation',
+      text: 'Practise verb forms in six tenses, or look up the full table for any verb.',
+      meta: `${VERBS.length} verbs, from présent to subjonctif`,
+      icon: icon(<><path d="M4 6h7M4 12h7M4 18h7" /><path d="m14 7 3 3 4-5M14 13l3 3 4-5" /></>),
     },
     {
       href: '/grammar',

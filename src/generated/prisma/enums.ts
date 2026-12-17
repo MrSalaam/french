@@ -73,7 +73,8 @@ export const AssessmentKind = {
   MODULE: 'MODULE',
   PLACEMENT: 'PLACEMENT',
   STAGE: 'STAGE',
-  LAB: 'LAB'
+  LAB: 'LAB',
+  DRILL: 'DRILL'
 } as const
 
 export type AssessmentKind = (typeof AssessmentKind)[keyof typeof AssessmentKind]

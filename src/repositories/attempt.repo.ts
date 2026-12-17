@@ -73,7 +73,7 @@ export const attemptRepo = {
   },
 
   // ───── assessments and placement ─────
-  createAssessment(userId: string, kind: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB', scope: { moduleId?: string; stageId?: string; skill?: string }, questionIds: string[]) {
+  createAssessment(userId: string, kind: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB' | 'DRILL', scope: { moduleId?: string; stageId?: string; skill?: string }, questionIds: string[]) {
     return db.assessmentAttempt.create({ data: { userId, kind, moduleId: scope.moduleId ?? null, stageId: scope.stageId ?? null, skill: scope.skill ?? null, questionIds } })
   },
 
@@ -133,6 +133,11 @@ export const attemptRepo = {
 
   async recentLabQuestionIds(userId: string, skill: string): Promise<Set<string>> {
     const rows = await db.assessmentAttempt.findMany({ where: { userId, kind: 'LAB', skill }, orderBy: { startedAt: 'desc' }, take: 3, select: { questionIds: true } })
+    return new Set(rows.flatMap((r) => r.questionIds))
+  },
+
+  async recentDrillQuestionIds(userId: string, skill: string): Promise<Set<string>> {
+    const rows = await db.assessmentAttempt.findMany({ where: { userId, kind: 'DRILL', skill }, orderBy: { startedAt: 'desc' }, take: 2, select: { questionIds: true } })
     return new Set(rows.flatMap((r) => r.questionIds))
   },
 

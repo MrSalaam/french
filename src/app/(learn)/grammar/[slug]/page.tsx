@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
+import { AttemptRunner } from '@/components/learning/AttemptRunner'
 import { LessonBlocks } from '@/components/learning/LessonBlocks'
-import { BackLink, ButtonLink, Card, Chip } from '@/components/ui/primitives'
+import { BackLink, Card, Chip } from '@/components/ui/primitives'
 import { HttpError } from '@/lib/http'
 import { requireUser } from '@/lib/auth/session'
 import { grammarService } from '@/services/grammar.service'
@@ -33,10 +34,17 @@ export default async function GrammarTopicPage(props: PageProps<'/grammar/[slug]
       <div className="mt-8">
         {topic.blocks.length > 0 ? <LessonBlocks blocks={topic.blocks} /> : <Card><p className="text-sm text-ink-2">No notes for this topic yet.</p></Card>}
       </div>
-      <div className="mt-10">
-        <ButtonLink href={`/learn/${topic.slug}`} tone="secondary">Practise this topic in the course</ButtonLink>
-        <p className="mt-2 text-xs text-ink-3">The practice opens once you have reached this lesson.</p>
-      </div>
+      <section aria-labelledby="drill" className="mt-14 border-t-2 border-danger/60 pt-8">
+        <h2 id="drill" className="mb-4 text-2xl font-semibold">Practise this topic</h2>
+        <AttemptRunner
+          startUrl="/api/drills/start"
+          submitBase="/api/assessments"
+          startBody={{ lessonSlug: topic.slug }}
+          startLabel="Start a round"
+          intro="Eight questions on this topic, with an explanation for every answer. This practice never affects your course progress."
+          drill={{ backHref: `/grammar/${topic.slug}`, backLabel: 'Back to the notes' }}
+        />
+      </section>
     </article>
   )
 }
