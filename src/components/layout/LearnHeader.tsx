@@ -19,18 +19,41 @@ const TABS: Tab[] = [
   { href: '/dashboard', label: 'Progress', match: ['/dashboard', '/settings'], icon: svg(<><path d="M5 20V11M12 20V4M19 20v-6" /></>) },
 ]
 
-/** Every practice tool, so any one of them is a tap away from the others. */
-const PRACTICE: { href: string; label: string }[] = [
-  { href: '/practice', label: 'All practice' },
-  { href: '/listening', label: 'Listening' },
-  { href: '/reading', label: 'Reading' },
-  { href: '/vocabulary', label: 'Vocabulary' },
-  { href: '/conjugation', label: 'Conjugation' },
-  { href: '/dictation', label: 'Dictation' },
-  { href: '/sounds', label: 'Sounds' },
-  { href: '/canada', label: 'Life in Canada' },
-  { href: '/grammar', label: 'Grammar' },
+type Pill = { href: string; label: string }
+/** A second row of buttons for each area, so every page in it is a tap away. `exact` areas show only on their own pages, not inside a lesson or exam. */
+const AREAS: { name: string; exact?: boolean; pills: Pill[] }[] = [
+  {
+    name: 'Practice',
+    pills: [
+      { href: '/practice', label: 'All practice' },
+      { href: '/listening', label: 'Listening' },
+      { href: '/reading', label: 'Reading' },
+      { href: '/vocabulary', label: 'Vocabulary' },
+      { href: '/conjugation', label: 'Conjugation' },
+      { href: '/dictation', label: 'Dictation' },
+      { href: '/sounds', label: 'Sounds' },
+      { href: '/canada', label: 'Life in Canada' },
+      { href: '/grammar', label: 'Grammar' },
+    ],
+  },
+  {
+    name: 'Course',
+    exact: true,
+    pills: [
+      { href: '/', label: 'Next lesson' },
+      { href: '/curriculum', label: 'Course map' },
+      { href: '/placement', label: 'Placement test' },
+    ],
+  },
+  {
+    name: 'Progress',
+    pills: [
+      { href: '/dashboard', label: 'Progress' },
+      { href: '/settings', label: 'Settings' },
+    ],
+  },
 ]
+const onPill = (p: Pill, pathname: string) => (p.href === '/' ? pathname === '/' : pathname === p.href || pathname.startsWith(p.href + '/'))
 
 function isActive(tab: Tab, pathname: string) {
   if (tab.href === '/') return pathname === '/' || tab.match.slice(1).some((m) => pathname === m || pathname.startsWith(m + '/'))
@@ -45,7 +68,7 @@ export function LearnHeader({ name }: { name: string }) {
   const pathname = usePathname()
   const router = useRouter()
 
-  const inPractice = PRACTICE.some((t) => pathname === t.href || pathname.startsWith(t.href + '/'))
+  const area = AREAS.find((a) => a.pills.some((p) => (a.exact ? pathname === p.href : onPill(p, pathname))))
 
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' })
@@ -79,11 +102,11 @@ export function LearnHeader({ name }: { name: string }) {
             Log out
           </button>
         </div>
-        {inPractice && (
-          <nav aria-label="Practice" className="border-t border-line">
+        {area && (
+          <nav aria-label={area.name} className="border-t border-line">
             <ul className="mx-auto flex max-w-4xl gap-2 overflow-x-auto px-4 py-2 sm:px-8">
-              {PRACTICE.map((t) => {
-                const on = pathname === t.href || pathname.startsWith(t.href + '/')
+              {area.pills.map((t) => {
+                const on = onPill(t, pathname)
                 return (
                   <li key={t.href} className="shrink-0">
                     <Link
