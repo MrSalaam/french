@@ -44,9 +44,9 @@ export function AttemptRunner({ startUrl, submitBase, startBody, startLabel, int
 
   return (
     <Card>
-      <div className="mb-5">
+      <div className="mb-6">
+        <p className="mb-2 text-sm font-medium text-ink-3">Question {a.index + 1} of {a.questions.length}</p>
         <ProgressBar value={((a.index + 1) / a.questions.length) * 100} label="Progress through this set" />
-        <p className="mt-1 text-xs text-ink-3">Question {a.index + 1} of {a.questions.length}</p>
       </div>
       <QuestionView key={q.id} q={q} value={a.answers[q.id]} onChange={(v) => a.setAnswer(q.id, v)} />
       {a.error && <p role="alert" className="mt-4 text-sm text-danger">{a.error}</p>}

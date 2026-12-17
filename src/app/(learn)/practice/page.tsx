@@ -1,30 +1,66 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { PageHeader } from '@/components/ui/primitives'
 import { requireUser } from '@/lib/auth/session'
+import { vocabularyService } from '@/services/vocabulary.service'
 
 export const metadata = { title: 'Practice' }
 
-const TOOLS = [
-  { href: '/listening', title: 'Listening lab', text: 'TCF-style recordings with multiple-choice questions. Exam conditions or relaxed practice.' },
-  { href: '/reading', title: 'Reading lab', text: 'TCF-style texts with multiple-choice questions, from A1 to B2.' },
-  { href: '/vocabulary', title: 'Vocabulary', text: 'Flashcards with spaced repetition, and a searchable word bank.' },
-  { href: '/grammar', title: 'Grammar', text: 'Every grammar explanation in the course, searchable in English or French.' },
-]
+const icon = (d: ReactNode) => (
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d}
+  </svg>
+)
 
 export default async function PracticePage() {
-  await requireUser()
+  const user = await requireUser()
+  const words = await vocabularyService.overview(user.id)
+
+  const tools = [
+    {
+      href: '/listening',
+      title: 'Listening lab',
+      text: 'Hear a short recording, then answer in French, the way the TCF asks.',
+      meta: '10 questions, about 9 minutes',
+      icon: icon(<><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4" height="6" rx="1.5" /><rect x="17" y="14" width="4" height="6" rx="1.5" /></>),
+    },
+    {
+      href: '/reading',
+      title: 'Reading lab',
+      text: 'Read a short text, then answer a multiple-choice question, from A1 up to B2.',
+      meta: '10 questions, about 15 minutes',
+      icon: icon(<><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z" /><path d="M8 8h6M8 12h6" /></>),
+    },
+    {
+      href: '/vocabulary',
+      title: 'Vocabulary',
+      text: 'Flashcards that come back just before you would forget them, plus a searchable word bank.',
+      meta: words.inNextSession > 0 ? `${words.inNextSession} cards ready now` : 'You are all caught up',
+      icon: icon(<><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v10" /></>),
+    },
+    {
+      href: '/grammar',
+      title: 'Grammar',
+      text: 'Every grammar explanation in the course, searchable in English or French.',
+      meta: 'Read any topic at any time',
+      icon: icon(<><path d="M4 7h16M4 12h10M4 17h7" /><path d="m16 15 2 2 4-4" /></>),
+    },
+  ]
+
   return (
     <>
-      <PageHeader title="Practice" subtitle="Skill practice beyond the course lessons." />
+      <PageHeader title="Practice" subtitle="Practise one skill at a time, beyond the course lessons." />
       <div className="grid gap-4 sm:grid-cols-2">
-        {TOOLS.map((t) => (
-          <Link key={t.href} href={t.href} className="rounded-xl border border-line bg-surface p-5 hover:bg-surface-2">
-            <h2 className="text-lg font-semibold">{t.title}</h2>
-            <p className="mt-1 text-sm text-ink-2">{t.text}</p>
+        {tools.map((t) => (
+          <Link key={t.href} href={t.href} className="group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent">{t.icon}</span>
+            <h2 className="mt-4 text-xl font-semibold">{t.title}</h2>
+            <p className="mt-1 flex-1 text-ink-2">{t.text}</p>
+            <p className="mt-4 text-sm font-medium text-accent">{t.meta}</p>
           </Link>
         ))}
       </div>
-      <p className="mt-6 text-sm text-ink-3">Speaking and writing practice, TCF mock exams and the study planner are still to come.</p>
+      <p className="mt-8 text-ink-3">Speaking and writing practice, mock exams and the study planner are still to come.</p>
     </>
   )
 }

@@ -7,7 +7,7 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   { label: 'Back to learning', href: '/' },
-  { label: 'Progress dashboard', href: '/dashboard' },
+  { label: 'Progress', href: '/dashboard' },
   { label: 'Listening', href: '/listening' },
   { label: 'Reading', href: '/reading' },
   { label: 'Speaking', href: '/speaking', phase: 5 },
@@ -17,7 +17,7 @@ export const NAV: NavItem[] = [
   { label: 'TCF Canada Preparation', href: '/tcf', phase: 6 },
   { label: 'Mock Examinations', href: '/mock', phase: 6 },
   { label: 'Study Planner', href: '/planner', phase: 7 },
-  { label: 'Progress & Analytics', href: '/analytics', phase: 7 },
+  { label: 'Analytics', href: '/analytics', phase: 7 },
   { label: 'AI Tutor', href: '/tutor', phase: 5 },
   { label: 'Settings', href: '/settings' },
 ]

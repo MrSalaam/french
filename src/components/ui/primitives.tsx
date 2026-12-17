@@ -104,3 +104,14 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
     </div>
   )
 }
+
+export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-ink-2 hover:text-ink">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m15 6-6 6 6 6" />
+      </svg>
+      {children}
+    </Link>
+  )
+}

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { BackLink, Chip } from '@/components/ui/primitives'
 import { notFound, redirect } from 'next/navigation'
 import { AttemptRunner } from '@/components/learning/AttemptRunner'
 import { requireUser } from '@/lib/auth/session'
@@ -15,11 +15,11 @@ export default async function AssessmentPage(props: PageProps<'/assessment/[modu
   if (mod.assessment.state === 'LOCKED') redirect('/curriculum')
 
   return (
-    <article className="mx-auto max-w-3xl">
-      <Link href="/curriculum" className="text-sm text-ink-2 underline underline-offset-2">← Course map</Link>
-      <p className="mt-4 text-xs font-medium uppercase tracking-wide text-ink-3">Module assessment</p>
-      <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">{mod.title}</h1>
-      <p className="mb-8 mt-2 text-ink-2">{mod.objective}</p>
+    <article className="max-w-2xl">
+      <BackLink href="/curriculum">Course map</BackLink>
+      <div className="mt-5"><Chip tone="accent">Module assessment</Chip></div>
+      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{mod.title}</h1>
+      <p className="mb-8 mt-3 max-w-[60ch] font-serif text-lg leading-8">{mod.objective}</p>
       <AttemptRunner
         startUrl="/api/assessments/start"
         submitBase="/api/assessments"

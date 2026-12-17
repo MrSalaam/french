@@ -1,8 +1,7 @@
-import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { AttemptRunner } from '@/components/learning/AttemptRunner'
 import { LessonBlocks } from '@/components/learning/LessonBlocks'
-import { Card, Chip } from '@/components/ui/primitives'
+import { BackLink, Card, Chip } from '@/components/ui/primitives'
 import { HttpError } from '@/lib/http'
 import { requireUser } from '@/lib/auth/session'
 import { getLessonForUser } from '@/services/lesson.service'
@@ -27,10 +26,7 @@ export default async function LessonPage(props: PageProps<'/learn/[slug]'>) {
 
   return (
     <article className="max-w-2xl">
-      <Link href="/curriculum" className="inline-flex items-center gap-1 text-sm font-medium text-ink-2 hover:text-ink">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
-        Course map
-      </Link>
+      <BackLink href="/curriculum">Course map</BackLink>
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <Chip tone="accent">{lesson.stageCode}</Chip>
         <span className="text-sm text-ink-3">{lesson.moduleTitle}</span>
@@ -38,7 +34,13 @@ export default async function LessonPage(props: PageProps<'/learn/[slug]'>) {
       </div>
       <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{lesson.title}</h1>
       <p className="mt-4 max-w-[60ch] font-serif text-lg leading-8">
-        <span className="marker font-semibold">By the end of this lesson</span> you will be able to {lesson.objective.charAt(0).toLowerCase() + lesson.objective.slice(1)}
+        {lesson.kind === 'REVIEW' ? (
+          lesson.objective
+        ) : (
+          <>
+            <span className="marker font-semibold">By the end of this lesson</span> you will be able to {lesson.objective.charAt(0).toLowerCase() + lesson.objective.slice(1)}
+          </>
+        )}
       </p>
 
       <div className="mt-10">

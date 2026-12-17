@@ -1,7 +1,6 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { LessonBlocks } from '@/components/learning/LessonBlocks'
-import { ButtonLink, Card } from '@/components/ui/primitives'
+import { BackLink, ButtonLink, Card, Chip } from '@/components/ui/primitives'
 import { HttpError } from '@/lib/http'
 import { requireUser } from '@/lib/auth/session'
 import { grammarService } from '@/services/grammar.service'
@@ -23,11 +22,14 @@ export default async function GrammarTopicPage(props: PageProps<'/grammar/[slug]
   }
 
   return (
-    <article className="mx-auto max-w-3xl">
-      <Link href="/grammar" className="text-sm text-ink-2 underline underline-offset-2">← Grammar</Link>
-      <p className="mt-4 text-xs font-medium uppercase tracking-wide text-ink-3">{topic.stageCode} · {topic.moduleTitle}</p>
-      <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">{topic.title}</h1>
-      <p className="mt-2 text-ink-2">{topic.objective}</p>
+    <article className="max-w-2xl">
+      <BackLink href="/grammar">Grammar</BackLink>
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <Chip tone="accent">{topic.stageCode}</Chip>
+        <span className="text-sm text-ink-3">{topic.moduleTitle}</span>
+      </div>
+      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{topic.title}</h1>
+      <p className="mt-3 max-w-[60ch] font-serif text-lg leading-8">{topic.objective}</p>
       <div className="mt-8">
         {topic.blocks.length > 0 ? <LessonBlocks blocks={topic.blocks} /> : <Card><p className="text-sm text-ink-2">No notes for this topic yet.</p></Card>}
       </div>

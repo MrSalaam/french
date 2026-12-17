@@ -21,12 +21,11 @@ export default async function VocabularyPage(props: PageProps<'/vocabulary'>) {
       <Card className="mb-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-ink-3">Today</p>
-            <p className="mt-1 text-xl font-semibold">
+            <h2 className="text-2xl font-semibold">
               {o.inNextSession > 0 ? `${o.inNextSession} cards ready` : 'You are all caught up'}
-            </p>
+            </h2>
             <p className="text-sm text-ink-2">
-              {o.due} due for review · {o.newToday} new today (limit {o.perDay} a day, change it in Settings)
+              {o.due} due for review and {o.newToday} new today. Your daily limit is {o.perDay} new words; you can change it in Settings.
             </p>
           </div>
           {o.inNextSession > 0 && <ButtonLink href="/vocabulary/review">Start review</ButtonLink>}
@@ -45,9 +44,9 @@ export default async function VocabularyPage(props: PageProps<'/vocabulary'>) {
           defaultValue={q}
           placeholder="Search French or English"
           aria-label="Search vocabulary"
-          className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm"
+          className="min-h-12 min-w-0 flex-1 rounded-xl border-2 border-line bg-surface px-4 py-2 text-base outline-none focus:border-accent"
         />
-        <button className="rounded-lg border border-line px-4 py-2 text-sm font-medium hover:bg-surface-2">Search</button>
+        <button className="min-h-12 rounded-xl border border-line bg-surface px-5 font-semibold hover:bg-surface-2">Search</button>
       </form>
 
       {bank.items.length === 0 ? (

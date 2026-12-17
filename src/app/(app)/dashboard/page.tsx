@@ -22,7 +22,7 @@ export default async function DashboardPage() {
       <Card className="mb-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium uppercase tracking-wide text-ink-3">Continue learning</p>
+            <h2 className="text-lg font-semibold">Continue learning</h2>
             {d.next ? (
               <>
                 <h2 className="mt-1 text-lg font-semibold">{d.next.title}</h2>

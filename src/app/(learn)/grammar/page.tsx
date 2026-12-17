@@ -24,9 +24,9 @@ export default async function GrammarPage(props: PageProps<'/grammar'>) {
           defaultValue={q}
           placeholder="Search, e.g. subjonctif, être, depuis…"
           aria-label="Search grammar"
-          className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm"
+          className="min-h-12 min-w-0 flex-1 rounded-xl border-2 border-line bg-surface px-4 py-2 text-base outline-none focus:border-accent"
         />
-        <button className="rounded-lg border border-line px-4 py-2 text-sm font-medium hover:bg-surface-2">Search</button>
+        <button className="min-h-12 rounded-xl border border-line bg-surface px-5 font-semibold hover:bg-surface-2">Search</button>
       </form>
 
       {entries.length === 0 ? (

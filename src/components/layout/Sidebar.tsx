@@ -21,9 +21,9 @@ export function Sidebar({ name }: { name: string }) {
       {NAV.map((item) => {
         if (item.phase) {
           return (
-            <span key={item.href} aria-disabled="true" className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-ink-3">
+            <span key={item.href} aria-disabled="true" className="flex min-h-10 items-center justify-between rounded-lg px-3 py-2 text-ink-3">
               {item.label}
-              <span className="rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium">Phase {item.phase}</span>
+              <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium">Soon</span>
             </span>
           )
         }
@@ -34,7 +34,7 @@ export function Sidebar({ name }: { name: string }) {
             href={item.href}
             onClick={() => setOpen(false)}
             aria-current={active ? 'page' : undefined}
-            className={`rounded-lg px-3 py-2 text-sm font-medium ${active ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-2'}`}
+            className={`flex min-h-10 items-center rounded-lg px-3 py-2 font-medium ${item.href === '/' ? 'mb-2 border border-line bg-surface text-ink hover:bg-surface-2' : active ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-2'}`}
           >
             {item.label}
           </Link>
@@ -46,7 +46,7 @@ export function Sidebar({ name }: { name: string }) {
   return (
     <>
       <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
-        <span className="font-display text-lg font-semibold">École</span>
+        <span className="font-display text-2xl font-semibold tracking-tight">École</span>
         <button
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
@@ -64,8 +64,8 @@ export function Sidebar({ name }: { name: string }) {
       )}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface lg:flex">
         <div className="px-6 py-5">
-          <p className="font-display text-xl font-semibold">École</p>
-          <p className="text-xs text-ink-3">French · A1 to B2 · TCF Canada</p>
+          <p className="font-display text-2xl font-semibold tracking-tight">École</p>
+          <p className="text-sm text-ink-3">French for the TCF Canada</p>
         </div>
         {list}
         <AccountRow name={name} onLogout={logout} />
@@ -77,8 +77,8 @@ export function Sidebar({ name }: { name: string }) {
 function AccountRow({ name, onLogout }: { name: string; onLogout: () => void }) {
   return (
     <div className="flex items-center justify-between gap-2 border-t border-line px-5 py-4">
-      <span className="truncate text-sm font-medium">{name}</span>
-      <button onClick={onLogout} className="text-sm text-ink-2 underline underline-offset-2 hover:text-ink">
+      <span className="truncate font-medium">{name}</span>
+      <button onClick={onLogout} className="text-ink-2 underline underline-offset-4 hover:text-ink">
         Log out
       </button>
     </div>

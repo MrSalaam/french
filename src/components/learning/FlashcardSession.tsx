@@ -17,7 +17,6 @@ interface FlashCard {
 }
 
 const GRADE_LABEL: Record<Grade, string> = { again: 'Again', hard: 'Hard', good: 'Good', easy: 'Easy' }
-const GRADE_HINT: Record<Grade, string> = { again: 'I did not know it', hard: 'I barely knew it', good: 'I knew it', easy: 'Too easy' }
 
 /** One flashcard at a time: hear and read the French, recall the meaning, then grade yourself. */
 export function FlashcardSession() {
@@ -108,31 +107,47 @@ export function FlashcardSession() {
   }
 
   const done = Math.min(stats.reviewed, total)
+  const tone: Record<Grade, string> = {
+    again: 'border-danger/50 text-danger hover:bg-danger-soft',
+    hard: 'border-line hover:bg-surface-2',
+    good: 'border-accent/50 text-accent hover:bg-accent-soft',
+    easy: 'border-ok/50 text-ok hover:bg-ok-soft',
+  }
   return (
     <div className="mx-auto max-w-xl">
-      <ProgressBar value={total ? Math.round((done / total) * 100) : 0} label="Session progress" />
-      <p className="mb-4 mt-2 text-sm text-ink-3">
-        {queue.length} left · {current.isNew ? 'New word' : 'Review'}
-      </p>
-      <Card>
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-2xl font-semibold leading-snug sm:text-3xl">{current.fr}</p>
+      <div className="mb-5 flex items-center gap-4">
+        <div className="flex-1">
+          <ProgressBar value={total ? Math.round((done / total) * 100) : 0} label="Session progress" />
+        </div>
+        <p className="text-sm text-ink-3">{queue.length} left</p>
+      </div>
+
+      {/* An index card, with its red top line. */}
+      <div
+        className="relative flex min-h-72 flex-col items-center justify-center rounded-2xl border border-line bg-surface px-6 pb-8 pt-20 text-center sm:px-10"
+        style={{
+          backgroundImage: 'linear-gradient(to bottom, transparent 55px, var(--danger) 55px, var(--danger) 56px, transparent 56px)',
+        }}
+      >
+        <span className="absolute left-5 top-4 text-sm font-medium text-ink-3">{current.isNew ? 'New word' : 'Review'}</span>
+        <div className="absolute right-4 top-3">
           <SpeakButton text={current.fr} />
         </div>
+        <p lang="fr" className="text-3xl font-semibold leading-tight sm:text-4xl">{current.fr}</p>
         {revealed ? (
           <div className="mt-6 border-t border-line pt-5">
-            <p className="text-xl text-ink">{current.en}</p>
-            {current.note && <p className="mt-2 text-sm text-ink-2">{current.note}</p>}
+            <p className="text-2xl text-ink">{current.en}</p>
+            {current.note && <p className="mx-auto mt-2 max-w-md text-ink-2">{current.note}</p>}
           </div>
         ) : (
-          <p className="mt-6 text-sm text-ink-3">Try to recall the meaning, then reveal it.</p>
+          <p className="mt-6 text-ink-3">Try to recall the meaning, then reveal it.</p>
         )}
-      </Card>
+      </div>
 
       <div className="mt-5">
         {!revealed ? (
           <Button className="w-full" onClick={() => setRevealed(true)}>
-            Show answer <span className="ml-2 hidden text-xs opacity-70 sm:inline">(Space)</span>
+            Show answer <span className="ml-2 hidden text-sm font-normal opacity-70 sm:inline">Space</span>
           </Button>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -140,19 +155,18 @@ export function FlashcardSession() {
               <button
                 key={g}
                 onClick={() => grade(g)}
-                className="rounded-lg border border-line bg-surface px-3 py-3 text-center hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent"
+                className={`min-h-16 rounded-xl border-2 bg-surface px-3 py-2.5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-accent ${tone[g]}`}
               >
-                <span className="block text-sm font-semibold">
-                  {GRADE_LABEL[g]} <span className="hidden text-xs font-normal text-ink-3 sm:inline">({i + 1})</span>
+                <span className="block font-semibold">
+                  {GRADE_LABEL[g]} <span className="hidden text-xs font-normal opacity-60 sm:inline">{i + 1}</span>
                 </span>
-                <span className="block text-xs text-ink-2">{previewLabel(current.state, g)}</span>
-                <span className="mt-0.5 hidden text-[11px] text-ink-3 sm:block">{GRADE_HINT[g]}</span>
+                <span className="block text-sm opacity-80">{previewLabel(current.state, g)}</span>
               </button>
             ))}
           </div>
         )}
       </div>
-      {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="mt-3 text-danger">{error}</p>}
     </div>
   )
 }

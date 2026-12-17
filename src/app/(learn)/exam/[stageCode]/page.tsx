@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { BackLink, Chip } from '@/components/ui/primitives'
 import { notFound, redirect } from 'next/navigation'
 import { AttemptRunner } from '@/components/learning/AttemptRunner'
 import { requireUser } from '@/lib/auth/session'
@@ -15,11 +15,11 @@ export default async function StageExamPage(props: PageProps<'/exam/[stageCode]'
   if (stage.exam.state === 'LOCKED') redirect('/curriculum')
 
   return (
-    <article className="mx-auto max-w-3xl">
-      <Link href="/curriculum" className="text-sm text-ink-2 underline underline-offset-2">← Course map</Link>
-      <p className="mt-4 text-xs font-medium uppercase tracking-wide text-ink-3">Stage exam</p>
-      <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">{stage.code} · {stage.title}</h1>
-      <p className="mb-8 mt-2 text-ink-2">
+    <article className="max-w-2xl">
+      <BackLink href="/curriculum">Course map</BackLink>
+      <div className="mt-5"><Chip tone="accent">Stage exam</Chip></div>
+      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{stage.code}, {stage.title}</h1>
+      <p className="mb-8 mt-3 max-w-[60ch] font-serif text-lg leading-8">
         A mixed exam covering every module of this stage. To move on you need {masteryThreshold}% overall <strong>and</strong> at least 50% in
         each module, so one strong area cannot hide a weak one. Your result shows which modules to revisit.
       </p>
