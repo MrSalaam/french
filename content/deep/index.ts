@@ -1,0 +1,6 @@
+import type { Block } from '../../src/domain/content-blocks'
+import { DEEP_A11A } from './a11a'
+import { DEEP_A11B } from './a11b'
+
+/** Lesson slug → extended explanation blocks, shown after the short core lesson. */
+export const DEEP: Record<string, Block[]> = { ...DEEP_A11A, ...DEEP_A11B }

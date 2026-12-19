@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SpeakButton } from '@/components/learning/SpeakButton'
 import { Button, Card, ProgressBar } from '@/components/ui/primitives'
 import { audioUnlocked, speak } from '@/lib/speech'
@@ -19,6 +19,8 @@ interface Flash {
 }
 
 const SECONDS = [5, 10, 20]
+const SIZES = [{ n: 20, label: '20 cards' }, { n: 50, label: '50 cards' }, { n: 100, label: '100 cards' }, { n: 0, label: 'Every word' }]
+const SOURCES = [{ id: 'course', label: 'My lessons' }, { id: 'canada', label: 'Life in Canada' }]
 const DIRECTIONS: { id: Direction; label: string }[] = [
   { id: 'fr-en', label: 'French to English' },
   { id: 'en-fr', label: 'English to French' },
@@ -35,6 +37,9 @@ export function FlashCards() {
   const [error, setError] = useState<string | null>(null)
   const [dir, setDir] = useState<Direction>('fr-en')
   const [seconds, setSeconds] = useState(10)
+  const [size, setSize] = useState(50)
+  const [source, setSource] = useState('course')
+  const [loading, setLoading] = useState(false)
   const [deck, setDeck] = useState<Flash[] | null>(null)
   const [i, setI] = useState(0)
   const [flipped, setFlipped] = useState(false)
@@ -43,16 +48,6 @@ export function FlashCards() {
   const [now, setNow] = useState(0)
   const [known, setKnown] = useState<Flash[]>([])
   const [learning, setLearning] = useState<Flash[]>([])
-
-  const load = useCallback(() => {
-    fetch('/api/cards/session')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Could not load your cards.'))))
-      .then((d: { cards: Word[] }) => setWords(d.cards))
-      .catch((e: Error) => setError(e.message))
-  }, [])
-  useEffect(() => {
-    load()
-  }, [load])
 
   const card = deck?.[i]
   const left = flipped ? 0 : Math.max(0, Math.ceil((deadline - now) / 1000))
@@ -80,13 +75,22 @@ export function FlashCards() {
     if (c?.front === 'fr' && audioUnlocked()) speak(c.word.fr)
   }
   function start() {
-    if (!words || words.length === 0) return
-    const d = build(words, dir)
-    setDeck(d)
-    setI(0)
-    setKnown([])
-    setLearning([])
-    show(d[0])
+    setLoading(true)
+    setError(null)
+    fetch(`/api/cards/session?size=${size}&source=${source}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Could not load your cards.'))))
+      .then((d: { cards: Word[] }) => {
+        setWords(d.cards)
+        if (d.cards.length === 0) return
+        const deckNow = build(d.cards, dir)
+        setDeck(deckNow)
+        setI(0)
+        setKnown([])
+        setLearning([])
+        show(deckNow[0])
+      })
+      .catch((e: Error) => setError(e.message))
+      .finally(() => setLoading(false))
   }
   function rate(knew: boolean) {
     if (!card || !deck) return
@@ -98,18 +102,18 @@ export function FlashCards() {
   function again() {
     setDeck(null)
     setWords(null)
-    setError(null)
-    load()
   }
 
   if (error) return <Card><p role="alert" className="text-danger">{error}</p></Card>
-  if (!words) return <Card><p className="text-ink-2">Shuffling your cards…</p></Card>
-  if (words.length === 0) {
+  if (words && words.length === 0) {
     return (
       <Card>
         <h2 className="text-2xl font-semibold">No cards yet</h2>
-        <p className="mt-2 text-ink-2">Flashcards use words from lessons you have unlocked. Start a lesson and they will appear here.</p>
-        <div className="mt-4"><Link href="/" className="font-semibold text-accent underline underline-offset-4">Go to your next lesson</Link></div>
+        <p className="mt-2 text-ink-2">There are no words to deal yet. Start a lesson and they will appear here, or try the Life in Canada words.</p>
+        <div className="mt-4 flex flex-wrap gap-4">
+          <Link href="/" className="font-semibold text-accent underline underline-offset-4">Go to your next lesson</Link>
+          <button type="button" onClick={again} className="font-semibold text-ink-2 underline underline-offset-4">Change the setup</button>
+        </div>
       </Card>
     )
   }
@@ -118,7 +122,26 @@ export function FlashCards() {
     const pill = (on: boolean) => `min-h-11 rounded-full border-2 px-4 font-medium ${on ? 'border-accent bg-accent-soft text-ink' : 'border-line bg-surface text-ink-2 hover:text-ink'}`
     return (
       <Card className="max-w-xl">
-        <h2 className="text-xl font-semibold">{words.length} cards ready</h2>
+        <fieldset>
+          <legend className="font-medium">Words from</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {SOURCES.map((c) => (
+              <button key={c.id} type="button" aria-pressed={source === c.id} onClick={() => setSource(c.id)} className={pill(source === c.id)}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset className="mt-4">
+          <legend className="font-medium">Deck size</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {SIZES.map((c) => (
+              <button key={c.n} type="button" aria-pressed={size === c.n} onClick={() => setSize(c.n)} className={pill(size === c.n)}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
         <fieldset className="mt-4">
           <legend className="font-medium">Direction</legend>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -139,7 +162,7 @@ export function FlashCards() {
             ))}
           </div>
         </fieldset>
-        <div className="mt-6"><Button onClick={start}>Start</Button></div>
+        <div className="mt-6"><Button onClick={start} disabled={loading}>{loading ? 'Dealing…' : 'Start'}</Button></div>
       </Card>
     )
   }

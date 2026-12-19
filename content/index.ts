@@ -1,4 +1,5 @@
 import type { LessonContentSeed, QuestionSeed } from './types'
+import { DEEP } from './deep'
 import { accents, alphabet, silent, vowels } from './a11/sounds'
 import { etre, greet, introduce, nationalities, pronouns } from './a11/greetings'
 import { daysMonths, numbers100, numbers20, time } from './a11/numbers'
@@ -40,7 +41,7 @@ import { jobs, leisure, objectsMeasures, peopleRelations, transportTravel } from
 import { connectorsAdverbs, forms, friendlyEmail, postcardMessage, signsNotices } from './a12/readwrite'
 
 /** Lesson slug → teaching blocks and practice questions. Lessons without an entry have metadata only. */
-export const LESSON_CONTENT: Record<string, LessonContentSeed> = {
+const CORE_CONTENT: Record<string, LessonContentSeed> = {
   'a11-alphabet': alphabet,
   'a11-accents': accents,
   'a11-vowels': vowels,
@@ -200,6 +201,12 @@ export const LESSON_CONTENT: Record<string, LessonContentSeed> = {
   'b1-write-argument': writeArgument,
   'b1-review': review1,
 }
+
+/** The short core lessons plus, where written, the extended explanation blocks. */
+export const LESSON_CONTENT: Record<string, LessonContentSeed> = Object.fromEntries(
+  Object.entries(CORE_CONTENT).map(([slug, c]) => [slug, DEEP[slug] ? { ...c, blocks: [...c.blocks, ...DEEP[slug]] } : c]),
+)
+export const DEEP_SLUGS = Object.keys(DEEP)
 
 const withExtra = (a: { count: number; questions: QuestionSeed[] }, slug: keyof typeof EXTRA_ASSESSMENT) => ({ ...a, questions: [...a.questions, ...EXTRA_ASSESSMENT[slug]] })
 

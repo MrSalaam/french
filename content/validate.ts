@@ -1,6 +1,7 @@
 import { blocksSchema } from '../src/domain/content-blocks'
 import { normaliseAnswer } from '../src/domain/grading'
 import { CURRICULUM } from './curriculum'
+import { DEEP } from './deep'
 import { ASSESSMENTS, LESSON_CONTENT, PLACEMENT } from './index'
 import { LABS } from './labs'
 import { LAB_LADDER, LAB_LEVELS } from '../src/domain/lab'
@@ -47,6 +48,7 @@ export function validateContent(): string[] {
     if (new Set(prompts).size !== prompts.length) errors.push(`${slug}: duplicate question prompts`)
     content.questions.forEach((q, i) => checkQuestion(q, `${slug}#${i + 1}`, errors))
   }
+  for (const slug of Object.keys(DEEP)) if (!lessons.has(slug)) errors.push(`${slug}: extended content for a lesson that is not in the curriculum`)
   // A module is either fully authored or not started: a half-written module would strand students.
   for (const stage of CURRICULUM) {
     for (const mod of stage.modules) {
