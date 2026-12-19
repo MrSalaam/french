@@ -62,6 +62,13 @@ export default async function PracticePage() {
       icon: icon(<><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2" /></>),
     },
     {
+      href: '/cards',
+      title: 'Flashcards',
+      text: 'Timed cards from the words you have unlocked: French to English, English to French, or mixed.',
+      meta: 'Choose 5, 10 or 20 seconds a card',
+      icon: icon(<><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v10" /></>),
+    },
+    {
       href: '/canada',
       title: 'Life in Canada',
       text: 'Immigration, work, housing, health and everyday words, with Québec usage and audio.',

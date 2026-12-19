@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { db } from '@/lib/db'
 import { audioKey, normaliseSpeakText } from '@/lib/audio-key'
 import { authService } from '@/services/auth.service'
+import { cardsService } from '@/services/cards.service'
 import { dictationService } from '@/services/dictation.service'
 import { collectSpeakTexts } from '../content/audio-texts'
 import { SOUND_GROUPS } from '../content/sounds'
@@ -84,5 +85,17 @@ describe('dictation', () => {
     const unlockedAfter = await db.vocabularyItem.findMany({ where: { lesson: { slug: { in: ['a11-alphabet', 'a11-accents'] } } }, select: { id: true } })
     expect([...seen].every((id) => unlockedAfter.some((u) => u.id === id))).toBe(true)
     expect(seen.size).toBeGreaterThan(8)
+  })
+})
+
+describe('flashcards', () => {
+  it('deals a deck of clean cards from unlocked lessons only', async () => {
+    const deck = await cardsService.deck(a)
+    expect(deck.length).toBeGreaterThan(0)
+    expect(deck.length).toBeLessThanOrEqual(20)
+    const firstLesson = await db.vocabularyItem.findMany({ where: { lesson: { slug: { in: ['a11-alphabet', 'a11-accents'] } } }, select: { id: true } })
+    expect(deck.every((c) => firstLesson.some((f) => f.id === c.id))).toBe(true)
+    for (const c of deck) expect(c.fr + c.en).not.toMatch(/[/()…]/)
+    expect(new Set(deck.map((c) => c.id)).size).toBe(deck.length)
   })
 })
