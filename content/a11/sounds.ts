@@ -117,7 +117,7 @@ export const vowels: LessonContentSeed = {
       ],
     },
     { type: 'tip', body: 'If you can pronounce the “n” of bon with your tongue touching the roof of your mouth, it is not a nasal vowel yet. Keep the tongue down and let the sound resonate in the nose.' },
-    { type: 'text', body: 'Note: the audio buttons use your device’s built-in voice, which is a good guide but not perfect. Recorded native audio will replace it in a later phase.' },
+    { type: 'text', body: 'Note: the audio is a synthetic French voice, which is a good guide but not a perfect one. Compare it with real speech from French radio or video whenever you can.' },
   ],
   questions: [
     mcq('Listen. Which word do you hear?', 'rue', ['roue', 'rit', 'ru'], 'rue has the French U sound.', { audio: 'rue' }),
