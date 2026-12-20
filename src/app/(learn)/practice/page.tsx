@@ -8,6 +8,14 @@ import { vocabularyService } from '@/services/vocabulary.service'
 
 export const metadata = { title: 'Practice' }
 
+// The public pages' flat caption colours, in turn: white, sun, brand blue, sky.
+const TONES = [
+  { card: 'border border-line bg-surface text-ink', icon: 'bg-accent text-accent-ink', meta: 'text-accent', body: 'text-ink-3' },
+  { card: 'bg-sun text-sun-ink', icon: 'bg-[#333] text-white', meta: 'text-sun-ink', body: 'text-sun-ink/80' },
+  { card: 'bg-brand text-white', icon: 'bg-white text-[#002fa6]', meta: 'text-sun', body: 'text-white/80' },
+  { card: 'bg-sky text-sky-ink', icon: 'bg-[#333] text-white', meta: 'text-sky-ink', body: 'text-sky-ink/80' },
+]
+
 const icon = (d: ReactNode) => (
   <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {d}
@@ -87,15 +95,18 @@ export default async function PracticePage() {
   return (
     <>
       <PageHeader title="Practice" subtitle="Practise one skill at a time, beyond the course lessons." />
-      <div className="grid gap-4 sm:grid-cols-2">
-        {tools.map((t) => (
-          <Link key={t.href} href={t.href} className="group flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent">{t.icon}</span>
-            <h2 className="mt-4 text-xl font-semibold">{t.title}</h2>
-            <p className="mt-1 flex-1 text-ink-2">{t.text}</p>
-            <p className="mt-4 text-sm font-medium text-accent">{t.meta}</p>
-          </Link>
-        ))}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {tools.map((t, i) => {
+          const c = TONES[i % TONES.length]
+          return (
+            <Link key={t.href} href={t.href} className={`group flex flex-col rounded-2xl p-6 transition-transform hover:-translate-y-0.5 ${c.card}`}>
+              <span className={`flex size-12 items-center justify-center rounded-full ${c.icon}`}>{t.icon}</span>
+              <h2 className="font-chunk mt-5 text-2xl text-current">{t.title}</h2>
+              <p className={`mt-1 flex-1 ${c.body}`}>{t.text}</p>
+              <p className={`mt-5 text-sm font-semibold ${c.meta}`}>{t.meta}</p>
+            </Link>
+          )
+        })}
       </div>
       <p className="mt-8 text-ink-3">Speaking and writing practice, mock exams and the study planner are still to come.</p>
     </>

@@ -16,18 +16,18 @@ const open = (s: State) => s === 'AVAILABLE' || s === 'IN_PROGRESS'
 function StatusMark({ state }: { state: State }) {
   if (state === 'COMPLETED')
     return (
-      <span aria-label="Complete" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+      <span aria-label="Complete" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ok text-white">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
       </span>
     )
   if (open(state))
     return (
-      <span aria-label={state === 'IN_PROGRESS' ? 'In progress' : 'Up next'} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-accent">
+      <span aria-label={state === 'IN_PROGRESS' ? 'In progress' : 'Up next'} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[3px] border-accent bg-surface">
         <span className="h-2.5 w-2.5 rounded-full bg-accent" />
       </span>
     )
   return (
-    <span aria-label="Locked" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-2 text-ink-3">
+    <span aria-label="Locked" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-ink-3">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
     </span>
   )
@@ -50,7 +50,7 @@ function Row({ state, href, children, aside }: { state: State; href?: string; ch
       {aside}
     </>
   )
-  const cls = 'flex min-h-12 items-center gap-3 rounded-xl px-3 py-2'
+  const cls = 'flex min-h-12 items-center gap-3 rounded-2xl px-3 py-2'
   return href && state !== 'LOCKED' ? (
     <Link href={href} className={`${cls} hover:bg-surface-2`}>{body}</Link>
   ) : (
@@ -111,7 +111,7 @@ function StageBlock({ stage, defaultOpen, currentModuleId }: { stage: StageView;
   return (
     <details open={defaultOpen} id={`stage-${stage.code}`} className="group/stage overflow-hidden rounded-2xl border border-line bg-surface">
       <summary className="flex cursor-pointer list-none items-center gap-4 p-5 marker:hidden hover:bg-surface-2 sm:p-6 [&::-webkit-details-marker]:hidden">
-        <span className="w-16 shrink-0 font-display text-3xl font-semibold text-accent sm:w-20 sm:text-4xl">{stage.code}</span>
+        <span className="flex h-14 w-16 shrink-0 items-center justify-center rounded-2xl bg-accent font-display text-2xl font-extrabold text-accent-ink sm:h-16 sm:w-20 sm:text-3xl">{stage.code}</span>
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold sm:text-xl">{stage.title}</h2>
           <div className="mt-2 flex items-center gap-3">

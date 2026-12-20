@@ -124,7 +124,7 @@ export function DictationSession() {
           <button
             type="button"
             onClick={() => speak(current.fr)}
-            className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_2px_0_0_rgba(20,24,48,0.28)] transition-transform active:scale-95"
+            className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink transition-transform hover:bg-accent-deep active:scale-95"
             aria-label="Play the phrase"
           >
             <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

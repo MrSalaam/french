@@ -213,7 +213,7 @@ export function FlashCards() {
         <div className="flex-1"><ProgressBar value={(i / deck.length) * 100} label="Deck progress" /></div>
         <p className="text-sm text-ink-3">{i + 1} of {deck.length}</p>
       </div>
-      <div className="paper rounded-2xl border border-line bg-surface p-6 shadow-[0_2px_0_0_rgba(20,24,48,0.12)] sm:p-8">
+      <div className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
         <div className="flex items-center justify-between">
           <p className="text-sm text-ink-3">{card.front === 'fr' ? 'French to English' : 'English to French'}</p>
           <p className={`text-xl font-semibold tabular-nums ${urgent ? 'text-danger' : 'text-ink-2'}`} role="timer" aria-label={flipped ? 'Answer showing' : `${left} seconds left`}>

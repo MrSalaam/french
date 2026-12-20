@@ -1,24 +1,26 @@
-# Design system: "le cahier"
+# Design system: the Schoolsify look
 
-The look comes from the French school exercise book, because that is what a French learner recognises.
+The learning platform uses the same visual language as the Schoolsify public pages, so the two products feel like one family.
 
 | Idea | In the product |
 |---|---|
-| Blue ink = French and primary actions | `--accent`; any element with `lang="fr"` is set in blue ink automatically (`globals.css`) |
-| Graphite pencil = English and secondary text | `--ink-2`, `--ink-3` |
-| Red pen = corrections | `--danger`: wrong answers struck through, the underline of the current page, the margin rule |
-| Highlighter = a key point | `.marker` and `--marker` (the lesson objective, tips) |
-| Seyès paper | `.paper` (32px grid, fine horizontal rules) behind the learning area and the login page |
-| The date at the top of a page | the handwritten date on the learning home (`font-hand`, `.date-rule` draws the double red rule once) |
-| Slate (ardoise) | the dark theme: a blue-black board with the same ruling |
+| Deep brand blue | `--accent` / `--brand-panel` (#002fa6): primary buttons, links, active states, and big flat panels (the next-lesson panel, the navigation rail, the sign-in panel). Any element with `lang="fr"` is set in this blue (`globals.css`) |
+| Sun yellow and sky blue | `--sun` (#ffc800) and `--sky` (#8cb1ff): the two flat highlight colours, used for badges, streaks, stickers and tile captions |
+| Grey canvas, white cards | `--bg` (#f3f4f6) behind white `rounded-2xl` cards with a 1px `--line` border. Cards use borders, never soft shadows |
+| Pill buttons | Primary, secondary, sun and white tones in `primitives.tsx`; flat fills, `rounded-full` |
+| Sticker | `.sticker`: a flat sun card with a hard offset shadow, slightly tilted. One per page at most (the review count on the home panel, the promise on the sign-in panel) |
+| Alternating tile colours | Practice tiles and quick-practice tiles cycle white, sun, brand blue, sky |
+| Charcoal dark mode | Neutral greys with no blue cast; brand blue lifts to #5b9dff for text and links |
 
-**Type.** Familjen Grotesk for the interface and headings, Literata for lesson text (a serif designed for reading on screens), La Belle Aurore for the handwritten date only.
+**Type.** Jost for the interface and headings, Baloo 2 (bold) for chunky display headings via `.font-chunk`, Literata for lesson reading text.
+
+**Layout.** On a computer, a brand-blue navigation rail runs down the left (Learn, Course map, Practice, Progress, with your account at the foot). On a phone, a slim brand-blue top bar and a bottom tab bar. Above each page, a row of pill buttons (`AreaNav`) lists every page in the current area, so nothing is more than a tap away.
 
 **Rules of thumb**
-- Content sits on paper; cards are for things you act on. Keep the ruling behind solid surfaces so text is never on lines.
-- Sentence case everywhere. No small-caps labels above headings, no dot-joined meta strings, no arrows on buttons.
-- Touch targets are at least 44px (`min-h-11`). On phones the learning area uses a bottom tab bar.
-- One memorable moment per page at most (the date, the index card). Motion only to answer an action, plus the date rule once on load. `prefers-reduced-motion` is respected.
+- Content sits on the grey canvas; white bordered cards are for things you act on; flat colour panels are for the one thing that matters most on the page.
+- Sentence case everywhere. No small-caps labels above headings, no dot-joined meta strings in body copy.
+- Touch targets are at least 44px (`min-h-11`).
+- Motion only to answer an action, plus one gentle rise when a page opens. `prefers-reduced-motion` is respected.
 - Copy never implies a guarantee about a TCF or NCLC result.
 
-**Where things live.** Tokens: `src/app/globals.css`. Shared components: `src/components/ui/primitives.tsx` (Card, Button, ProgressRing, Chip, BackLink). Learning shell and navigation: `src/app/(learn)/layout.tsx`, `src/components/layout/LearnHeader.tsx`. Dashboard and settings keep the sidebar (`Sidebar.tsx`).
+**Where things live.** Tokens: `src/app/globals.css`. Shared components: `src/components/ui/primitives.tsx` (Card, Button, ProgressRing, Chip, BackLink). Navigation: `src/components/layout/LearnHeader.tsx` (rail, mobile bars, `AreaNav`). The learning pages and the dashboard and settings pages share one layout.

@@ -7,14 +7,14 @@ import type { ReactNode } from 'react'
 type Tab = { href: string; label: string; match: string[]; icon: ReactNode }
 
 const svg = (d: ReactNode) => (
-  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {d}
   </svg>
 )
 
 const TABS: Tab[] = [
   { href: '/', label: 'Learn', match: ['/', '/learn', '/placement', '/assessment', '/exam'], icon: svg(<><path d="M4 11.5 12 4l8 7.5" /><path d="M6 10v9h12v-9" /><path d="M10 19v-5h4v5" /></>) },
-  { href: '/curriculum', label: 'Course map', match: ['/curriculum'], icon: svg(<><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z" /><path d="M9 4v14M15 6v14" /></>) },
+  { href: '/curriculum', label: 'Course map', match: ['/curriculum'], icon: svg(<><circle cx="6" cy="6" r="2.2" /><circle cx="18" cy="12" r="2.2" /><circle cx="6" cy="18" r="2.2" /><path d="M8 6h5a3 3 0 0 1 3 3v1M16 14v1a3 3 0 0 1-3 3H8" /></>) },
   { href: '/practice', label: 'Practice', match: ['/practice', '/listening', '/reading', '/vocabulary', '/grammar', '/conjugation', '/dictation', '/sounds', '/canada', '/cards'], icon: svg(<><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z" /><path d="M14 7l3 3" /></>) },
   { href: '/dashboard', label: 'Progress', match: ['/dashboard', '/settings'], icon: svg(<><path d="M5 20V11M12 20V4M19 20v-6" /></>) },
 ]
@@ -61,15 +61,49 @@ function isActive(tab: Tab, pathname: string) {
   return tab.match.some((m) => pathname === m || pathname.startsWith(m + '/'))
 }
 
+/** The brand mark: a metro-line roundel. */
+function Roundel() {
+  return (
+    <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sun font-chunk text-2xl text-sun-ink">
+      É
+    </span>
+  )
+}
+
+/** The buttons for the area you are in, shown above the page. */
+export function AreaNav() {
+  const pathname = usePathname()
+  const area = AREAS.find((a) => a.pills.some((p) => (a.exact ? pathname === p.href : onPill(p, pathname))))
+  if (!area) return null
+  return (
+    <nav aria-label={area.name} className="sticky top-[3.4rem] z-20 -mx-4 mb-6 lg:top-0 bg-bg/90 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+      <ul className="flex gap-2 overflow-x-auto">
+        {area.pills.map((t) => {
+          const on = onPill(t, pathname)
+          return (
+            <li key={t.href} className="shrink-0">
+              <Link
+                href={t.href}
+                aria-current={on ? 'page' : undefined}
+                className={`flex min-h-10 items-center rounded-full px-4 text-sm font-semibold ${on ? 'bg-accent text-accent-ink' : 'border border-line bg-surface text-ink-2 hover:text-ink'}`}
+              >
+                {t.label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}
+
 /**
- * The learning area's navigation. On a computer: a slim top bar, with a red rule under the current page as a teacher
- * would underline a heading. On a phone: a bottom tab bar within thumb reach.
+ * The learning area's navigation. On a computer: a rail down the left, with the course's four places and your account.
+ * On a phone: a slim top bar and a bottom tab bar within thumb reach.
  */
 export function LearnHeader({ name }: { name: string }) {
   const pathname = usePathname()
   const router = useRouter()
-
-  const area = AREAS.find((a) => a.pills.some((p) => (a.exact ? pathname === p.href : onPill(p, pathname))))
 
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' })
@@ -79,59 +113,53 @@ export function LearnHeader({ name }: { name: string }) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 sm:px-8">
-          <Link href="/" className="py-3.5 font-display text-2xl font-semibold tracking-tight" aria-label="École, learning home">
-            École
-          </Link>
-          <nav aria-label="Learning" className="hidden items-stretch gap-1 sm:flex">
-            {TABS.map((t) => {
-              const active = isActive(t, pathname)
-              return (
-                <Link
-                  key={t.href}
-                  href={t.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex items-center border-b-2 px-3 text-[0.9375rem] font-medium ${active ? 'border-danger text-ink' : 'border-transparent text-ink-2 hover:text-ink'}`}
-                >
-                  {t.label}
-                </Link>
-              )
-            })}
-          </nav>
-          <button onClick={logout} title={`Log out ${name}`} className="rounded-lg px-2 py-2 text-sm text-ink-2 hover:text-ink">
-            Log out
-          </button>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-brand p-5 text-white lg:flex">
+        <Link href="/" aria-label="École, learning home" className="flex items-center gap-3 rounded-2xl p-1">
+          <Roundel />
+          <span className="font-chunk text-2xl">École</span>
+        </Link>
+        <nav aria-label="Learning" className="mt-8 flex flex-1 flex-col gap-1.5">
+          {TABS.map((t) => {
+            const active = isActive(t, pathname)
+            return (
+              <Link
+                key={t.href}
+                href={t.href}
+                aria-current={active ? 'page' : undefined}
+                className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 text-base font-semibold ${active ? 'bg-white text-neutral-900' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}
+              >
+                {t.icon}
+                {t.label}
+              </Link>
+            )
+          })}
+        </nav>
+        <div className="rounded-2xl bg-white/10 p-4">
+          <p className="truncate text-sm font-semibold">{name}</p>
+          <div className="mt-2 flex items-center justify-between text-sm text-white/75">
+            <Link href="/settings" className="hover:text-white">Settings</Link>
+            <button onClick={logout} className="hover:text-white">Log out</button>
+          </div>
         </div>
-        {area && (
-          <nav aria-label={area.name} className="border-t border-line">
-            <ul className="mx-auto flex max-w-4xl gap-2 overflow-x-auto px-4 py-2 sm:px-8">
-              {area.pills.map((t) => {
-                const on = onPill(t, pathname)
-                return (
-                  <li key={t.href} className="shrink-0">
-                    <Link
-                      href={t.href}
-                      aria-current={on ? 'page' : undefined}
-                      className={`flex min-h-9 items-center rounded-full px-3.5 text-sm font-medium ${on ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-ink-2 hover:text-ink'}`}
-                    >
-                      {t.label}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-        )}
+      </aside>
+
+      <header className="sticky top-0 z-30 flex items-center justify-between bg-brand px-4 py-2.5 text-white lg:hidden">
+        <Link href="/" aria-label="École, learning home" className="flex items-center gap-2.5">
+          <Roundel />
+          <span className="font-chunk text-xl">École</span>
+        </Link>
+        <button onClick={logout} title={`Log out ${name}`} className="rounded-full px-3 py-2 text-sm font-semibold text-white/80 hover:text-white">
+          Log out
+        </button>
       </header>
 
-      <nav aria-label="Learning" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
-        <ul className="mx-auto grid max-w-md grid-cols-4">
+      <nav aria-label="Learning" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+        <ul className="mx-auto grid max-w-md grid-cols-4 px-2">
           {TABS.map((t) => {
             const active = isActive(t, pathname)
             return (
               <li key={t.href}>
-                <Link href={t.href} aria-current={active ? 'page' : undefined} className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-medium ${active ? 'text-accent' : 'text-ink-3'}`}>
+                <Link href={t.href} aria-current={active ? 'page' : undefined} className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? 'text-accent' : 'text-ink-3'}`}>
                   <span className={`flex h-8 w-14 items-center justify-center rounded-full ${active ? 'bg-accent-soft' : ''}`}>{t.icon}</span>
                   {t.label}
                 </Link>
