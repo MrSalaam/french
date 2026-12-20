@@ -1,5 +1,6 @@
 import type { Block } from '@/domain/content-blocks'
 import { SpeakButton } from './SpeakButton'
+import { WordLookup, Words } from './WordLookup'
 
 function Title({ children }: { children?: string }) {
   return children ? <h3 className="mb-3 text-xl font-semibold">{children}</h3> : null
@@ -11,6 +12,7 @@ function Title({ children }: { children?: string }) {
  */
 export function LessonBlocks({ blocks }: { blocks: Block[] }) {
   return (
+    <WordLookup>
     <div className="space-y-8">
       {blocks.map((b, i) => {
         switch (b.type) {
@@ -30,7 +32,7 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
                     <li key={p.fr} className="flex items-center gap-3 px-4 py-3.5">
                       <SpeakButton text={p.fr} />
                       <div className="min-w-0">
-                        <p lang="fr" className="text-lg font-medium leading-snug">{p.fr}</p>
+                        <p lang="fr" className="text-lg font-medium leading-snug"><Words text={p.fr} /></p>
                         <p className="text-ink-2">{p.en}</p>
                         {p.note && <p className="mt-0.5 text-sm text-ink-3">{p.note}</p>}
                       </div>
@@ -59,7 +61,7 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
                             const french = ci === 0 || b.head.length < 3
                             return (
                               <td key={ci} lang={french ? 'fr' : undefined} className={`px-4 py-3 align-top ${french ? 'font-medium' : 'text-ink-2'}`}>
-                                {c}
+                                {french ? <Words text={c} /> : c}
                               </td>
                             )
                           })}
@@ -85,7 +87,7 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
                           <div className="mt-0.5 flex items-start gap-2.5">
                             <SpeakButton text={l.fr} />
                             <div>
-                              <p lang="fr" className="text-lg font-medium leading-snug">{l.fr}</p>
+                              <p lang="fr" className="text-lg font-medium leading-snug"><Words text={l.fr} /></p>
                               <p className="text-ink-2">{l.en}</p>
                             </div>
                           </div>
@@ -124,5 +126,6 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
         }
       })}
     </div>
+    </WordLookup>
   )
 }

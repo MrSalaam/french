@@ -77,6 +77,13 @@ export default async function PracticePage() {
       icon: icon(<><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v10" /></>),
     },
     {
+      href: '/dictionary',
+      title: 'Dictionary',
+      text: 'Look up any French word, including verb forms, or search by an English meaning.',
+      meta: 'About 85,000 headwords',
+      icon: icon(<><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z" /><path d="M8 4v13M11 9h5" /></>),
+    },
+    {
       href: '/canada',
       title: 'Life in Canada',
       text: 'Immigration, work, housing, health and everyday words, with Québec usage and audio.',

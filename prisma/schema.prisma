@@ -356,3 +356,29 @@ model VocabularyProgress {
   @@unique([userId, itemId])
   @@index([userId, dueAt])
 }
+
+// ───────── Dictionary: French words with English meanings, from Wiktionary (see docs/DICTIONARY.md) ─────────
+
+/// One dictionary entry: a headword in one part of speech, or an inflected form that points at its lemma.
+/// Data from the English Wiktionary via kaikki.org, licensed CC BY-SA 4.0.
+model DictionaryEntry {
+  id         Int                      @id @default(autoincrement())
+  word       String
+  /// Lower-case with accents removed, for accent-tolerant search.
+  norm       String
+  pos        String
+  gender     String?
+  ipa        String?
+  /// [{ gloss: string, examples?: { fr: string, en?: string }[] }]
+  senses     Json
+  /// The lemma, when this entry is an inflected form such as "mangeons".
+  formOf     String?
+  /// What kind of form it is, such as "first-person plural present indicative of manger".
+  note       String?
+  /// The first glosses joined, for searching from English to French.
+  glosses    String                   @default("")
+  glossesTsv Unsupported("tsvector")?
+
+  @@index([norm])
+  @@index([formOf])
+}

@@ -138,3 +138,9 @@ export type VocabularyItem = Prisma.VocabularyItemModel
  * One student's memory state for one item (SM-2 variant, see src/domain/srs.ts). Created when the card is first shown.
  */
 export type VocabularyProgress = Prisma.VocabularyProgressModel
+/**
+ * Model DictionaryEntry
+ * One dictionary entry: a headword in one part of speech, or an inflected form that points at its lemma.
+ * Data from the English Wiktionary via kaikki.org, licensed CC BY-SA 4.0.
+ */
+export type DictionaryEntry = Prisma.DictionaryEntryModel

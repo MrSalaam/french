@@ -415,7 +415,8 @@ export const ModelName = {
   AssessmentAttempt: 'AssessmentAttempt',
   AudioClip: 'AudioClip',
   VocabularyItem: 'VocabularyItem',
-  VocabularyProgress: 'VocabularyProgress'
+  VocabularyProgress: 'VocabularyProgress',
+  DictionaryEntry: 'DictionaryEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "userProfile" | "userSettings" | "learningGoal" | "curriculumStage" | "module" | "lesson" | "lessonProgress" | "studySession" | "lessonContent" | "moduleAssessment" | "question" | "answerOption" | "exerciseAttempt" | "assessmentAttempt" | "audioClip" | "vocabularyItem" | "vocabularyProgress"
+    modelProps: "user" | "session" | "userProfile" | "userSettings" | "learningGoal" | "curriculumStage" | "module" | "lesson" | "lessonProgress" | "studySession" | "lessonContent" | "moduleAssessment" | "question" | "answerOption" | "exerciseAttempt" | "assessmentAttempt" | "audioClip" | "vocabularyItem" | "vocabularyProgress" | "dictionaryEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1841,6 +1842,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DictionaryEntry: {
+      payload: Prisma.$DictionaryEntryPayload<ExtArgs>
+      fields: Prisma.DictionaryEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DictionaryEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DictionaryEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.DictionaryEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DictionaryEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>
+        }
+        findMany: {
+          args: Prisma.DictionaryEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>[]
+        }
+        create: {
+          args: Prisma.DictionaryEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>
+        }
+        createMany: {
+          args: Prisma.DictionaryEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DictionaryEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.DictionaryEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>
+        }
+        update: {
+          args: Prisma.DictionaryEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.DictionaryEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DictionaryEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DictionaryEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.DictionaryEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionaryEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.DictionaryEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDictionaryEntry>
+        }
+        groupBy: {
+          args: Prisma.DictionaryEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DictionaryEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DictionaryEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DictionaryEntryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2129,6 +2204,22 @@ export const VocabularyProgressScalarFieldEnum = {
 } as const
 
 export type VocabularyProgressScalarFieldEnum = (typeof VocabularyProgressScalarFieldEnum)[keyof typeof VocabularyProgressScalarFieldEnum]
+
+
+export const DictionaryEntryScalarFieldEnum = {
+  id: 'id',
+  word: 'word',
+  norm: 'norm',
+  pos: 'pos',
+  gender: 'gender',
+  ipa: 'ipa',
+  senses: 'senses',
+  formOf: 'formOf',
+  note: 'note',
+  glosses: 'glosses'
+} as const
+
+export type DictionaryEntryScalarFieldEnum = (typeof DictionaryEntryScalarFieldEnum)[keyof typeof DictionaryEntryScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2543,6 +2634,7 @@ export type GlobalOmitConfig = {
   audioClip?: Prisma.AudioClipOmit
   vocabularyItem?: Prisma.VocabularyItemOmit
   vocabularyProgress?: Prisma.VocabularyProgressOmit
+  dictionaryEntry?: Prisma.DictionaryEntryOmit
 }
 
 /* Types for Logging */

@@ -69,7 +69,8 @@ export const ModelName = {
   AssessmentAttempt: 'AssessmentAttempt',
   AudioClip: 'AudioClip',
   VocabularyItem: 'VocabularyItem',
-  VocabularyProgress: 'VocabularyProgress'
+  VocabularyProgress: 'VocabularyProgress',
+  DictionaryEntry: 'DictionaryEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -337,6 +338,22 @@ export const VocabularyProgressScalarFieldEnum = {
 } as const
 
 export type VocabularyProgressScalarFieldEnum = (typeof VocabularyProgressScalarFieldEnum)[keyof typeof VocabularyProgressScalarFieldEnum]
+
+
+export const DictionaryEntryScalarFieldEnum = {
+  id: 'id',
+  word: 'word',
+  norm: 'norm',
+  pos: 'pos',
+  gender: 'gender',
+  ipa: 'ipa',
+  senses: 'senses',
+  formOf: 'formOf',
+  note: 'note',
+  glosses: 'glosses'
+} as const
+
+export type DictionaryEntryScalarFieldEnum = (typeof DictionaryEntryScalarFieldEnum)[keyof typeof DictionaryEntryScalarFieldEnum]
 
 
 export const SortOrder = {
