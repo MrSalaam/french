@@ -19,6 +19,8 @@ import { DEEP_A21PRON } from './a21pron'
 import { DEEP_A22A } from './a22a'
 import { DEEP_A22B } from './a22b'
 import { DEEP_A22C } from './a22c'
+import { DEEP_B1A } from './b1a'
+import { DEEP_B1B } from './b1b'
 
 /** Lesson slug → extended explanation blocks, shown after the short core lesson. */
-export const DEEP: Record<string, Block[]> = { ...DEEP_A11A, ...DEEP_A11B, ...DEEP_A11S, ...DEEP_A12FOOD, ...DEEP_A12SHOP, ...DEEP_A12DIR, ...DEEP_A12ROUT, ...DEEP_A12DESC, ...DEEP_A12FUNC, ...DEEP_A12VERBS, ...DEEP_A12LEX, ...DEEP_A12NOUNS, ...DEEP_A12RW, ...DEEP_A21PAST, ...DEEP_A21HEALTH, ...DEEP_A21Q, ...DEEP_A21PRON, ...DEEP_A22A, ...DEEP_A22B, ...DEEP_A22C }
+export const DEEP: Record<string, Block[]> = { ...DEEP_A11A, ...DEEP_A11B, ...DEEP_A11S, ...DEEP_A12FOOD, ...DEEP_A12SHOP, ...DEEP_A12DIR, ...DEEP_A12ROUT, ...DEEP_A12DESC, ...DEEP_A12FUNC, ...DEEP_A12VERBS, ...DEEP_A12LEX, ...DEEP_A12NOUNS, ...DEEP_A12RW, ...DEEP_A21PAST, ...DEEP_A21HEALTH, ...DEEP_A21Q, ...DEEP_A21PRON, ...DEEP_A22A, ...DEEP_A22B, ...DEEP_A22C, ...DEEP_B1A, ...DEEP_B1B }
