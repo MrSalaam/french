@@ -12,6 +12,10 @@ import { DEEP_A12VERBS } from './a12verbs'
 import { DEEP_A12LEX } from './a12lex'
 import { DEEP_A12NOUNS } from './a12nouns'
 import { DEEP_A12RW } from './a12rw'
+import { DEEP_A21PAST } from './a21past'
+import { DEEP_A21HEALTH } from './a21health'
+import { DEEP_A21Q } from './a21q'
+import { DEEP_A21PRON } from './a21pron'
 
 /** Lesson slug → extended explanation blocks, shown after the short core lesson. */
-export const DEEP: Record<string, Block[]> = { ...DEEP_A11A, ...DEEP_A11B, ...DEEP_A11S, ...DEEP_A12FOOD, ...DEEP_A12SHOP, ...DEEP_A12DIR, ...DEEP_A12ROUT, ...DEEP_A12DESC, ...DEEP_A12FUNC, ...DEEP_A12VERBS, ...DEEP_A12LEX, ...DEEP_A12NOUNS, ...DEEP_A12RW }
+export const DEEP: Record<string, Block[]> = { ...DEEP_A11A, ...DEEP_A11B, ...DEEP_A11S, ...DEEP_A12FOOD, ...DEEP_A12SHOP, ...DEEP_A12DIR, ...DEEP_A12ROUT, ...DEEP_A12DESC, ...DEEP_A12FUNC, ...DEEP_A12VERBS, ...DEEP_A12LEX, ...DEEP_A12NOUNS, ...DEEP_A12RW, ...DEEP_A21PAST, ...DEEP_A21HEALTH, ...DEEP_A21Q, ...DEEP_A21PRON }
