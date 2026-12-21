@@ -69,3 +69,14 @@ See `BOOK_GAP_MAP.md`. Added four modules (18 lessons): **A1.2 Nouns, numbers an
 
 ## Next: Phase 5 — Speaking and writing
 Recorded speaking tasks with transcription and AI feedback; the three TCF Canada writing tasks with word counts and AI marking, always labelled as estimates.
+
+## Practice rewards (added after the redesign)
+
+- **Today's session** (`/session`): one button builds a 5 to 10 minute run of word cards (due and new, graded into the spaced-repetition schedule), quiz questions from unlocked lessons, listen-and-choose words (including words the student has been missing) and dictation phrases, interleaved. A combo adds bonus points, and there is a finish screen with confetti.
+- **XP and levels** (`src/domain/xp.ts`, `xp.service.ts`): points for every answer (a wrong answer still earns 1), levels at 100, 300, 600 XP and so on, a daily cap on practice XP so a script cannot inflate the score, and XP for finishing lessons and exams. Stored as `XpEvent` rows.
+- **Daily quests** (`src/domain/quests.ts`): three a day, rotating with the date, with a bonus paid once when each is done.
+- **Streak with a freeze**: one missed day a month between two study days is forgiven. Practice answers now count as study time, so the streak and the daily goal reflect all practice, not only lessons.
+- **Word memory** (`WordMark`): every flashcard, review and listening answer records whether the student knew the word. "My weak words" is a flashcard deck, the home page shows words known and words to practise, and the dictionary has "Add to my words".
+- **Game feel**: short Web Audio sounds (can be switched off), floating "+XP" pops, a combo badge, level-up and finish celebrations.
+
+Not built yet: games such as word match and the daily shared challenge, reminders by email or push, and any leaderboards.

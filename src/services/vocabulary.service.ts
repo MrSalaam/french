@@ -3,6 +3,7 @@ import { HttpError } from '@/lib/http'
 import { userRepo } from '@/repositories/user.repo'
 import { vocabularyRepo } from '@/repositories/vocabulary.repo'
 import { getCurriculumForUser } from './curriculum.service'
+import { xpService } from './xp.service'
 
 const SESSION_SIZE = 20
 const PAGE_SIZE = 40
@@ -70,7 +71,8 @@ export const vocabularyService = {
 
   /** The schedule is always computed here from stored state; the client only says which button was pressed. */
   async review(userId: string, itemId: string, grade: Grade) {
-    if (!(await vocabularyRepo.findItem(itemId))) throw new HttpError(404, 'Card not found')
+    const item = await vocabularyRepo.findItem(itemId)
+    if (!item) throw new HttpError(404, 'Card not found')
     const existing = await vocabularyRepo.findProgress(userId, itemId)
     const before: CardState = existing
       ? { ease: existing.ease, intervalDays: existing.intervalDays, reps: existing.reps, lapses: existing.lapses }
@@ -78,7 +80,8 @@ export const vocabularyService = {
     const now = new Date()
     const next = schedule(before, grade, now)
     await vocabularyRepo.saveReview(userId, itemId, next, now)
-    return { dueAt: next.dueAt.toISOString(), intervalDays: next.intervalDays, learned: isLearned(next) }
+    const reward = await xpService.record(userId, { kind: 'review', ok: grade !== 'again', grade, fr: item.fr, en: item.en })
+    return { dueAt: next.dueAt.toISOString(), intervalDays: next.intervalDays, learned: isLearned(next), reward }
   },
 
   async browse(userId: string, q: string, page: number) {

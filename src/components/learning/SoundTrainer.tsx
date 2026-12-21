@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { SpeakButton } from '@/components/learning/SpeakButton'
 import { Button, Card, ProgressBar } from '@/components/ui/primitives'
+import { XpPop, useReward } from '@/components/learning/Reward'
 import { audioUnlocked, speak } from '@/lib/speech'
 
 export interface SoundGroupView {
@@ -41,6 +42,8 @@ export function SoundTrainer({ groups }: { groups: SoundGroupView[] }) {
   const [chosen, setChosen] = useState<string | null>(null)
   const [right, setRight] = useState(0)
   const [misses, setMisses] = useState<Question[]>([])
+  const [combo, setCombo] = useState(0)
+  const { last, report } = useReward()
 
   function start() {
     setRound(buildRound(scope === 'all' ? groups : groups.filter((g) => g.id === scope)))
@@ -86,6 +89,8 @@ export function SoundTrainer({ groups }: { groups: SoundGroupView[] }) {
     function choose(w: string) {
       if (chosen) return
       setChosen(w)
+      void report({ kind: 'sounds', ok: w === q!.heard, combo })
+      setCombo((c) => (w === q!.heard ? c + 1 : 0))
       if (w === q!.heard) setRight((n) => n + 1)
       else setMisses((m) => [...m, q!])
     }
@@ -93,7 +98,7 @@ export function SoundTrainer({ groups }: { groups: SoundGroupView[] }) {
       <div className="max-w-xl">
         <div className="mb-4 flex items-center gap-4">
           <div className="flex-1"><ProgressBar value={(i / round.length) * 100} label="Round progress" /></div>
-          <p className="text-sm text-ink-3">{i + 1} of {round.length}</p>
+          <p className="relative text-sm text-ink-3">{i + 1} of {round.length}<XpPop reward={last} /></p>
         </div>
         <Card>
           <p className="text-ink-2">{q.group}. Which word did you hear?</p>

@@ -54,6 +54,8 @@ model User {
   exerciseAttempts   ExerciseAttempt[]
   assessmentAttempts AssessmentAttempt[]
   vocabularyProgress VocabularyProgress[]
+  xpEvents           XpEvent[]
+  wordMarks          WordMark[]
 }
 
 model Session {
@@ -381,4 +383,37 @@ model DictionaryEntry {
 
   @@index([norm])
   @@index([formOf])
+}
+
+// ───────── Practice rewards and word memory ─────────
+
+/// One reward for one thing the student did. The total is the sum; daily quests are counted from today's rows.
+model XpEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  /// card | review | quiz | listen | dictation | flash | sounds | lesson | assessment | quest:<id>
+  source    String
+  amount    Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+/// What a student knows about one word or phrase, from every kind of practice, keyed by the French text.
+model WordMark {
+  id        String   @id @default(cuid())
+  userId    String
+  fr        String
+  en        String
+  knew      Int      @default(0)
+  missed    Int      @default(0)
+  lastKnew  Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fr])
+  @@index([userId, updatedAt])
 }

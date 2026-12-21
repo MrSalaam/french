@@ -46,7 +46,7 @@ export async function getDashboard(userId: string) {
     weekMinutes: Math.round(weekSeconds / 60),
     totalMinutes: Math.round((total._sum.seconds ?? 0) / 60),
     week,
-    streak: computeStreak(sessions.map((s) => s.startedAt)),
+    streak: computeStreak(sessions.map((s) => s.startedAt), new Date(), true),
     lessonsCompleted: lessons.filter((l) => l.state === 'COMPLETED').length,
     lessonsTotal: lessons.length,
   }

@@ -8,7 +8,8 @@ export async function GET(req: Request) {
     const user = await requireApiUser()
     const p = new URL(req.url).searchParams
     const size = Number(p.get('size') ?? 20)
-    const source: DeckSource = p.get('source') === 'canada' ? 'canada' : 'course'
+    const raw = p.get('source')
+    const source: DeckSource = raw === 'canada' ? 'canada' : raw === 'weak' ? 'weak' : 'course'
     const ok = (DECK_SIZES as readonly number[]).includes(size) ? size : 20
     return NextResponse.json({ cards: await cardsService.deck(user.id, ok, source) })
   } catch (err) {

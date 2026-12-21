@@ -144,3 +144,13 @@ export type VocabularyProgress = Prisma.VocabularyProgressModel
  * Data from the English Wiktionary via kaikki.org, licensed CC BY-SA 4.0.
  */
 export type DictionaryEntry = Prisma.DictionaryEntryModel
+/**
+ * Model XpEvent
+ * One reward for one thing the student did. The total is the sum; daily quests are counted from today's rows.
+ */
+export type XpEvent = Prisma.XpEventModel
+/**
+ * Model WordMark
+ * What a student knows about one word or phrase, from every kind of practice, keyed by the French text.
+ */
+export type WordMark = Prisma.WordMarkModel

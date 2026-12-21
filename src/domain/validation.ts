@@ -52,3 +52,15 @@ export const startAssessmentSchema = z.union([
   z.object({ stageCode: z.string().regex(/^[A-B][1-2](\.[1-2])?$/, 'Unknown stage') }),
   z.object({ placement: z.literal(true) }),
 ])
+
+export const practiceResultSchema = z.object({
+  kind: z.enum(['card', 'review', 'quiz', 'listen', 'dictation', 'flash', 'sounds', 'match']),
+  ok: z.boolean(),
+  grade: z.enum(['again', 'hard', 'good', 'easy']).optional(),
+  combo: z.number().int().min(0).max(50).optional(),
+  accentOnly: z.boolean().optional(),
+  fr: z.string().min(1).max(200).optional(),
+  en: z.string().min(1).max(300).optional(),
+})
+
+export const wordMarkSchema = z.object({ fr: z.string().min(1).max(200), en: z.string().min(1).max(300) })

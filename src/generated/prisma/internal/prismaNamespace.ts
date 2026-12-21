@@ -416,7 +416,9 @@ export const ModelName = {
   AudioClip: 'AudioClip',
   VocabularyItem: 'VocabularyItem',
   VocabularyProgress: 'VocabularyProgress',
-  DictionaryEntry: 'DictionaryEntry'
+  DictionaryEntry: 'DictionaryEntry',
+  XpEvent: 'XpEvent',
+  WordMark: 'WordMark'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -432,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "userProfile" | "userSettings" | "learningGoal" | "curriculumStage" | "module" | "lesson" | "lessonProgress" | "studySession" | "lessonContent" | "moduleAssessment" | "question" | "answerOption" | "exerciseAttempt" | "assessmentAttempt" | "audioClip" | "vocabularyItem" | "vocabularyProgress" | "dictionaryEntry"
+    modelProps: "user" | "session" | "userProfile" | "userSettings" | "learningGoal" | "curriculumStage" | "module" | "lesson" | "lessonProgress" | "studySession" | "lessonContent" | "moduleAssessment" | "question" | "answerOption" | "exerciseAttempt" | "assessmentAttempt" | "audioClip" | "vocabularyItem" | "vocabularyProgress" | "dictionaryEntry" | "xpEvent" | "wordMark"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1916,6 +1918,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    XpEvent: {
+      payload: Prisma.$XpEventPayload<ExtArgs>
+      fields: Prisma.XpEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.XpEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.XpEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        findFirst: {
+          args: Prisma.XpEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.XpEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        findMany: {
+          args: Prisma.XpEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>[]
+        }
+        create: {
+          args: Prisma.XpEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        createMany: {
+          args: Prisma.XpEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.XpEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>[]
+        }
+        delete: {
+          args: Prisma.XpEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        update: {
+          args: Prisma.XpEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.XpEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.XpEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.XpEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.XpEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        aggregate: {
+          args: Prisma.XpEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateXpEvent>
+        }
+        groupBy: {
+          args: Prisma.XpEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.XpEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.XpEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.XpEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    WordMark: {
+      payload: Prisma.$WordMarkPayload<ExtArgs>
+      fields: Prisma.WordMarkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WordMarkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WordMarkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>
+        }
+        findFirst: {
+          args: Prisma.WordMarkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WordMarkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>
+        }
+        findMany: {
+          args: Prisma.WordMarkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>[]
+        }
+        create: {
+          args: Prisma.WordMarkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>
+        }
+        createMany: {
+          args: Prisma.WordMarkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WordMarkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>[]
+        }
+        delete: {
+          args: Prisma.WordMarkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>
+        }
+        update: {
+          args: Prisma.WordMarkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>
+        }
+        deleteMany: {
+          args: Prisma.WordMarkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WordMarkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WordMarkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>[]
+        }
+        upsert: {
+          args: Prisma.WordMarkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordMarkPayload>
+        }
+        aggregate: {
+          args: Prisma.WordMarkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWordMark>
+        }
+        groupBy: {
+          args: Prisma.WordMarkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordMarkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WordMarkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordMarkCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2220,6 +2370,31 @@ export const DictionaryEntryScalarFieldEnum = {
 } as const
 
 export type DictionaryEntryScalarFieldEnum = (typeof DictionaryEntryScalarFieldEnum)[keyof typeof DictionaryEntryScalarFieldEnum]
+
+
+export const XpEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  source: 'source',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type XpEventScalarFieldEnum = (typeof XpEventScalarFieldEnum)[keyof typeof XpEventScalarFieldEnum]
+
+
+export const WordMarkScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fr: 'fr',
+  en: 'en',
+  knew: 'knew',
+  missed: 'missed',
+  lastKnew: 'lastKnew',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WordMarkScalarFieldEnum = (typeof WordMarkScalarFieldEnum)[keyof typeof WordMarkScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2635,6 +2810,8 @@ export type GlobalOmitConfig = {
   vocabularyItem?: Prisma.VocabularyItemOmit
   vocabularyProgress?: Prisma.VocabularyProgressOmit
   dictionaryEntry?: Prisma.DictionaryEntryOmit
+  xpEvent?: Prisma.XpEventOmit
+  wordMark?: Prisma.WordMarkOmit
 }
 
 /* Types for Logging */

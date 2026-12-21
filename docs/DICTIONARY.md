@@ -14,3 +14,5 @@ A French–English dictionary built into the app: a search page (`/dictionary`) 
 **Code.** `src/domain/dictionary.ts` (accent-folding, word splitting), `src/repositories/dictionary.repo.ts`, `src/services/dictionary.service.ts`, routes under `src/app/api/dictionary/`, `DictionarySearch.tsx` (page), `WordLookup.tsx` (`<Words>` makes French text tappable inside a `<WordLookup>` area; used by `LessonBlocks`).
 
 **Limits.** No frequency ranking, so common words are not ranked above rare ones among prefix matches. Audio for a looked-up word uses the stored recording if the word is in the course, otherwise the browser's voice. Some Wiktionary entries have unusual senses.
+
+**Migrations note.** `DictionaryEntry.glossesTsv` is a generated column with a GIN index added by hand in the second dictionary migration. Prisma does not model that, so `prisma migrate dev` will try to drop the index and reset the column default in the next migration it generates. Delete those two statements from any new migration before applying it.

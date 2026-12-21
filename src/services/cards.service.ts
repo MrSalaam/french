@@ -1,8 +1,9 @@
 import { vocabularyRepo } from '@/repositories/vocabulary.repo'
+import { xpRepo } from '@/repositories/xp.repo'
 import { unlockedLessonIds } from './vocabulary.service'
 import { CANADA_THEMES } from '../../content/canada'
 
-export type DeckSource = 'course' | 'canada'
+export type DeckSource = 'course' | 'canada' | 'weak'
 /** How many cards a deck may hold; `0` means every card available. */
 export const DECK_SIZES = [20, 50, 100, 0] as const
 
@@ -25,7 +26,9 @@ export const cardsService = {
     const rows =
       source === 'canada'
         ? CANADA_THEMES.flatMap((t) => t.words.map((w) => ({ id: `canada:${w.fr}`, fr: w.fr, en: w.en })))
-        : await vocabularyRepo.phrasesFor(await unlockedLessonIds(userId))
+        : source === 'weak'
+          ? (await xpRepo.weakWords(userId, 200)).map((w) => ({ id: `weak:${w.fr}`, fr: w.fr, en: w.en }))
+          : await vocabularyRepo.phrasesFor(await unlockedLessonIds(userId))
     const usable = shuffled(rows.filter(clean))
     return size > 0 ? usable.slice(0, size) : usable
   },

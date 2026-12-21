@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { SpeakButton } from '@/components/learning/SpeakButton'
 import { Button, Card, ProgressBar } from '@/components/ui/primitives'
+import { SoundToggle, XpPop, useReward } from '@/components/learning/Reward'
 import { audioUnlocked, speak } from '@/lib/speech'
 
 interface Word {
@@ -20,7 +21,7 @@ interface Flash {
 
 const SECONDS = [5, 10, 20]
 const SIZES = [{ n: 20, label: '20 cards' }, { n: 50, label: '50 cards' }, { n: 100, label: '100 cards' }, { n: 0, label: 'Every word' }]
-const SOURCES = [{ id: 'course', label: 'My lessons' }, { id: 'canada', label: 'Life in Canada' }]
+const SOURCES = [{ id: 'course', label: 'My lessons' }, { id: 'canada', label: 'Life in Canada' }, { id: 'weak', label: 'My weak words' }]
 const DIRECTIONS: { id: Direction; label: string }[] = [
   { id: 'fr-en', label: 'French to English' },
   { id: 'en-fr', label: 'English to French' },
@@ -32,13 +33,15 @@ function build(words: Word[], dir: Direction): Flash[] {
 }
 
 /** Timed flashcards: see one side, recall the other before the clock runs out, then say whether you knew it. */
-export function FlashCards() {
+export function FlashCards({ initialSource = 'course' }: { initialSource?: string }) {
   const [words, setWords] = useState<Word[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [dir, setDir] = useState<Direction>('fr-en')
   const [seconds, setSeconds] = useState(10)
   const [size, setSize] = useState(50)
-  const [source, setSource] = useState('course')
+  const [source, setSource] = useState(initialSource)
+  const [combo, setCombo] = useState(0)
+  const { last, report } = useReward()
   const [loading, setLoading] = useState(false)
   const [deck, setDeck] = useState<Flash[] | null>(null)
   const [i, setI] = useState(0)
@@ -94,6 +97,8 @@ export function FlashCards() {
   }
   function rate(knew: boolean) {
     if (!card || !deck) return
+    void report({ kind: 'flash', ok: knew, combo, fr: card.word.fr, en: card.word.en })
+    setCombo((c) => (knew ? c + 1 : 0))
     if (knew) setKnown((k) => [...k, card])
     else setLearning((l) => [...l, card])
     setI((n) => n + 1)
@@ -212,10 +217,12 @@ export function FlashCards() {
       <div className="mb-4 flex items-center gap-4">
         <div className="flex-1"><ProgressBar value={(i / deck.length) * 100} label="Deck progress" /></div>
         <p className="text-sm text-ink-3">{i + 1} of {deck.length}</p>
+        <SoundToggle />
       </div>
       <div className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
-        <div className="flex items-center justify-between">
+        <div className="relative flex items-center justify-between">
           <p className="text-sm text-ink-3">{card.front === 'fr' ? 'French to English' : 'English to French'}</p>
+          <XpPop reward={last} />
           <p className={`text-xl font-semibold tabular-nums ${urgent ? 'text-danger' : 'text-ink-2'}`} role="timer" aria-label={flipped ? 'Answer showing' : `${left} seconds left`}>
             {flipped ? (timedOut ? 'Time' : '') : left}
           </p>

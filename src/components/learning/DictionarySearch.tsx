@@ -35,6 +35,30 @@ const POS: Record<string, string> = {
 }
 const GENDER: Record<string, string> = { m: 'masculine', f: 'feminine', mf: 'masculine or feminine' }
 
+/** Adds a word to the student's words to practise, so it appears in "My weak words" flashcards and in today's session. */
+function AddWord({ fr, en }: { fr: string; en: string }) {
+  const [state, setState] = useState<'idle' | 'saving' | 'added' | 'failed'>('idle')
+  async function add() {
+    setState('saving')
+    try {
+      const res = await fetch('/api/words/mark', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fr, en }) })
+      setState(res.ok ? 'added' : 'failed')
+    } catch {
+      setState('failed')
+    }
+  }
+  return (
+    <button
+      type="button"
+      onClick={add}
+      disabled={state === 'saving' || state === 'added'}
+      className="ml-auto inline-flex min-h-9 items-center rounded-full border border-line px-3 text-sm font-semibold text-accent hover:bg-surface-2 disabled:text-ink-3"
+    >
+      {state === 'added' ? 'Added to your words' : state === 'failed' ? 'Try again' : 'Add to my words'}
+    </button>
+  )
+}
+
 /** One dictionary entry: the word, how it is said, and its meanings with an example. */
 export function EntryCard({ e, compact = false, onOpen }: { e: Entry; compact?: boolean; onOpen?: (word: string) => void }) {
   const senses = compact ? e.senses.slice(0, 2) : e.senses
@@ -50,6 +74,7 @@ export function EntryCard({ e, compact = false, onOpen }: { e: Entry; compact?: 
         <span className="rounded-full bg-accent-soft px-3 py-0.5 text-xs font-semibold text-accent">{POS[e.pos] ?? e.pos}</span>
         {e.gender && <span className="rounded-full bg-surface-2 px-3 py-0.5 text-xs font-semibold text-ink-2">{GENDER[e.gender]}</span>}
         {e.ipa && <span className="text-sm text-ink-3">{e.ipa}</span>}
+        {e.senses[0] && <AddWord fr={e.word} en={e.senses[0].gloss} />}
       </div>
       <ol className="mt-3 space-y-3">
         {senses.map((s, i) => (

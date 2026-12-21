@@ -70,7 +70,9 @@ export const ModelName = {
   AudioClip: 'AudioClip',
   VocabularyItem: 'VocabularyItem',
   VocabularyProgress: 'VocabularyProgress',
-  DictionaryEntry: 'DictionaryEntry'
+  DictionaryEntry: 'DictionaryEntry',
+  XpEvent: 'XpEvent',
+  WordMark: 'WordMark'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -354,6 +356,31 @@ export const DictionaryEntryScalarFieldEnum = {
 } as const
 
 export type DictionaryEntryScalarFieldEnum = (typeof DictionaryEntryScalarFieldEnum)[keyof typeof DictionaryEntryScalarFieldEnum]
+
+
+export const XpEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  source: 'source',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type XpEventScalarFieldEnum = (typeof XpEventScalarFieldEnum)[keyof typeof XpEventScalarFieldEnum]
+
+
+export const WordMarkScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fr: 'fr',
+  en: 'en',
+  knew: 'knew',
+  missed: 'missed',
+  lastKnew: 'lastKnew',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WordMarkScalarFieldEnum = (typeof WordMarkScalarFieldEnum)[keyof typeof WordMarkScalarFieldEnum]
 
 
 export const SortOrder = {

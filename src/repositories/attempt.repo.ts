@@ -69,6 +69,8 @@ export const attemptRepo = {
       await tx.studySession.create({
         data: { userId: f.userId, seconds: f.seconds, skill: f.skill, endedAt: new Date() },
       })
+      // Finishing a lesson is worth more when you pass it.
+      await tx.xpEvent.create({ data: { userId: f.userId, source: 'lesson', amount: f.passed ? 50 : 15 } })
     })
   },
 
@@ -108,6 +110,7 @@ export const attemptRepo = {
       await tx.studySession.create({
         data: { userId: f.userId, seconds: f.seconds, skill: f.skill ?? 'assessment', endedAt: new Date() },
       })
+      await tx.xpEvent.create({ data: { userId: f.userId, source: 'assessment', amount: f.placement ? 40 : f.passed ? 60 : 15 } })
     })
   },
 

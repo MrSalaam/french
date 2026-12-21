@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { SpeakButton } from '@/components/learning/SpeakButton'
 import { Button, Card, ProgressBar } from '@/components/ui/primitives'
 import { normaliseAnswer, stripAccents } from '@/domain/grading'
+import { XpPop, useReward } from '@/components/learning/Reward'
 import { audioUnlocked, speak } from '@/lib/speech'
 
 interface Phrase {
@@ -25,6 +26,8 @@ export function DictationSession() {
   const [misses, setMisses] = useState<{ phrase: Phrase; given: string }[]>([])
   const [right, setRight] = useState(0)
   const input = useRef<HTMLInputElement>(null)
+  const [combo, setCombo] = useState(0)
+  const { last, report } = useReward()
 
   const fetchRound = useCallback(() => {
     fetch('/api/dictation/session')
@@ -101,6 +104,8 @@ export function DictationSession() {
     const ok = g === want
     const almost = !ok && g !== '' && stripAccents(g) === stripAccents(want)
     setVerdict(ok ? 'right' : almost ? 'accent' : 'wrong')
+    void report({ kind: 'dictation', ok: ok || almost, accentOnly: almost, combo, fr: current!.fr, en: current!.en })
+    setCombo((c) => (ok ? c + 1 : 0))
     if (ok) setRight((n) => n + 1)
     else setMisses((m) => [...m, { phrase: current!, given }])
   }
@@ -116,7 +121,7 @@ export function DictationSession() {
     <div className="max-w-xl">
       <div className="mb-4 flex items-center gap-4">
         <div className="flex-1"><ProgressBar value={(i / phrases.length) * 100} label="Round progress" /></div>
-        <p className="text-sm text-ink-3">{i + 1} of {phrases.length}</p>
+        <p className="relative text-sm text-ink-3">{i + 1} of {phrases.length}<XpPop reward={last} /></p>
       </div>
       <Card>
         <p className="text-ink-2">Listen, then type exactly what you hear.</p>
