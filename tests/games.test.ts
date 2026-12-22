@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { db } from '@/lib/db'
+import { normaliseAnswer } from '@/domain/grading'
 import { gameLevel } from '@/domain/levels'
 import { dayNumber, seededShuffle } from '@/domain/random'
 import { authService } from '@/services/auth.service'
@@ -42,7 +43,11 @@ describe('match and sentence builder', () => {
 
   it('offers word-order questions whose words rebuild the sentence', async () => {
     const qs = await gamesService.buildQuestions(a)
-    for (const q of qs) expect([...q.tokens].sort()).toEqual(q.sentence.split(' ').sort())
+    for (const q of qs) {
+      // Punctuation may be its own word or attached to one; either way the words must be the sentence's words.
+      const words = (x: string[]) => x.map((t) => normaliseAnswer(t)).filter(Boolean).sort()
+      expect(words(q.tokens)).toEqual(words(q.sentence.split(' ')))
+    }
   })
 })
 

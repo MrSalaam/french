@@ -1,5 +1,6 @@
 import type { LessonContentSeed, QuestionSeed } from './types'
 import { DEEP } from './deep'
+import { generatedQuestions } from './questions'
 import { accents, alphabet, silent, vowels } from './a11/sounds'
 import { etre, greet, introduce, nationalities, pronouns } from './a11/greetings'
 import { daysMonths, numbers100, numbers20, time } from './a11/numbers'
@@ -204,7 +205,7 @@ const CORE_CONTENT: Record<string, LessonContentSeed> = {
 
 /** The short core lessons plus, where written, the extended explanation blocks. */
 export const LESSON_CONTENT: Record<string, LessonContentSeed> = Object.fromEntries(
-  Object.entries(CORE_CONTENT).map(([slug, c]) => [slug, DEEP[slug] ? { ...c, blocks: [...c.blocks, ...DEEP[slug]] } : c]),
+  Object.entries(CORE_CONTENT).map(([slug, c]) => [slug, { ...c, blocks: DEEP[slug] ? [...c.blocks, ...DEEP[slug]] : c.blocks, questions: [...c.questions, ...generatedQuestions(slug, c.questions)] }]),
 )
 export const DEEP_SLUGS = Object.keys(DEEP)
 
