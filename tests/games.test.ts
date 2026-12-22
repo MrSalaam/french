@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { db } from '@/lib/db'
+import { gameLevel } from '@/domain/levels'
 import { dayNumber, seededShuffle } from '@/domain/random'
 import { authService } from '@/services/auth.service'
 import { gamesService, DAILY_QUESTIONS } from '@/services/games.service'
@@ -30,10 +31,11 @@ describe('seeded shuffle', () => {
 
 describe('match and sentence builder', () => {
   it('deals rounds of unique pairs from unlocked lessons', async () => {
-    const rounds = await gamesService.matchRounds(a)
+    const { rounds, level } = await gamesService.matchRounds(a)
+    expect(level.band).toBe('A1')
     for (const round of rounds) {
       expect(round.length).toBeGreaterThanOrEqual(4)
-      expect(round.length).toBeLessThanOrEqual(6)
+      expect(round.length).toBeLessThanOrEqual(level.pairs)
       expect(new Set(round.map((p) => p.en)).size).toBe(round.length)
     }
   })
@@ -62,3 +64,28 @@ describe('daily challenge', () => {
     expect((await gamesService.daily(b)).done).toBe(false)
   })
 })
+
+describe('difficulty follows the student stage', () => {
+  it('uses bigger rounds, longer words and harder bands at higher stages', () => {
+    const levels = [1, 2, 3, 4, 5, 6].map(gameLevel)
+    expect(levels.map((l) => l.band)).toEqual(['A1', 'A1', 'A2', 'A2', 'B1', 'B1'])
+    expect(levels[0].pairs).toBeLessThan(levels[2].pairs)
+    expect(levels[2].pairs).toBeLessThan(levels[4].pairs)
+    expect(levels[0].maxFr).toBeLessThan(levels[4].maxFr)
+  })
+
+  it('deals the daily challenge from the own band of the student, the same for students in the same band', async () => {
+    await db.userProfile.update({ where: { userId: b }, data: { currentStage: 5 } })
+    const low = await gamesService.daily((await authService.register(mk('d'))).userId)
+    const high = await gamesService.daily(b)
+    if (low.done || high.done) throw new Error('expected open challenges')
+    expect(low.band).toBe('A1')
+    expect(high.band).toBe('B1')
+    expect(high.questions.map((q) => q.prompt)).not.toEqual(low.questions.map((q) => q.prompt))
+    const c = (await authService.register(mk('c'))).userId
+    const same = await gamesService.daily(c)
+    if (same.done) throw new Error('expected an open challenge')
+    expect(same.questions).toEqual(low.questions)
+  })
+})
+

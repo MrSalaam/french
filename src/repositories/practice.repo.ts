@@ -19,10 +19,10 @@ export const practiceRepo = {
     })
   },
 
-  /** Easy multiple-choice questions from the first two stages, for a daily challenge everyone can try. */
-  dailyPool() {
+  /** Multiple-choice questions from the given course stages, for a daily challenge pitched at the student's level. */
+  dailyPool(stages: [number, number]) {
     return db.question.findMany({
-      where: { type: 'MCQ', purpose: 'PRACTICE', status: 'PUBLISHED', context: null, audioText: null, lesson: { module: { stage: { order: { lte: 2 } } } } },
+      where: { type: 'MCQ', purpose: 'PRACTICE', status: 'PUBLISHED', context: null, audioText: null, lesson: { module: { stage: { order: { gte: stages[0], lte: stages[1] } } } } },
       select: { id: true, key: true, prompt: true, explanation: true, options: { select: { text: true, isCorrect: true }, orderBy: { order: 'asc' } } },
       orderBy: { key: 'asc' },
     })

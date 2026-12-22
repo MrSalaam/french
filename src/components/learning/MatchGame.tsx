@@ -17,6 +17,7 @@ const shuffled = <T,>(a: T[]): T[] => [...a].sort(() => Math.random() - 0.5)
 /** Match each French word with its English meaning, round after round, against the clock. */
 export function MatchGame() {
   const [rounds, setRounds] = useState<Pair[][] | null>(null)
+  const [band, setBand] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [r, setR] = useState(0)
   const [started, setStarted] = useState(false)
@@ -37,7 +38,10 @@ export function MatchGame() {
   const load = useCallback(() => {
     fetch('/api/games/match')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the game.'))))
-      .then((d: { rounds: Pair[][] }) => setRounds(d.rounds))
+      .then((d: { level: { band: string }; rounds: Pair[][] }) => {
+        setBand(d.level.band)
+        setRounds(d.rounds)
+      })
       .catch((e: Error) => setError(e.message))
   }, [])
   useEffect(() => {
@@ -141,9 +145,9 @@ export function MatchGame() {
   if (!started) {
     return (
       <section className="rounded-3xl bg-brand p-6 text-white sm:p-10">
-        <span className="inline-flex rounded-full bg-sun px-3 py-1 text-xs font-semibold text-sun-ink">{rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}</span>
+        <span className="inline-flex rounded-full bg-sun px-3 py-1 text-xs font-semibold text-sun-ink">Level {band} · {rounds[0].length} pairs a round · {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}</span>
         <h2 className="font-chunk mt-4 text-4xl !text-white sm:text-6xl">Match the words</h2>
-        <p className="mt-3 max-w-md text-lg text-white/85">Tap a French word, then its English meaning. Beat the clock and keep a run going for bonus points.</p>
+        <p className="mt-3 max-w-md text-lg text-white/85">Tap a French word, then its English meaning. The pairs get longer and more numerous as you move up the course. Beat the clock and keep a run going for bonus points.</p>
         <button type="button" onClick={begin} className="mt-7 inline-flex h-14 items-center justify-center rounded-full bg-sun px-9 text-lg font-semibold text-sun-ink hover:brightness-95">Start</button>
       </section>
     )

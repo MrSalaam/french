@@ -11,7 +11,7 @@ interface Question {
   options: { text: string; correct: boolean }[]
   why: string
 }
-type State = { done: true; score: number; total: number } | { done: false; day: number; questions: Question[] }
+type State = { done: true; score: number; total: number } | { done: false; day: number; band: string; questions: Question[] }
 interface Finished {
   awarded: number
   level: { level: number; into: number; span: number; percent: number }
@@ -74,7 +74,7 @@ export function DailyChallenge() {
         <section className="rounded-3xl bg-brand p-7 text-center text-white sm:p-10">
           <p className="text-sm font-semibold text-white/80">Today’s challenge is done</p>
           <p className="font-chunk mt-2 text-7xl text-sun">{state.score} of {state.total}</p>
-          <p className="mt-2 text-lg text-white/85">Come back tomorrow for five new questions, the same ones everyone gets.</p>
+          <p className="mt-2 text-lg text-white/85">Come back tomorrow for five new questions, the same ones everyone at your level gets.</p>
         </section>
         <div className="mt-5 flex flex-wrap gap-3">
           <Button onClick={() => void share(state.score, state.total, squares)}>{copied ? 'Copied' : 'Share my result'}</Button>
@@ -87,9 +87,9 @@ export function DailyChallenge() {
   if (!started) {
     return (
       <section className="rounded-3xl bg-brand p-6 text-white sm:p-10">
-        <span className="inline-flex rounded-full bg-sun px-3 py-1 text-xs font-semibold text-sun-ink">{dateLabel()}</span>
+        <span className="inline-flex rounded-full bg-sun px-3 py-1 text-xs font-semibold text-sun-ink">{dateLabel()} · Level {state.band}</span>
         <h2 className="font-chunk mt-4 text-4xl !text-white sm:text-6xl">Daily challenge</h2>
-        <p className="mt-3 max-w-md text-lg text-white/85">Five questions, the same for everyone today. You can play once, so take your time.</p>
+        <p className="mt-3 max-w-md text-lg text-white/85">Five questions, the same for everyone at your level today. You can play once, so take your time.</p>
         <button type="button" onClick={() => setStarted(true)} className="mt-7 inline-flex h-14 items-center justify-center rounded-full bg-sun px-9 text-lg font-semibold text-sun-ink hover:brightness-95">Start</button>
       </section>
     )

@@ -1,14 +1,15 @@
+import { gameLevel, type GameLevel } from '@/domain/levels'
 import { dayNumber, seededShuffle } from '@/domain/random'
 import { levelFor } from '@/domain/xp'
 import { HttpError } from '@/lib/http'
 import { practiceRepo } from '@/repositories/practice.repo'
 import { vocabularyRepo } from '@/repositories/vocabulary.repo'
+import { userRepo } from '@/repositories/user.repo'
 import { xpRepo } from '@/repositories/xp.repo'
 import { unlockedLessonIds } from './vocabulary.service'
 import { xpService } from './xp.service'
 
 export const DAILY_QUESTIONS = 5
-const PAIRS = 6
 const ROUNDS = 3
 const BUILD = 8
 
@@ -28,18 +29,39 @@ export interface DailyQuestion {
 }
 
 export const gamesService = {
-  /** Rounds of word pairs for the matching game: short words and phrases from unlocked lessons, each pair unique. */
-  async matchRounds(userId: string): Promise<{ id: string; fr: string; en: string }[][]> {
-    const rows = await vocabularyRepo.phrasesFor(await unlockedLessonIds(userId))
+  async levelFor(userId: string): Promise<GameLevel> {
+    const prefs = await userRepo.getSettings(userId)
+    return gameLevel(prefs?.profile?.currentStage ?? 1)
+  },
+
+  /**
+   * Rounds of word pairs for the matching game. The pairs get harder with the student's stage: more pairs a round,
+   * longer words and phrases, and a bigger share from the lessons they have just reached. Words they have been
+   * missing are mixed in at every level.
+   */
+  async matchRounds(userId: string): Promise<{ level: GameLevel; rounds: { id: string; fr: string; en: string }[][] }> {
+    const level = await this.levelFor(userId)
+    const [rows, weak] = await Promise.all([vocabularyRepo.phrasesOrdered(await unlockedLessonIds(userId)), xpRepo.weakWords(userId, 12)])
+    const fits = (r: { fr: string; en: string }) => r.fr.length >= 2 && r.fr.length <= level.maxFr && r.en.length <= level.maxEn && !/[/()…]/.test(r.fr + r.en)
     const seenEn = new Set<string>()
-    const usable = shuffled(rows.filter((r) => r.fr.length <= 24 && r.en.length <= 30 && !/[/()…]/.test(r.fr + r.en))).filter((r) => {
-      if (seenEn.has(r.en)) return false
-      seenEn.add(r.en)
-      return true
-    })
+    const unique = (r: { fr: string; en: string }) => (seenEn.has(r.en) ? false : (seenEn.add(r.en), true))
+
+    const usable = rows.filter(fits)
+    // The newest part of the course counts as "recent"; the pool is drawn from it more often at higher levels.
+    const cut = Math.floor(usable.length * (1 - Math.max(0.25, level.recent / 2)))
+    const recent = shuffled(usable.slice(cut))
+    const older = shuffled(usable.slice(0, cut))
+    const missed = weak.filter(fits).map((w) => ({ id: `weak:${w.fr}`, fr: w.fr, en: w.en }))
+    const pool: { id: string; fr: string; en: string }[] = []
+    const want = level.pairs * ROUNDS
+    while (pool.length < want && (recent.length || older.length || missed.length)) {
+      const roll = Math.random()
+      const next = roll < 0.15 && missed.length ? missed.shift() : roll < 0.15 + level.recent * 0.85 && recent.length ? recent.shift() : older.length ? older.shift() : recent.shift() ?? missed.shift()
+      if (next && unique(next)) pool.push(next)
+    }
     const rounds: { id: string; fr: string; en: string }[][] = []
-    for (let i = 0; i + 4 <= usable.length && rounds.length < ROUNDS; i += PAIRS) rounds.push(usable.slice(i, i + PAIRS))
-    return rounds
+    for (let i = 0; i + 4 <= pool.length && rounds.length < ROUNDS; i += level.pairs) rounds.push(pool.slice(i, i + level.pairs))
+    return { level, rounds }
   },
 
   /** Word-order questions from unlocked lessons, for the sentence builder. */
@@ -51,15 +73,17 @@ export const gamesService = {
   },
 
   /** The daily challenge: the same five questions for every student on a given day, playable once. */
-  async daily(userId: string): Promise<{ done: true; score: number; total: number } | { done: false; day: number; questions: DailyQuestion[] }> {
+  async daily(userId: string): Promise<{ done: true; score: number; total: number } | { done: false; day: number; band: string; questions: DailyQuestion[] }> {
     const played = await xpRepo.todayDaily(userId)
     if (played) return { done: true, score: Math.max(0, Math.round((played.amount - 20) / 10)), total: DAILY_QUESTIONS }
     const day = dayNumber()
-    const pool = (await practiceRepo.dailyPool()).filter((q) => q.options.length >= 3 && q.options.filter((o) => o.isCorrect).length === 1)
-    const questions = seededShuffle(pool, day)
+    const level = await this.levelFor(userId)
+    const pool = (await practiceRepo.dailyPool(level.stages)).filter((q) => q.options.length >= 3 && q.options.filter((o) => o.isCorrect).length === 1)
+    // The same questions for everyone at the same level on the same day: the seed includes the level.
+    const questions = seededShuffle(pool, day * 7 + level.stages[0])
       .slice(0, DAILY_QUESTIONS)
-      .map((q, i) => ({ prompt: q.prompt, options: seededShuffle(q.options.map((o) => ({ text: o.text, correct: o.isCorrect })), day * 31 + i), why: q.explanation }))
-    return { done: false, day, questions }
+      .map((q, i) => ({ prompt: q.prompt, options: seededShuffle(q.options.map((o) => ({ text: o.text, correct: o.isCorrect })), day * 31 + i + level.stages[0]), why: q.explanation }))
+    return { done: false, day, band: level.band, questions }
   },
 
   async submitDaily(userId: string, score: number) {
