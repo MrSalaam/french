@@ -79,4 +79,6 @@ Recorded speaking tasks with transcription and AI feedback; the three TCF Canada
 - **Word memory** (`WordMark`): every flashcard, review and listening answer records whether the student knew the word. "My weak words" is a flashcard deck, the home page shows words known and words to practise, and the dictionary has "Add to my words".
 - **Game feel**: short Web Audio sounds (can be switched off), floating "+XP" pops, a combo badge, level-up and finish celebrations.
 
-Not built yet: games such as word match and the daily shared challenge, reminders by email or push, and any leaderboards.
+- **Games** (Practice): **Match** (`/match`, pair French and English words in rounds against the clock), **Sentence builder** (`/build`, tap the words of a French sentence in order, from the course's word-order exercises) and the **Daily challenge** (`/daily`, the same five easy questions for every student each day, one try, with a shareable result). All award XP and feed word memory; the daily result is stored as a `daily` XP event.
+
+Not built yet: reminders by email or push (needs an email provider and a scheduled job), boss rounds at the end of modules, and any leaderboards.

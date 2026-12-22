@@ -13,8 +13,8 @@ const minutes = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? `$
 // Quick ways in, in the public pages' flat caption colours: white, sun, brand blue, sky.
 const shortcuts = [
   { href: '/cards', label: 'Flashcards', text: 'Timed word cards', tone: 'bg-surface text-ink border border-line', sub: 'text-ink-3' },
-  { href: '/listening', label: 'Listening', text: 'TCF-style sets', tone: 'bg-sun text-sun-ink', sub: 'text-sun-ink/80' },
-  { href: '/dictation', label: 'Dictation', text: 'Hear it, type it', tone: 'bg-brand text-white', sub: 'text-white/80' },
+  { href: '/daily', label: 'Daily challenge', text: 'Five questions, one try', tone: 'bg-sun text-sun-ink', sub: 'text-sun-ink/80' },
+  { href: '/match', label: 'Match', text: 'Pair words against the clock', tone: 'bg-brand text-white', sub: 'text-white/80' },
   { href: '/dictionary', label: 'Dictionary', text: 'Any word, any form', tone: 'bg-sky text-sky-ink', sub: 'text-sky-ink/80' },
 ]
 

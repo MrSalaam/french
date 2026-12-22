@@ -12,8 +12,8 @@ export interface Quest {
 }
 
 const POOL: Quest[] = [
-  { id: 'words', title: 'Review 10 words', target: 10, sources: ['card', 'review', 'flash'], bonus: 25 },
-  { id: 'quiz', title: 'Answer 5 questions correctly', target: 5, sources: ['quiz'], bonus: 25, correctOnly: true },
+  { id: 'words', title: 'Review 10 words', target: 10, sources: ['card', 'review', 'flash', 'match'], bonus: 25 },
+  { id: 'quiz', title: 'Answer 5 questions correctly', target: 5, sources: ['quiz', 'build'], bonus: 25, correctOnly: true },
   { id: 'ears', title: 'Train your ears 5 times', target: 5, sources: ['listen', 'dictation', 'sounds'], bonus: 25 },
   { id: 'dictation', title: 'Get 3 dictation phrases right', target: 3, sources: ['dictation'], bonus: 30, correctOnly: true },
   { id: 'lesson', title: 'Finish a lesson', target: 1, sources: ['lesson'], bonus: 40 },

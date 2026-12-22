@@ -24,9 +24,9 @@ export function levelFor(xp: number): LevelInfo {
   return { level, xp: safe, into, span, percent: Math.round((into / span) * 100) }
 }
 
-export type PracticeKind = 'card' | 'review' | 'quiz' | 'listen' | 'dictation' | 'flash' | 'sounds' | 'match'
+export type PracticeKind = 'card' | 'review' | 'quiz' | 'listen' | 'dictation' | 'flash' | 'sounds' | 'match' | 'build'
 
-const BASE: Record<PracticeKind, number> = { card: 5, review: 5, quiz: 10, listen: 8, dictation: 15, flash: 4, sounds: 6, match: 6 }
+const BASE: Record<PracticeKind, number> = { card: 5, review: 5, quiz: 10, listen: 8, dictation: 15, flash: 4, sounds: 6, match: 6, build: 10 }
 const REVIEW_GRADE: Record<string, number> = { again: 1, hard: 3, good: 5, easy: 6 }
 
 /** XP for one answer. A wrong answer still earns a little, because trying is what we want to reward. */
@@ -42,4 +42,4 @@ export function xpForAnswer(kind: PracticeKind, ok: boolean, opts: { grade?: str
 export const DAILY_PRACTICE_CAP = 800
 
 /** Seconds of study a practice answer counts for, towards the daily goal and the streak. */
-export const SECONDS_PER_ANSWER: Record<PracticeKind, number> = { card: 12, review: 12, quiz: 25, listen: 15, dictation: 40, flash: 8, sounds: 12, match: 10 }
+export const SECONDS_PER_ANSWER: Record<PracticeKind, number> = { card: 12, review: 12, quiz: 25, listen: 15, dictation: 40, flash: 8, sounds: 12, match: 10, build: 25 }

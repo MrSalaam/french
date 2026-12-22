@@ -54,7 +54,7 @@ export const startAssessmentSchema = z.union([
 ])
 
 export const practiceResultSchema = z.object({
-  kind: z.enum(['card', 'review', 'quiz', 'listen', 'dictation', 'flash', 'sounds', 'match']),
+  kind: z.enum(['card', 'review', 'quiz', 'listen', 'dictation', 'flash', 'sounds', 'match', 'build']),
   ok: z.boolean(),
   grade: z.enum(['again', 'hard', 'good', 'easy']).optional(),
   combo: z.number().int().min(0).max(50).optional(),

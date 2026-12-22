@@ -77,6 +77,27 @@ export default async function PracticePage() {
       icon: icon(<><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v10" /></>),
     },
     {
+      href: '/daily',
+      title: 'Daily challenge',
+      text: 'Five questions, the same for everyone today. One try, then share your result.',
+      meta: 'New every day',
+      icon: icon(<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>),
+    },
+    {
+      href: '/match',
+      title: 'Match',
+      text: 'Pair French words with their English meanings against the clock.',
+      meta: 'Three rounds, bonus for a run',
+      icon: icon(<><rect x="3" y="4" width="7" height="7" rx="1.5" /><rect x="14" y="13" width="7" height="7" rx="1.5" /><path d="M10 8h4a2 2 0 0 1 2 2v3" /></>),
+    },
+    {
+      href: '/build',
+      title: 'Sentence builder',
+      text: 'Tap the words in the right order to build the French sentence.',
+      meta: 'Eight sentences a round',
+      icon: icon(<><path d="M4 7h6M4 12h10M4 17h8" /><path d="m16 15 2 2 4-4" /></>),
+    },
+    {
       href: '/dictionary',
       title: 'Dictionary',
       text: 'Look up any French word, including verb forms, or search by an English meaning.',

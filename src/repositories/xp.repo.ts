@@ -19,10 +19,15 @@ export const xpRepo = {
   /** XP from practice sources today, for the daily cap. */
   async practiceToday(userId: string) {
     const r = await db.xpEvent.aggregate({
-      where: { userId, createdAt: { gte: startOfDay() }, source: { notIn: ['lesson', 'assessment'], not: { startsWith: 'quest:' } } },
+      where: { userId, createdAt: { gte: startOfDay() }, source: { notIn: ['lesson', 'assessment', 'daily'], not: { startsWith: 'quest:' } } },
       _sum: { amount: true },
     })
     return r._sum.amount ?? 0
+  },
+
+  /** Today's daily-challenge result, if the student has already played it. */
+  todayDaily(userId: string) {
+    return db.xpEvent.findFirst({ where: { userId, source: 'daily', createdAt: { gte: startOfDay() } }, select: { amount: true } })
   },
 
   async weekXp(userId: string) {

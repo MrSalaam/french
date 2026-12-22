@@ -12,7 +12,7 @@ export interface Reward {
 }
 
 export interface PracticeReport {
-  kind: 'card' | 'review' | 'quiz' | 'listen' | 'dictation' | 'flash' | 'sounds' | 'match'
+  kind: 'card' | 'review' | 'quiz' | 'listen' | 'dictation' | 'flash' | 'sounds' | 'match' | 'build'
   ok: boolean
   combo?: number
   accentOnly?: boolean
