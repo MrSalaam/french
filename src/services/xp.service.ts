@@ -48,7 +48,7 @@ export const xpService = {
   },
 
   /** XP for finishing a lesson or exam, from the attempt services. Not capped. */
-  async award(userId: string, source: 'lesson' | 'assessment' | 'daily', amount: number) {
+  async award(userId: string, source: 'lesson' | 'assessment' | 'daily' | 'writing' | 'speaking', amount: number) {
     await xpRepo.add(userId, [{ source, amount }])
     await this.settleQuests(userId)
   },

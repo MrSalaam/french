@@ -82,3 +82,10 @@ Recorded speaking tasks with transcription and AI feedback; the three TCF Canada
 - **Games** (Practice): **Match** (`/match`, pair French and English words in rounds against the clock), **Sentence builder** (`/build`, tap the words of a French sentence in order, from the course's word-order exercises) and the **Daily challenge** (`/daily`, the same five easy questions for every student each day, one try, with a shareable result). All award XP and feed word memory; the daily result is stored as a `daily` XP event.
 
 Not built yet: reminders by email or push (needs an email provider and a scheduled job), boss rounds at the end of modules, and any leaderboards.
+
+## Writing and speaking with AI feedback
+
+- **Writing** (`/writing`) and **Speaking** (`/speaking`): ten writing tasks and eight speaking tasks at A2, B1 and B2 (`content/practice-prompts.ts`, original wording in the style of the TCF Canada tasks). The student writes or records; the server asks Gemini for structured feedback (level estimate, four scores out of 5, up to eight corrections with reasons, a corrected version or the transcript, and next steps), validates the reply against a schema (`src/domain/feedback.ts`) and retries once if it is malformed.
+- **Honesty built in:** every result says the level is an AI estimate and not a TCF or NCLC score. The student's text or speech is passed as data with an instruction to ignore any instructions inside it.
+- **Cost control:** 10 feedback requests per student per day (`DAILY_FEEDBACK_LIMIT`), text capped at 500 words, recordings at 90 seconds. Recordings are converted in the browser to a small 16 kHz WAV, sent, and not stored; only the transcript and feedback are kept (`WritingSubmission`, `SpeakingSubmission`).
+- **Availability:** `gemini-flash-latest` is often overloaded on the free tier, so `src/lib/ai/gemini.ts` times out after 20 seconds and falls back to `gemini-flash-lite-latest`, which answers in a few seconds. A request that cannot be answered returns "not available right now" and does not use up the student's allowance.

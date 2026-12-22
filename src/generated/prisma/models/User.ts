@@ -193,6 +193,8 @@ export type UserWhereInput = {
   vocabularyProgress?: Prisma.VocabularyProgressListRelationFilter
   xpEvents?: Prisma.XpEventListRelationFilter
   wordMarks?: Prisma.WordMarkListRelationFilter
+  writings?: Prisma.WritingSubmissionListRelationFilter
+  speakings?: Prisma.SpeakingSubmissionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -212,6 +214,8 @@ export type UserOrderByWithRelationInput = {
   vocabularyProgress?: Prisma.VocabularyProgressOrderByRelationAggregateInput
   xpEvents?: Prisma.XpEventOrderByRelationAggregateInput
   wordMarks?: Prisma.WordMarkOrderByRelationAggregateInput
+  writings?: Prisma.WritingSubmissionOrderByRelationAggregateInput
+  speakings?: Prisma.SpeakingSubmissionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -234,6 +238,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   vocabularyProgress?: Prisma.VocabularyProgressListRelationFilter
   xpEvents?: Prisma.XpEventListRelationFilter
   wordMarks?: Prisma.WordMarkListRelationFilter
+  writings?: Prisma.WritingSubmissionListRelationFilter
+  speakings?: Prisma.SpeakingSubmissionListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -275,6 +281,8 @@ export type UserCreateInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -294,6 +302,8 @@ export type UserUncheckedCreateInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -313,6 +323,8 @@ export type UserUpdateInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -332,6 +344,8 @@ export type UserUncheckedUpdateInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -553,6 +567,34 @@ export type UserUpdateOneRequiredWithoutWordMarksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWordMarksInput, Prisma.UserUpdateWithoutWordMarksInput>, Prisma.UserUncheckedUpdateWithoutWordMarksInput>
 }
 
+export type UserCreateNestedOneWithoutWritingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWritingsInput, Prisma.UserUncheckedCreateWithoutWritingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWritingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWritingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWritingsInput, Prisma.UserUncheckedCreateWithoutWritingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWritingsInput
+  upsert?: Prisma.UserUpsertWithoutWritingsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWritingsInput, Prisma.UserUpdateWithoutWritingsInput>, Prisma.UserUncheckedUpdateWithoutWritingsInput>
+}
+
+export type UserCreateNestedOneWithoutSpeakingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSpeakingsInput, Prisma.UserUncheckedCreateWithoutSpeakingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSpeakingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSpeakingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSpeakingsInput, Prisma.UserUncheckedCreateWithoutSpeakingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSpeakingsInput
+  upsert?: Prisma.UserUpsertWithoutSpeakingsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSpeakingsInput, Prisma.UserUpdateWithoutSpeakingsInput>, Prisma.UserUncheckedUpdateWithoutSpeakingsInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -569,6 +611,8 @@ export type UserCreateWithoutSessionsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -587,6 +631,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -621,6 +667,8 @@ export type UserUpdateWithoutSessionsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -639,6 +687,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProfileInput = {
@@ -657,6 +707,8 @@ export type UserCreateWithoutProfileInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -675,6 +727,8 @@ export type UserUncheckedCreateWithoutProfileInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -709,6 +763,8 @@ export type UserUpdateWithoutProfileInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -727,6 +783,8 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSettingsInput = {
@@ -745,6 +803,8 @@ export type UserCreateWithoutSettingsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSettingsInput = {
@@ -763,6 +823,8 @@ export type UserUncheckedCreateWithoutSettingsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSettingsInput = {
@@ -797,6 +859,8 @@ export type UserUpdateWithoutSettingsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSettingsInput = {
@@ -815,6 +879,8 @@ export type UserUncheckedUpdateWithoutSettingsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGoalInput = {
@@ -833,6 +899,8 @@ export type UserCreateWithoutGoalInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGoalInput = {
@@ -851,6 +919,8 @@ export type UserUncheckedCreateWithoutGoalInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGoalInput = {
@@ -885,6 +955,8 @@ export type UserUpdateWithoutGoalInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGoalInput = {
@@ -903,6 +975,8 @@ export type UserUncheckedUpdateWithoutGoalInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLessonProgressInput = {
@@ -921,6 +995,8 @@ export type UserCreateWithoutLessonProgressInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLessonProgressInput = {
@@ -939,6 +1015,8 @@ export type UserUncheckedCreateWithoutLessonProgressInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLessonProgressInput = {
@@ -973,6 +1051,8 @@ export type UserUpdateWithoutLessonProgressInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLessonProgressInput = {
@@ -991,6 +1071,8 @@ export type UserUncheckedUpdateWithoutLessonProgressInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutStudySessionsInput = {
@@ -1009,6 +1091,8 @@ export type UserCreateWithoutStudySessionsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStudySessionsInput = {
@@ -1027,6 +1111,8 @@ export type UserUncheckedCreateWithoutStudySessionsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStudySessionsInput = {
@@ -1061,6 +1147,8 @@ export type UserUpdateWithoutStudySessionsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudySessionsInput = {
@@ -1079,6 +1167,8 @@ export type UserUncheckedUpdateWithoutStudySessionsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutExerciseAttemptsInput = {
@@ -1097,6 +1187,8 @@ export type UserCreateWithoutExerciseAttemptsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutExerciseAttemptsInput = {
@@ -1115,6 +1207,8 @@ export type UserUncheckedCreateWithoutExerciseAttemptsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutExerciseAttemptsInput = {
@@ -1149,6 +1243,8 @@ export type UserUpdateWithoutExerciseAttemptsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExerciseAttemptsInput = {
@@ -1167,6 +1263,8 @@ export type UserUncheckedUpdateWithoutExerciseAttemptsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssessmentAttemptsInput = {
@@ -1185,6 +1283,8 @@ export type UserCreateWithoutAssessmentAttemptsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssessmentAttemptsInput = {
@@ -1203,6 +1303,8 @@ export type UserUncheckedCreateWithoutAssessmentAttemptsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssessmentAttemptsInput = {
@@ -1237,6 +1339,8 @@ export type UserUpdateWithoutAssessmentAttemptsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssessmentAttemptsInput = {
@@ -1255,6 +1359,8 @@ export type UserUncheckedUpdateWithoutAssessmentAttemptsInput = {
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVocabularyProgressInput = {
@@ -1273,6 +1379,8 @@ export type UserCreateWithoutVocabularyProgressInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVocabularyProgressInput = {
@@ -1291,6 +1399,8 @@ export type UserUncheckedCreateWithoutVocabularyProgressInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVocabularyProgressInput = {
@@ -1325,6 +1435,8 @@ export type UserUpdateWithoutVocabularyProgressInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVocabularyProgressInput = {
@@ -1343,6 +1455,8 @@ export type UserUncheckedUpdateWithoutVocabularyProgressInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutXpEventsInput = {
@@ -1361,6 +1475,8 @@ export type UserCreateWithoutXpEventsInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptCreateNestedManyWithoutUserInput
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutXpEventsInput = {
@@ -1379,6 +1495,8 @@ export type UserUncheckedCreateWithoutXpEventsInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUncheckedCreateNestedManyWithoutUserInput
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutXpEventsInput = {
@@ -1413,6 +1531,8 @@ export type UserUpdateWithoutXpEventsInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUpdateManyWithoutUserNestedInput
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutXpEventsInput = {
@@ -1431,6 +1551,8 @@ export type UserUncheckedUpdateWithoutXpEventsInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUncheckedUpdateManyWithoutUserNestedInput
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWordMarksInput = {
@@ -1449,6 +1571,8 @@ export type UserCreateWithoutWordMarksInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptCreateNestedManyWithoutUserInput
   vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWordMarksInput = {
@@ -1467,6 +1591,8 @@ export type UserUncheckedCreateWithoutWordMarksInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUncheckedCreateNestedManyWithoutUserInput
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWordMarksInput = {
@@ -1501,6 +1627,8 @@ export type UserUpdateWithoutWordMarksInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUpdateManyWithoutUserNestedInput
   vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWordMarksInput = {
@@ -1519,6 +1647,200 @@ export type UserUncheckedUpdateWithoutWordMarksInput = {
   assessmentAttempts?: Prisma.AssessmentAttemptUncheckedUpdateManyWithoutUserNestedInput
   vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWritingsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  settings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  goal?: Prisma.LearningGoalCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
+  studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
+  exerciseAttempts?: Prisma.ExerciseAttemptCreateNestedManyWithoutUserInput
+  assessmentAttempts?: Prisma.AssessmentAttemptCreateNestedManyWithoutUserInput
+  vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWritingsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  settings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  goal?: Prisma.LearningGoalUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
+  studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
+  exerciseAttempts?: Prisma.ExerciseAttemptUncheckedCreateNestedManyWithoutUserInput
+  assessmentAttempts?: Prisma.AssessmentAttemptUncheckedCreateNestedManyWithoutUserInput
+  vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWritingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWritingsInput, Prisma.UserUncheckedCreateWithoutWritingsInput>
+}
+
+export type UserUpsertWithoutWritingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWritingsInput, Prisma.UserUncheckedUpdateWithoutWritingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWritingsInput, Prisma.UserUncheckedCreateWithoutWritingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWritingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWritingsInput, Prisma.UserUncheckedUpdateWithoutWritingsInput>
+}
+
+export type UserUpdateWithoutWritingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  settings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  goal?: Prisma.LearningGoalUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
+  studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
+  exerciseAttempts?: Prisma.ExerciseAttemptUpdateManyWithoutUserNestedInput
+  assessmentAttempts?: Prisma.AssessmentAttemptUpdateManyWithoutUserNestedInput
+  vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWritingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  settings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  goal?: Prisma.LearningGoalUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+  studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
+  exerciseAttempts?: Prisma.ExerciseAttemptUncheckedUpdateManyWithoutUserNestedInput
+  assessmentAttempts?: Prisma.AssessmentAttemptUncheckedUpdateManyWithoutUserNestedInput
+  vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  speakings?: Prisma.SpeakingSubmissionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSpeakingsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  settings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  goal?: Prisma.LearningGoalCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
+  studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
+  exerciseAttempts?: Prisma.ExerciseAttemptCreateNestedManyWithoutUserInput
+  assessmentAttempts?: Prisma.AssessmentAttemptCreateNestedManyWithoutUserInput
+  vocabularyProgress?: Prisma.VocabularyProgressCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  wordMarks?: Prisma.WordMarkCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSpeakingsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  settings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  goal?: Prisma.LearningGoalUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
+  studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
+  exerciseAttempts?: Prisma.ExerciseAttemptUncheckedCreateNestedManyWithoutUserInput
+  assessmentAttempts?: Prisma.AssessmentAttemptUncheckedCreateNestedManyWithoutUserInput
+  vocabularyProgress?: Prisma.VocabularyProgressUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  wordMarks?: Prisma.WordMarkUncheckedCreateNestedManyWithoutUserInput
+  writings?: Prisma.WritingSubmissionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSpeakingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSpeakingsInput, Prisma.UserUncheckedCreateWithoutSpeakingsInput>
+}
+
+export type UserUpsertWithoutSpeakingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSpeakingsInput, Prisma.UserUncheckedUpdateWithoutSpeakingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSpeakingsInput, Prisma.UserUncheckedCreateWithoutSpeakingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSpeakingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSpeakingsInput, Prisma.UserUncheckedUpdateWithoutSpeakingsInput>
+}
+
+export type UserUpdateWithoutSpeakingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  settings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  goal?: Prisma.LearningGoalUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
+  studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
+  exerciseAttempts?: Prisma.ExerciseAttemptUpdateManyWithoutUserNestedInput
+  assessmentAttempts?: Prisma.AssessmentAttemptUpdateManyWithoutUserNestedInput
+  vocabularyProgress?: Prisma.VocabularyProgressUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  wordMarks?: Prisma.WordMarkUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSpeakingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  settings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  goal?: Prisma.LearningGoalUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+  studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
+  exerciseAttempts?: Prisma.ExerciseAttemptUncheckedUpdateManyWithoutUserNestedInput
+  assessmentAttempts?: Prisma.AssessmentAttemptUncheckedUpdateManyWithoutUserNestedInput
+  vocabularyProgress?: Prisma.VocabularyProgressUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  wordMarks?: Prisma.WordMarkUncheckedUpdateManyWithoutUserNestedInput
+  writings?: Prisma.WritingSubmissionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1535,6 +1857,8 @@ export type UserCountOutputType = {
   vocabularyProgress: number
   xpEvents: number
   wordMarks: number
+  writings: number
+  speakings: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1546,6 +1870,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   vocabularyProgress?: boolean | UserCountOutputTypeCountVocabularyProgressArgs
   xpEvents?: boolean | UserCountOutputTypeCountXpEventsArgs
   wordMarks?: boolean | UserCountOutputTypeCountWordMarksArgs
+  writings?: boolean | UserCountOutputTypeCountWritingsArgs
+  speakings?: boolean | UserCountOutputTypeCountSpeakingsArgs
 }
 
 /**
@@ -1614,6 +1940,20 @@ export type UserCountOutputTypeCountWordMarksArgs<ExtArgs extends runtime.Types.
   where?: Prisma.WordMarkWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWritingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WritingSubmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSpeakingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SpeakingSubmissionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1632,6 +1972,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   vocabularyProgress?: boolean | Prisma.User$vocabularyProgressArgs<ExtArgs>
   xpEvents?: boolean | Prisma.User$xpEventsArgs<ExtArgs>
   wordMarks?: boolean | Prisma.User$wordMarksArgs<ExtArgs>
+  writings?: boolean | Prisma.User$writingsArgs<ExtArgs>
+  speakings?: boolean | Prisma.User$speakingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1672,6 +2014,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   vocabularyProgress?: boolean | Prisma.User$vocabularyProgressArgs<ExtArgs>
   xpEvents?: boolean | Prisma.User$xpEventsArgs<ExtArgs>
   wordMarks?: boolean | Prisma.User$wordMarksArgs<ExtArgs>
+  writings?: boolean | Prisma.User$writingsArgs<ExtArgs>
+  speakings?: boolean | Prisma.User$speakingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1691,6 +2035,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     vocabularyProgress: Prisma.$VocabularyProgressPayload<ExtArgs>[]
     xpEvents: Prisma.$XpEventPayload<ExtArgs>[]
     wordMarks: Prisma.$WordMarkPayload<ExtArgs>[]
+    writings: Prisma.$WritingSubmissionPayload<ExtArgs>[]
+    speakings: Prisma.$SpeakingSubmissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2103,6 +2449,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   vocabularyProgress<T extends Prisma.User$vocabularyProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$vocabularyProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VocabularyProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   xpEvents<T extends Prisma.User$xpEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$xpEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$XpEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   wordMarks<T extends Prisma.User$wordMarksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$wordMarksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WordMarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  writings<T extends Prisma.User$writingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$writingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WritingSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  speakings<T extends Prisma.User$speakingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$speakingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpeakingSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2776,6 +3124,54 @@ export type User$wordMarksArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.WordMarkScalarFieldEnum | Prisma.WordMarkScalarFieldEnum[]
+}
+
+/**
+ * User.writings
+ */
+export type User$writingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WritingSubmission
+   */
+  select?: Prisma.WritingSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WritingSubmission
+   */
+  omit?: Prisma.WritingSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WritingSubmissionInclude<ExtArgs> | null
+  where?: Prisma.WritingSubmissionWhereInput
+  orderBy?: Prisma.WritingSubmissionOrderByWithRelationInput | Prisma.WritingSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.WritingSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WritingSubmissionScalarFieldEnum | Prisma.WritingSubmissionScalarFieldEnum[]
+}
+
+/**
+ * User.speakings
+ */
+export type User$speakingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpeakingSubmission
+   */
+  select?: Prisma.SpeakingSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpeakingSubmission
+   */
+  omit?: Prisma.SpeakingSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpeakingSubmissionInclude<ExtArgs> | null
+  where?: Prisma.SpeakingSubmissionWhereInput
+  orderBy?: Prisma.SpeakingSubmissionOrderByWithRelationInput | Prisma.SpeakingSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.SpeakingSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SpeakingSubmissionScalarFieldEnum | Prisma.SpeakingSubmissionScalarFieldEnum[]
 }
 
 /**

@@ -130,3 +130,13 @@ export type XpEvent = Prisma.XpEventModel
  * What a student knows about one word or phrase, from every kind of practice, keyed by the French text.
  */
 export type WordMark = Prisma.WordMarkModel
+/**
+ * Model WritingSubmission
+ * A text the student wrote for a practice prompt, and the feedback the AI gave. The feedback is advice, not a TCF score.
+ */
+export type WritingSubmission = Prisma.WritingSubmissionModel
+/**
+ * Model SpeakingSubmission
+ * A spoken answer: the transcript the AI heard and its feedback. The recording itself is not kept.
+ */
+export type SpeakingSubmission = Prisma.SpeakingSubmissionModel

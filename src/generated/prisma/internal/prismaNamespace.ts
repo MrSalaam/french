@@ -418,7 +418,9 @@ export const ModelName = {
   VocabularyProgress: 'VocabularyProgress',
   DictionaryEntry: 'DictionaryEntry',
   XpEvent: 'XpEvent',
-  WordMark: 'WordMark'
+  WordMark: 'WordMark',
+  WritingSubmission: 'WritingSubmission',
+  SpeakingSubmission: 'SpeakingSubmission'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -434,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "userProfile" | "userSettings" | "learningGoal" | "curriculumStage" | "module" | "lesson" | "lessonProgress" | "studySession" | "lessonContent" | "moduleAssessment" | "question" | "answerOption" | "exerciseAttempt" | "assessmentAttempt" | "audioClip" | "vocabularyItem" | "vocabularyProgress" | "dictionaryEntry" | "xpEvent" | "wordMark"
+    modelProps: "user" | "session" | "userProfile" | "userSettings" | "learningGoal" | "curriculumStage" | "module" | "lesson" | "lessonProgress" | "studySession" | "lessonContent" | "moduleAssessment" | "question" | "answerOption" | "exerciseAttempt" | "assessmentAttempt" | "audioClip" | "vocabularyItem" | "vocabularyProgress" | "dictionaryEntry" | "xpEvent" | "wordMark" | "writingSubmission" | "speakingSubmission"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2066,6 +2068,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WritingSubmission: {
+      payload: Prisma.$WritingSubmissionPayload<ExtArgs>
+      fields: Prisma.WritingSubmissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WritingSubmissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WritingSubmissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>
+        }
+        findFirst: {
+          args: Prisma.WritingSubmissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WritingSubmissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>
+        }
+        findMany: {
+          args: Prisma.WritingSubmissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>[]
+        }
+        create: {
+          args: Prisma.WritingSubmissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>
+        }
+        createMany: {
+          args: Prisma.WritingSubmissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WritingSubmissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>[]
+        }
+        delete: {
+          args: Prisma.WritingSubmissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>
+        }
+        update: {
+          args: Prisma.WritingSubmissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.WritingSubmissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WritingSubmissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WritingSubmissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.WritingSubmissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WritingSubmissionPayload>
+        }
+        aggregate: {
+          args: Prisma.WritingSubmissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWritingSubmission>
+        }
+        groupBy: {
+          args: Prisma.WritingSubmissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WritingSubmissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WritingSubmissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WritingSubmissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SpeakingSubmission: {
+      payload: Prisma.$SpeakingSubmissionPayload<ExtArgs>
+      fields: Prisma.SpeakingSubmissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SpeakingSubmissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SpeakingSubmissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>
+        }
+        findFirst: {
+          args: Prisma.SpeakingSubmissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SpeakingSubmissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>
+        }
+        findMany: {
+          args: Prisma.SpeakingSubmissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>[]
+        }
+        create: {
+          args: Prisma.SpeakingSubmissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>
+        }
+        createMany: {
+          args: Prisma.SpeakingSubmissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SpeakingSubmissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>[]
+        }
+        delete: {
+          args: Prisma.SpeakingSubmissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>
+        }
+        update: {
+          args: Prisma.SpeakingSubmissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SpeakingSubmissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SpeakingSubmissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SpeakingSubmissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SpeakingSubmissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeakingSubmissionPayload>
+        }
+        aggregate: {
+          args: Prisma.SpeakingSubmissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSpeakingSubmission>
+        }
+        groupBy: {
+          args: Prisma.SpeakingSubmissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpeakingSubmissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SpeakingSubmissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpeakingSubmissionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2395,6 +2545,31 @@ export const WordMarkScalarFieldEnum = {
 } as const
 
 export type WordMarkScalarFieldEnum = (typeof WordMarkScalarFieldEnum)[keyof typeof WordMarkScalarFieldEnum]
+
+
+export const WritingSubmissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  promptId: 'promptId',
+  text: 'text',
+  feedback: 'feedback',
+  createdAt: 'createdAt'
+} as const
+
+export type WritingSubmissionScalarFieldEnum = (typeof WritingSubmissionScalarFieldEnum)[keyof typeof WritingSubmissionScalarFieldEnum]
+
+
+export const SpeakingSubmissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  promptId: 'promptId',
+  transcript: 'transcript',
+  seconds: 'seconds',
+  feedback: 'feedback',
+  createdAt: 'createdAt'
+} as const
+
+export type SpeakingSubmissionScalarFieldEnum = (typeof SpeakingSubmissionScalarFieldEnum)[keyof typeof SpeakingSubmissionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2812,6 +2987,8 @@ export type GlobalOmitConfig = {
   dictionaryEntry?: Prisma.DictionaryEntryOmit
   xpEvent?: Prisma.XpEventOmit
   wordMark?: Prisma.WordMarkOmit
+  writingSubmission?: Prisma.WritingSubmissionOmit
+  speakingSubmission?: Prisma.SpeakingSubmissionOmit
 }
 
 /* Types for Logging */

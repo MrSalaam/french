@@ -15,7 +15,7 @@ const svg = (d: ReactNode) => (
 const TABS: Tab[] = [
   { href: '/', label: 'Learn', match: ['/', '/learn', '/placement', '/assessment', '/exam', '/session'], icon: svg(<><path d="M4 11.5 12 4l8 7.5" /><path d="M6 10v9h12v-9" /><path d="M10 19v-5h4v5" /></>) },
   { href: '/curriculum', label: 'Course map', match: ['/curriculum'], icon: svg(<><circle cx="6" cy="6" r="2.2" /><circle cx="18" cy="12" r="2.2" /><circle cx="6" cy="18" r="2.2" /><path d="M8 6h5a3 3 0 0 1 3 3v1M16 14v1a3 3 0 0 1-3 3H8" /></>) },
-  { href: '/practice', label: 'Practice', match: ['/practice', '/listening', '/reading', '/vocabulary', '/grammar', '/conjugation', '/dictation', '/sounds', '/canada', '/cards', '/dictionary', '/match', '/build', '/daily'], icon: svg(<><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z" /><path d="M14 7l3 3" /></>) },
+  { href: '/practice', label: 'Practice', match: ['/practice', '/listening', '/reading', '/vocabulary', '/grammar', '/conjugation', '/dictation', '/sounds', '/canada', '/cards', '/dictionary', '/match', '/build', '/daily', '/writing', '/speaking'], icon: svg(<><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z" /><path d="M14 7l3 3" /></>) },
   { href: '/dashboard', label: 'Progress', match: ['/dashboard', '/settings'], icon: svg(<><path d="M5 20V11M12 20V4M19 20v-6" /></>) },
 ]
 
@@ -29,6 +29,8 @@ const AREAS: { name: string; exact?: boolean; pills: Pill[] }[] = [
       { href: '/listening', label: 'Listening' },
       { href: '/reading', label: 'Reading' },
       { href: '/vocabulary', label: 'Vocabulary' },
+      { href: '/writing', label: 'Writing' },
+      { href: '/speaking', label: 'Speaking' },
       { href: '/daily', label: 'Daily challenge' },
       { href: '/match', label: 'Match' },
       { href: '/build', label: 'Sentence builder' },

@@ -77,6 +77,20 @@ export default async function PracticePage() {
       icon: icon(<><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v10" /></>),
     },
     {
+      href: '/speaking',
+      title: 'Speaking',
+      text: 'Record your answer to a TCF-style task and get feedback from an AI teacher.',
+      meta: 'Eight tasks, A2 to B2',
+      icon: icon(<><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>),
+    },
+    {
+      href: '/writing',
+      title: 'Writing',
+      text: 'Write messages, emails and opinions. Get corrections, a better version and next steps.',
+      meta: 'Ten tasks, A2 to B2',
+      icon: icon(<><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" /><path d="m13.5 6.5 4 4" /></>),
+    },
+    {
       href: '/daily',
       title: 'Daily challenge',
       text: 'Five questions, the same for everyone today. One try, then share your result.',
@@ -136,7 +150,7 @@ export default async function PracticePage() {
           )
         })}
       </div>
-      <p className="mt-8 text-ink-3">Speaking and writing practice, mock exams and the study planner are still to come.</p>
+      <p className="mt-8 text-ink-3">Mock exams and the study planner are still to come.</p>
     </>
   )
 }

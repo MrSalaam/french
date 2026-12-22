@@ -72,7 +72,9 @@ export const ModelName = {
   VocabularyProgress: 'VocabularyProgress',
   DictionaryEntry: 'DictionaryEntry',
   XpEvent: 'XpEvent',
-  WordMark: 'WordMark'
+  WordMark: 'WordMark',
+  WritingSubmission: 'WritingSubmission',
+  SpeakingSubmission: 'SpeakingSubmission'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -381,6 +383,31 @@ export const WordMarkScalarFieldEnum = {
 } as const
 
 export type WordMarkScalarFieldEnum = (typeof WordMarkScalarFieldEnum)[keyof typeof WordMarkScalarFieldEnum]
+
+
+export const WritingSubmissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  promptId: 'promptId',
+  text: 'text',
+  feedback: 'feedback',
+  createdAt: 'createdAt'
+} as const
+
+export type WritingSubmissionScalarFieldEnum = (typeof WritingSubmissionScalarFieldEnum)[keyof typeof WritingSubmissionScalarFieldEnum]
+
+
+export const SpeakingSubmissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  promptId: 'promptId',
+  transcript: 'transcript',
+  seconds: 'seconds',
+  feedback: 'feedback',
+  createdAt: 'createdAt'
+} as const
+
+export type SpeakingSubmissionScalarFieldEnum = (typeof SpeakingSubmissionScalarFieldEnum)[keyof typeof SpeakingSubmissionScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -56,6 +56,8 @@ model User {
   vocabularyProgress VocabularyProgress[]
   xpEvents           XpEvent[]
   wordMarks          WordMark[]
+  writings           WritingSubmission[]
+  speakings          SpeakingSubmission[]
 }
 
 model Session {
@@ -416,4 +418,35 @@ model WordMark {
 
   @@unique([userId, fr])
   @@index([userId, updatedAt])
+}
+
+// ───────── Writing and speaking practice with AI feedback ─────────
+
+/// A text the student wrote for a practice prompt, and the feedback the AI gave. The feedback is advice, not a TCF score.
+model WritingSubmission {
+  id        String   @id @default(cuid())
+  userId    String
+  promptId  String
+  text      String
+  feedback  Json
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+/// A spoken answer: the transcript the AI heard and its feedback. The recording itself is not kept.
+model SpeakingSubmission {
+  id         String   @id @default(cuid())
+  userId     String
+  promptId   String
+  transcript String
+  seconds    Int
+  feedback   Json
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }
