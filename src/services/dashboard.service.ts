@@ -1,18 +1,23 @@
 import { computeStreak } from '@/domain/streak'
 import { progressRepo } from '@/repositories/progress.repo'
 import { userRepo } from '@/repositories/user.repo'
+import { feedbackService } from './feedback.service'
 import { getCurriculumForUser } from './curriculum.service'
+import { labService } from './lab.service'
 
 const DAY = 24 * 60 * 60 * 1000
 // French weeks start on Monday.
 const WEEK_LABELS = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 
 export async function getDashboard(userId: string) {
-  const [curriculum, prefs, sessions, total] = await Promise.all([
+  const [curriculum, prefs, sessions, total, listening, reading, produced] = await Promise.all([
     getCurriculumForUser(userId),
     userRepo.getSettings(userId),
     progressRepo.studySessionsSince(userId, new Date(Date.now() - 60 * DAY)),
     progressRepo.totalStudySeconds(userId),
+    labService.history(userId, 'listening'),
+    labService.history(userId, 'reading'),
+    feedbackService.history(userId),
   ])
 
   const weekAgo = Date.now() - 7 * DAY
@@ -47,6 +52,13 @@ export async function getDashboard(userId: string) {
     totalMinutes: Math.round((total._sum.seconds ?? 0) / 60),
     week,
     streak: computeStreak(sessions.map((s) => s.startedAt), new Date(), true),
+    /** The latest estimate for each of the four TCF skills: a CEFR band and when it was made, or null if never tried. */
+    skills: {
+      listening: listening[0] ? { level: listening[0].level, at: listening[0].at.toISOString(), count: listening.length } : null,
+      reading: reading[0] ? { level: reading[0].level, at: reading[0].at.toISOString(), count: reading.length } : null,
+      speaking: produced.speaking[0] ? { level: produced.speaking[0].level, at: produced.speaking[0].at, count: produced.speaking.length } : null,
+      writing: produced.writing[0] ? { level: produced.writing[0].level, at: produced.writing[0].at, count: produced.writing.length } : null,
+    },
     lessonsCompleted: lessons.filter((l) => l.state === 'COMPLETED').length,
     lessonsTotal: lessons.length,
   }

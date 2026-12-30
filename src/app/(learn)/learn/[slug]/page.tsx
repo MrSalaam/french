@@ -32,7 +32,7 @@ export default async function LessonPage(props: PageProps<'/learn/[slug]'>) {
         <span className="text-sm text-ink-3">{lesson.moduleTitle}</span>
         <Chip>{lesson.minutes} min</Chip>
       </div>
-      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{lesson.title}</h1>
+      <h1 className="font-chunk mt-3 text-4xl sm:text-5xl">{lesson.title}</h1>
       <p className="mt-4 max-w-[60ch] font-serif text-lg leading-8">
         {lesson.kind === 'REVIEW' ? (
           lesson.objective
@@ -51,8 +51,8 @@ export default async function LessonPage(props: PageProps<'/learn/[slug]'>) {
         )}
       </div>
 
-      <section aria-labelledby="practice" className="mt-14 border-t-2 border-danger/60 pt-8">
-        <h2 id="practice" className="mb-4 text-2xl font-semibold">Practice</h2>
+      <section aria-labelledby="practice" className="mt-14 border-t border-line pt-8">
+        <h2 id="practice" className="font-chunk mb-4 text-3xl">Practice</h2>
         <AttemptRunner
           startUrl="/api/practice/start"
           submitBase="/api/practice"

@@ -18,7 +18,7 @@ export default async function StageExamPage(props: PageProps<'/exam/[stageCode]'
     <article className="max-w-2xl">
       <BackLink href="/curriculum">Course map</BackLink>
       <div className="mt-5"><Chip tone="accent">Stage exam</Chip></div>
-      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{stage.code}, {stage.title}</h1>
+      <h1 className="font-chunk mt-3 text-4xl sm:text-5xl">{stage.code}, {stage.title}</h1>
       <p className="mb-8 mt-3 max-w-[60ch] font-serif text-lg leading-8">
         A mixed exam covering every module of this stage. To move on you need {masteryThreshold}% overall <strong>and</strong> at least 50% in
         each module, so one strong area cannot hide a weak one. Your result shows which modules to revisit.

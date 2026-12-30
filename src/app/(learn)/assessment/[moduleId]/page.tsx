@@ -18,7 +18,7 @@ export default async function AssessmentPage(props: PageProps<'/assessment/[modu
     <article className="max-w-2xl">
       <BackLink href="/curriculum">Course map</BackLink>
       <div className="mt-5"><Chip tone="accent">Module assessment</Chip></div>
-      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{mod.title}</h1>
+      <h1 className="font-chunk mt-3 text-4xl sm:text-5xl">{mod.title}</h1>
       <p className="mb-8 mt-3 max-w-[60ch] font-serif text-lg leading-8">{mod.objective}</p>
       <AttemptRunner
         startUrl="/api/assessments/start"

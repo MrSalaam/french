@@ -23,7 +23,7 @@ export async function LabPage({ skill }: { skill: 'listening' | 'reading' }) {
   const c = COPY[skill]
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-semibold sm:text-3xl">{c.title}</h1>
+      <h1 className="font-chunk text-4xl sm:text-5xl">{c.title}</h1>
       <p className="mt-2 text-ink-2">{c.lead}</p>
       <p className="mt-2 text-sm text-ink-3">
         {c.real} A set here has 10 questions that get harder as you go (A1 to B2), and in exam conditions you have{' '}

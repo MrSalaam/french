@@ -122,13 +122,7 @@ export function FlashcardSession() {
         <p className="text-sm text-ink-3">{queue.length} left</p>
       </div>
 
-      {/* An index card, with its red top line. */}
-      <div
-        className="relative flex min-h-72 flex-col items-center justify-center rounded-2xl border border-line bg-surface px-6 pb-8 pt-20 text-center sm:px-10"
-        style={{
-          backgroundImage: 'linear-gradient(to bottom, transparent 55px, var(--danger) 55px, var(--danger) 56px, transparent 56px)',
-        }}
-      >
+      <div className="relative flex min-h-72 flex-col items-center justify-center rounded-3xl border border-line bg-surface px-6 pb-8 pt-20 text-center sm:px-10">
         <span className="absolute left-5 top-4 text-sm font-medium text-ink-3">{current.isNew ? 'New word' : 'Review'}</span>
         <div className="absolute right-4 top-3">
           <SpeakButton text={current.fr} />

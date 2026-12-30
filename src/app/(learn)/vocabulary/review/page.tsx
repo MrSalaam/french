@@ -7,7 +7,7 @@ export default function VocabularyReviewPage() {
   return (
     <div className="max-w-xl">
       <BackLink href="/vocabulary">Vocabulary</BackLink>
-      <h1 className="mb-6 mt-4 text-4xl font-semibold">Review words</h1>
+      <h1 className="font-chunk mb-6 mt-4 text-4xl sm:text-5xl">Review words</h1>
       <FlashcardSession />
     </div>
   )

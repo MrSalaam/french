@@ -1,11 +1,17 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { Card, ButtonLink, EmptyState, PageHeader, ProgressBar, Stat } from '@/components/ui/primitives'
 import { requireUser } from '@/lib/auth/session'
 import { getDashboard } from '@/services/dashboard.service'
 
 export const metadata: Metadata = { title: 'Dashboard' }
 
-const SKILLS = ['Listening', 'Reading', 'Speaking', 'Writing'] as const
+const SKILLS = [
+  { key: 'listening', label: 'Listening', href: '/listening' },
+  { key: 'reading', label: 'Reading', href: '/reading' },
+  { key: 'speaking', label: 'Speaking', href: '/speaking' },
+  { key: 'writing', label: 'Writing', href: '/writing' },
+] as const
 
 export default async function DashboardPage() {
   const user = await requireUser()
@@ -54,16 +60,25 @@ export default async function DashboardPage() {
       <h2 className="mb-3 text-lg font-semibold">Four-skill performance</h2>
       <Card className="mb-5">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SKILLS.map((s) => (
-            <div key={s}>
-              <p className="font-medium">{s}</p>
-              <p className="text-sm text-ink-3">No results yet</p>
-            </div>
-          ))}
+          {SKILLS.map((s) => {
+            const r = d.skills[s.key]
+            return (
+              <div key={s.key}>
+                <p className="font-medium">{s.label}</p>
+                {r ? (
+                  <>
+                    <p className="font-chunk text-2xl text-ink">{r.level ? `About ${r.level}` : 'Practised'}</p>
+                    <p className="text-sm text-ink-3">Latest of {r.count} · {new Date(r.at).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' })}</p>
+                  </>
+                ) : (
+                  <p className="text-sm text-ink-3">No results yet. <Link href={s.href} className="font-semibold text-accent underline underline-offset-4">Try one</Link></p>
+                )}
+              </div>
+            )
+          })}
         </div>
         <p className="mt-4 text-sm text-ink-2">
-          Skill scores appear here once you complete graded exercises. They are platform estimates, not official TCF results, and finishing a
-          level does not guarantee NCLC {d.targetNclc}.
+          Each skill shows the level your latest practice reads like. These are platform estimates (the writing and speaking ones come from an AI teacher), not official TCF results, and finishing a level does not guarantee NCLC {d.targetNclc}.
         </p>
       </Card>
 
