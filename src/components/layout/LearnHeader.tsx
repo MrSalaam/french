@@ -78,30 +78,59 @@ function Roundel() {
   )
 }
 
-/** The buttons for the area you are in, shown above the page. */
-export function AreaNav() {
+/**
+ * The pages of the area you are in. On a computer they are a vertical list beside the page, pinned as you scroll;
+ * on a phone, where a tall list would push the page off screen, they are a row of buttons above it.
+ */
+export function AreaShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const area = AREAS.find((a) => a.pills.some((p) => (a.exact ? pathname === p.href : onPill(p, pathname))))
-  if (!area) return null
+  if (!area) return <div className="rise pt-4">{children}</div>
   return (
-    <nav aria-label={area.name} className="sticky top-[3.4rem] z-20 -mx-4 mb-6 lg:top-0 bg-bg/90 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
-      <ul className="flex gap-2 overflow-x-auto">
-        {area.pills.map((t) => {
-          const on = onPill(t, pathname)
-          return (
-            <li key={t.href} className="shrink-0">
-              <Link
-                href={t.href}
-                aria-current={on ? 'page' : undefined}
-                className={`flex min-h-10 items-center rounded-full px-4 text-sm font-semibold ${on ? 'bg-accent text-accent-ink' : 'border border-line bg-surface text-ink-2 hover:text-ink'}`}
-              >
-                {t.label}
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-    </nav>
+    <div className="lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-10">
+      <nav aria-label={area.name} className="sticky top-[3.4rem] z-20 -mx-4 mb-6 bg-bg/90 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
+        <ul className="flex gap-2 overflow-x-auto">
+          {area.pills.map((t) => {
+            const on = onPill(t, pathname)
+            return (
+              <li key={t.href} className="shrink-0">
+                <Link
+                  href={t.href}
+                  aria-current={on ? 'page' : undefined}
+                  className={`flex min-h-10 items-center rounded-full px-4 text-sm font-semibold ${on ? 'bg-accent text-accent-ink' : 'border border-line bg-surface text-ink-2 hover:text-ink'}`}
+                >
+                  {t.label}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+
+      <aside className="hidden lg:block">
+        <nav aria-label={area.name} className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto pb-6">
+          <p className="mb-2 px-3 text-sm font-semibold text-ink-3">{area.name}</p>
+          <ul className="space-y-1">
+            {area.pills.map((t) => {
+              const on = onPill(t, pathname)
+              return (
+                <li key={t.href}>
+                  <Link
+                    href={t.href}
+                    aria-current={on ? 'page' : undefined}
+                    className={`flex min-h-10 items-center rounded-xl px-3 text-[0.95rem] font-semibold ${on ? 'bg-accent text-accent-ink' : 'text-ink-2 hover:bg-surface hover:text-ink'}`}
+                  >
+                    {t.label}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      </aside>
+
+      <div className="rise min-w-0 pt-4">{children}</div>
+    </div>
   )
 }
 

@@ -14,7 +14,7 @@ The learning platform uses the same visual language as the Schoolsify public pag
 
 **Type.** Jost for the interface and headings, Baloo 2 (bold) for chunky display headings via `.font-chunk`, Literata for lesson reading text.
 
-**Layout.** On a computer, a brand-blue navigation rail runs down the left (Learn, Course map, Practice, Progress, with your account at the foot). On a phone, a slim brand-blue top bar and a bottom tab bar. Above each page, a row of pill buttons (`AreaNav`) lists every page in the current area, so nothing is more than a tap away.
+**Layout.** On a computer, a brand-blue navigation rail runs down the left (Learn, Course map, Practice, Progress, with your account at the foot). On a phone, a slim brand-blue top bar and a bottom tab bar. Beside each page, a vertical list (`AreaShell`) shows every page in the current area and stays pinned as you scroll. On a phone it becomes a row of pill buttons above the page, so nothing is more than a tap away.
 
 **Rules of thumb**
 - Content sits on the grey canvas; white bordered cards are for things you act on; flat colour panels are for the one thing that matters most on the page.
