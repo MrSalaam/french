@@ -25,7 +25,7 @@ export const settingsSchema = z.object({
 
 export const drillStartSchema = z.object({ lessonSlug: z.string().min(1).max(80) })
 
-export const labStartSchema = z.object({ skill: z.enum(['listening', 'reading']) })
+export const labStartSchema = z.object({ skill: z.enum(['listening', 'reading']), mock: z.boolean().optional() })
 
 export const vocabularyReviewSchema = z.object({
   itemId: z.string().min(1).max(40),

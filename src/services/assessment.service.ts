@@ -108,7 +108,7 @@ export const assessmentService = {
       return { kind: 'DRILL' as const, scorePercent: graded.scorePercent, correct: graded.correct, total: graded.total, results: graded.revealed }
     }
 
-    if (attempt.kind === 'LAB') {
+    if (attempt.kind === 'LAB' || attempt.kind === 'MOCK') {
       const tally = emptyLabTally()
       graded.questions.forEach((q, i) => {
         if (!isLabLevel(q.level)) return
@@ -117,11 +117,11 @@ export const assessmentService = {
       })
       const estimatedLevel = estimateLabLevel(tally)
       await attemptRepo.finishAssessment({
-        attemptId, userId, seconds, scorePercent: graded.scorePercent, passed: true, skill: attempt.skill ?? undefined,
+        attemptId, userId, seconds, scorePercent: graded.scorePercent, passed: true, skill: attempt.skill ?? undefined, xp: attempt.kind === 'MOCK' ? 150 : undefined,
         results: JSON.parse(JSON.stringify({ revealed: graded.revealed, tally, estimatedLevel })),
       })
       return {
-        kind: 'LAB' as const, skill: attempt.skill, scorePercent: graded.scorePercent, correct: graded.correct, total: graded.total,
+        kind: attempt.kind, skill: attempt.skill, scorePercent: graded.scorePercent, correct: graded.correct, total: graded.total,
         results: graded.revealed, tally, estimatedLevel,
       }
     }

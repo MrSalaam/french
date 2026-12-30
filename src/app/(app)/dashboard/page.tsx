@@ -67,7 +67,7 @@ export default async function DashboardPage() {
                 <p className="font-medium">{s.label}</p>
                 {r ? (
                   <>
-                    <p className="font-chunk text-2xl text-ink">{r.level ? `About ${r.level}` : 'Practised'}</p>
+                    <p className="font-chunk text-2xl text-ink">{r.level ? (r.level === 'Below A1' ? 'Below A1' : `About ${r.level}`) : 'Practised'}</p>
                     <p className="text-sm text-ink-3">Latest of {r.count} · {new Date(r.at).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' })}</p>
                   </>
                 ) : (

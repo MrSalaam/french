@@ -12,7 +12,7 @@ export interface AttemptResult {
   passPercent?: number
   next?: { title: string; href: string; kind: string } | null
   // placement only
-  kind?: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB' | 'DRILL'
+  kind?: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB' | 'DRILL' | 'MOCK'
   failedBecause?: 'score' | 'weak-section' | null
   sections?: { moduleId: string; title: string; correct: number; total: number; weak: boolean }[]
   estimatedStageCode?: string

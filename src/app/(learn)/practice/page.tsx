@@ -77,6 +77,13 @@ export default async function PracticePage() {
       icon: icon(<><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v10" /></>),
     },
     {
+      href: '/mock',
+      title: 'Mock exams',
+      text: 'Full TCF-style listening and reading papers: 39 questions, the real time limit, a level estimate and a breakdown.',
+      meta: '35 and 60 minutes',
+      icon: icon(<><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 3h6" /></>),
+    },
+    {
       href: '/speaking',
       title: 'Speaking',
       text: 'Record your answer to a TCF-style task and get feedback from an AI teacher.',
@@ -150,7 +157,7 @@ export default async function PracticePage() {
           )
         })}
       </div>
-      <p className="mt-8 text-ink-3">Mock exams and the study planner are still to come.</p>
+      <p className="mt-8 text-ink-3">The study planner is still to come.</p>
     </>
   )
 }

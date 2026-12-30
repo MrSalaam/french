@@ -8,8 +8,8 @@ export async function POST(req: Request) {
   try {
     assertSameOrigin(req)
     const user = await requireApiUser()
-    const { skill } = await parseJson(req, labStartSchema)
-    return NextResponse.json(await labService.start(user.id, skill))
+    const { skill, mock } = await parseJson(req, labStartSchema)
+    return NextResponse.json(await labService.start(user.id, skill, mock === true))
   } catch (err) {
     return handleError(err)
   }

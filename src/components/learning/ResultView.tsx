@@ -36,8 +36,8 @@ export function ResultView({ result, questions, answers, placement, lab, drill, 
             ) : lab ? (
               <div className="mt-3 space-y-3 text-ink-2">
                 <p>
-                  This is a rough platform estimate from ten {lab} questions. It is not a TCF score, a CEFR certificate or an NCLC level. The real test
-                  has 39 questions and is scored differently.
+                  This is a rough platform estimate from {result.total ?? questions.length} {lab} questions. It is not a TCF score, a CEFR certificate or an NCLC level. The real test
+                  has 39 questions and is scored differently, so use this to see where to work, not as a prediction.
                 </p>
                 {result.tally && (
                   <ul className="flex flex-wrap gap-2">

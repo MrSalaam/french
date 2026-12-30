@@ -20,6 +20,14 @@ export const LAB_SECONDS: Record<LabSkill, number> = {
   reading: Math.round((60 * 60 * LAB_SET_SIZE) / 39),
 }
 
+/**
+ * A full mock exam has the real paper's 39 questions and its real time limits (35 minutes for listening, 60 for reading).
+ * The ladder spreads them over the four levels we have questions for, easiest first.
+ */
+export const MOCK_LADDER: Record<LabLevel, number> = { A1: 8, A2: 10, B1: 11, B2: 10 }
+export const MOCK_SET_SIZE = Object.values(MOCK_LADDER).reduce((a, b) => a + b, 0)
+export const MOCK_SECONDS: Record<LabSkill, number> = { listening: 35 * 60, reading: 60 * 60 }
+
 export type LabTally = Record<LabLevel, { correct: number; total: number }>
 
 export const emptyLabTally = (): LabTally => ({ A1: { correct: 0, total: 0 }, A2: { correct: 0, total: 0 }, B1: { correct: 0, total: 0 }, B2: { correct: 0, total: 0 } })
@@ -45,7 +53,8 @@ export function estimateLabLevel(tally: LabTally): LabLevel | 'Below A1' {
  * Picks `LAB_LADDER` questions per level, preferring ones not seen recently, topping up from any level
  * if a level has too few. Returns ids in ladder order (easy to hard).
  */
-export function composeLabSet<T extends { id: string; level: string | null }>(pool: T[], seen: Set<string>, rand: () => number = Math.random): T[] {
+export function composeLabSet<T extends { id: string; level: string | null }>(pool: T[], seen: Set<string>, rand: () => number = Math.random, ladder: Record<LabLevel, number> = LAB_LADDER): T[] {
+  const size = Object.values(ladder).reduce((a, b) => a + b, 0)
   const shuffle = <U,>(a: U[]) => {
     const out = [...a]
     for (let i = out.length - 1; i > 0; i--) {
@@ -60,16 +69,16 @@ export function composeLabSet<T extends { id: string; level: string | null }>(po
     const own = pool.filter((q) => q.level === level && !used.has(q.id))
     const fresh = shuffle(own.filter((q) => !seen.has(q.id)))
     const stale = shuffle(own.filter((q) => seen.has(q.id)))
-    for (const q of [...fresh, ...stale].slice(0, LAB_LADDER[level])) {
+    for (const q of [...fresh, ...stale].slice(0, ladder[level])) {
       chosen.push(q)
       used.add(q.id)
     }
   }
   // A level with too few questions: fill the gap from the nearest harder, then easier, levels.
-  if (chosen.length < LAB_SET_SIZE) {
+  if (chosen.length < size) {
     const rest = shuffle(pool.filter((q) => !used.has(q.id)))
     for (const q of rest) {
-      if (chosen.length >= LAB_SET_SIZE) break
+      if (chosen.length >= size) break
       chosen.push(q)
     }
     chosen.sort((a, b) => LAB_LEVELS.indexOf(a.level as LabLevel) - LAB_LEVELS.indexOf(b.level as LabLevel))

@@ -89,3 +89,10 @@ Not built yet: reminders by email or push (needs an email provider and a schedul
 - **Honesty built in:** every result says the level is an AI estimate and not a TCF or NCLC score. The student's text or speech is passed as data with an instruction to ignore any instructions inside it.
 - **Cost control:** 10 feedback requests per student per day (`DAILY_FEEDBACK_LIMIT`), text capped at 500 words, recordings at 90 seconds. Recordings are converted in the browser to a small 16 kHz WAV, sent, and not stored; only the transcript and feedback are kept (`WritingSubmission`, `SpeakingSubmission`).
 - **Availability:** `gemini-flash-latest` is often overloaded on the free tier, so `src/lib/ai/gemini.ts` times out after 20 seconds and falls back to `gemini-flash-lite-latest`, which answers in a few seconds. A request that cannot be answered returns "not available right now" and does not use up the student's allowance.
+
+## TCF mock exams
+
+- **Mock exams** (`/mock`): full-length listening and reading papers with the real format and clock: 39 questions (8 A1, 10 A2, 11 B1, 10 B2, easiest first), 35 minutes for listening and 60 for reading, each recording played once, no going back, handed in automatically when time runs out, with a warning before the page is closed. Built from the existing 84-question banks per skill, preferring questions the student has not seen in their last three attempts.
+- **Results:** a rough level estimate (the highest level where at least 60% was right, with every lower level secure too) and a per-level breakdown, shown after each paper and in a history on the mock page. It is labelled as not a TCF score, a CEFR certificate or an NCLC level. Finishing a mock earns 150 XP.
+- **Code:** attempts use the new `MOCK` assessment kind; `labService.start(user, skill, true)` builds the paper, `assessmentService.submit` grades it with the same code as the labs, `LabRunner` runs it with `mock` set.
+- **Limit:** the banks only go up to B2, with 21 questions per level per skill, so repeated mocks overlap after a few attempts. More questions per level would keep repeat mocks fresh.

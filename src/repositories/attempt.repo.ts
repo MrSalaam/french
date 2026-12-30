@@ -27,6 +27,8 @@ export interface FinishAssessment {
   placement?: { appliedStage: number }
   /** Lab attempts: the skill practised (listening | reading), recorded as study time. */
   skill?: string
+  /** Overrides the XP for finishing (a mock exam is worth more than a quiz). */
+  xp?: number
 }
 
 export const attemptRepo = {
@@ -75,7 +77,7 @@ export const attemptRepo = {
   },
 
   // ───── assessments and placement ─────
-  createAssessment(userId: string, kind: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB' | 'DRILL', scope: { moduleId?: string; stageId?: string; skill?: string }, questionIds: string[]) {
+  createAssessment(userId: string, kind: 'MODULE' | 'PLACEMENT' | 'STAGE' | 'LAB' | 'DRILL' | 'MOCK', scope: { moduleId?: string; stageId?: string; skill?: string }, questionIds: string[]) {
     return db.assessmentAttempt.create({ data: { userId, kind, moduleId: scope.moduleId ?? null, stageId: scope.stageId ?? null, skill: scope.skill ?? null, questionIds } })
   },
 
@@ -110,7 +112,7 @@ export const attemptRepo = {
       await tx.studySession.create({
         data: { userId: f.userId, seconds: f.seconds, skill: f.skill ?? 'assessment', endedAt: new Date() },
       })
-      await tx.xpEvent.create({ data: { userId: f.userId, source: 'assessment', amount: f.placement ? 40 : f.passed ? 60 : 15 } })
+      await tx.xpEvent.create({ data: { userId: f.userId, source: 'assessment', amount: f.xp ?? (f.placement ? 40 : f.passed ? 60 : 15) } })
     })
   },
 
@@ -135,7 +137,7 @@ export const attemptRepo = {
   },
 
   async recentLabQuestionIds(userId: string, skill: string): Promise<Set<string>> {
-    const rows = await db.assessmentAttempt.findMany({ where: { userId, kind: 'LAB', skill }, orderBy: { startedAt: 'desc' }, take: 3, select: { questionIds: true } })
+    const rows = await db.assessmentAttempt.findMany({ where: { userId, kind: { in: ['LAB', 'MOCK'] }, skill }, orderBy: { startedAt: 'desc' }, take: 3, select: { questionIds: true } })
     return new Set(rows.flatMap((r) => r.questionIds))
   },
 
@@ -144,10 +146,10 @@ export const attemptRepo = {
     return new Set(rows.flatMap((r) => r.questionIds))
   },
 
-  /** A student's finished lab attempts, newest first. */
-  labHistory(userId: string, skill: string, take: number) {
+  /** A student's finished lab (or mock exam) attempts, newest first. */
+  labHistory(userId: string, skill: string, take: number, kind: 'LAB' | 'MOCK' = 'LAB') {
     return db.assessmentAttempt.findMany({
-      where: { userId, kind: 'LAB', skill, submittedAt: { not: null } },
+      where: { userId, kind, skill, submittedAt: { not: null } },
       orderBy: { submittedAt: 'desc' },
       take,
       select: { submittedAt: true, scorePercent: true, results: true },

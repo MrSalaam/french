@@ -38,11 +38,11 @@ function LabAudio({ text, once }: { text: string; once: boolean }) {
   )
 }
 
-export function LabRunner({ skill, history }: { skill: Skill; history: LabHistoryItem[] }) {
+export function LabRunner({ skill, history, mock = false }: { skill: Skill; history: LabHistoryItem[]; mock?: boolean }) {
   const [mode, setMode] = useState<Mode>('exam')
-  const body = useMemo(() => ({ skill }), [skill])
+  const body = useMemo(() => ({ skill, ...(mock && { mock: true }) }), [skill, mock])
   const a = useAttempt('/api/labs/start', '/api/assessments', body)
-  const exam = mode === 'exam'
+  const exam = mock || mode === 'exam'
 
   // Countdown (exam conditions only), derived from when the set started. When it reaches zero the set is
   // submitted as it stands, like the real test collecting the paper.
@@ -57,6 +57,13 @@ export function LabRunner({ skill, history }: { skill: Skill; history: LabHistor
     running && a.startedAt && a.timeLimitSeconds
       ? Math.min(a.timeLimitSeconds, Math.max(0, Math.ceil((a.startedAt + a.timeLimitSeconds * 1000 - now) / 1000)))
       : null
+  // A mock exam is long: warn before the page is closed or reloaded and the answers are lost.
+  useEffect(() => {
+    if (!mock || a.phase !== 'running') return
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault()
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [mock, a.phase])
   const submitted = useRef(false)
   useEffect(() => {
     submitted.current = false
@@ -73,6 +80,22 @@ export function LabRunner({ skill, history }: { skill: Skill; history: LabHistor
   if (a.phase === 'idle' || a.phase === 'loading' || a.phase === 'error') {
     return (
       <div className="space-y-5">
+        {mock ? (
+          <Card>
+            <h2 className="text-lg font-semibold">Before you start</h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink-2">
+              <li>39 questions in {skill === 'listening' ? '35' : '60'} minutes, the same as the real TCF Canada {skill} paper.</li>
+              <li>The questions get harder as you go.</li>
+              {skill === 'listening' && <li>Each recording plays once, so check your sound first.</li>}
+              <li>You cannot go back to an earlier question.</li>
+              <li>Do not refresh or close the page. When the time runs out, the exam is handed in as it stands.</li>
+            </ul>
+            {a.error && <p role="alert" className="mt-4 rounded-lg bg-warn-soft px-3 py-2 text-sm text-danger">{a.error}</p>}
+            <div className="mt-5">
+              <Button onClick={a.start} disabled={a.phase === 'loading'}>{a.phase === 'loading' ? 'Preparing…' : 'Start the mock exam'}</Button>
+            </div>
+          </Card>
+        ) : (
         <Card>
           <h2 className="text-lg font-semibold">How would you like to practise?</h2>
           <div role="radiogroup" aria-label="Mode" className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -100,6 +123,7 @@ export function LabRunner({ skill, history }: { skill: Skill; history: LabHistor
             <Button onClick={a.start} disabled={a.phase === 'loading'}>{a.phase === 'loading' ? 'Preparing…' : `Start a 10-question set`}</Button>
           </div>
         </Card>
+        )}
         {history.length > 0 && (
           <Card>
             <h2 className="text-lg font-semibold">Your recent sets</h2>
@@ -137,7 +161,7 @@ export function LabRunner({ skill, history }: { skill: Skill; history: LabHistor
             </span>
           )}
         </div>
-        <ProgressBar value={((a.index + 1) / a.questions.length) * 100} label="Progress through this set" />
+        <ProgressBar value={((a.index + 1) / a.questions.length) * 100} label={mock ? "Progress through this exam" : "Progress through this set"} />
       </div>
 
       {skill === 'listening' && q.audioText && <LabAudio key={q.id} text={q.audioText} once={exam} />}
@@ -155,7 +179,7 @@ export function LabRunner({ skill, history }: { skill: Skill; history: LabHistor
         )}
       </div>
       <p className="mt-4 text-center text-xs text-ink-3">
-        <Link href="/practice" className="underline underline-offset-2">Leave this set</Link> (your answers will not be saved)
+        <Link href={mock ? '/mock' : '/practice'} className="underline underline-offset-2">Leave this {mock ? 'exam' : 'set'}</Link> (your answers will not be saved)
       </p>
     </Card>
   )
